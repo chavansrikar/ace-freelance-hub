@@ -35,6 +35,7 @@ type RegisterInput = {
   fullName: string; email: string; password: string; role: Role; campusId: string
   department: string; academicYear: string; graduationYear: string; phone: string
   avatar: string; skills: string[]; courseId?: string; departmentId?: string
+  stateId?: string; intro?: string
 }
 
 type InvitationInput = {
@@ -146,8 +147,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       password: input.password, role: input.role, department: input.department,
       designation: input.role === 'faculty' ? 'Faculty Member' : input.role === 'alumni' ? 'Alumni' : '',
       academicYear: input.academicYear, graduationYear: input.graduationYear, phone: input.phone,
-      stateId: campus?.stateId, courseId: input.courseId, departmentId: input.departmentId,
-      avatar: input.avatar, bio: '', skills: input.skills, github: '', linkedin: '',
+      stateId: input.stateId || campus?.stateId, courseId: input.courseId, departmentId: input.departmentId,
+      avatar: input.avatar, bio: '', intro: input.intro || '', skills: input.skills, github: '', linkedin: '',
       availability: 'available', verification: autoVerified ? 'verified' : 'pending',
       profileCompletion: input.avatar ? 55 : 40, joinedAt: new Date().toISOString(),
       rating: 0, reviewsCount: 0, completedProjects: 0, experience: [], portfolio: [], privacy: 'campus',

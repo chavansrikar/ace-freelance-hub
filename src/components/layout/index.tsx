@@ -27,7 +27,7 @@ export function ThemeToggle() {
 
 const publicLinks = [
   { to: '/projects', label: 'Explore Projects' },
-  { to: '/freelancers', label: 'Freelancers' },
+  { to: '/freelancers', label: 'Find Talent' },
   { to: '/services', label: 'Services' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/about', label: 'About' },
@@ -45,9 +45,9 @@ export function PublicLayout() {
         <Logo />
         <nav className="hidden items-center gap-6 lg:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>{l.label}</NavLink>)}</nav>
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] md:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus?.name.split(' ').slice(0, 2).join(' ') || 'Northbridge'}</span>
+          <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] md:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus?.name.split(' ').slice(0, 2).join(' ') || 'Your campus'}</span>
           <ThemeToggle />
-          {currentUser ? <button onClick={() => navigate('/app/dashboard')} className="btn-primary !px-3 !py-2"><Avatar name={currentUser.fullName} src={currentUser.avatar} size={26} /><span className="hidden sm:inline">Dashboard</span>{unread > 0 && <span className="rounded-full bg-white/25 px-1.5 text-[10px]">{unread}</span>}</button> : <><Link to="/login" className="btn-ghost !px-3 !py-2 hidden sm:inline-flex">Log in</Link><Link to="/register" className="btn-primary !px-3 !py-2">Get started</Link></>}
+          {currentUser ? <button onClick={() => navigate('/app/dashboard')} className="btn-primary !px-3 !py-2"><Avatar name={currentUser.fullName} src={currentUser.avatar} size={26} /><span className="hidden sm:inline">Dashboard</span>{unread > 0 && <span className="rounded-full bg-white/25 px-1.5 text-[10px]">{unread}</span>}</button> : <><Link to="/login" className="btn-ghost !px-3 !py-2 hidden sm:inline-flex">Log in</Link><Link to="/register" className="btn-primary !px-3 !py-2">Join Now</Link></>}
           <button className="rounded-xl border border-app p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function PublicLayout() {
         <div><Logo /><p className="mt-4 max-w-xs text-sm text-muted">A trusted campus marketplace where students, faculty and alumni turn great ideas into real collaborations.</p><div className="mt-4 flex items-center gap-2"><Badge tone="sage">Delhi · Hyderabad · Bengaluru</Badge></div></div>
         <div><h4 className="mb-3 text-sm font-bold">Marketplace</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/projects" className="hover:text-violet">Find projects</Link><Link to="/freelancers" className="hover:text-violet">Find freelancers</Link><Link to="/services" className="hover:text-violet">Browse services</Link><Link to="/faculty-quick-tasks" className="hover:text-violet">Faculty Quick Tasks</Link></div></div>
         <div><h4 className="mb-3 text-sm font-bold">Platform</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/how-it-works" className="hover:text-violet">How it works</Link><Link to="/about" className="hover:text-violet">About us</Link><Link to="/register" className="hover:text-violet">Join your campus</Link><Link to="/login" className="hover:text-violet">Sign in</Link></div></div>
-        <div><h4 className="mb-3 text-sm font-bold">Built for campuses</h4><p className="text-sm text-muted">Every campus gets an isolated, branded workspace with its own verification rules and marketplace.</p><Link to="/about" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-violet">Learn more →</Link></div>
+        <div><h4 className="mb-3 text-sm font-bold">Campus & legal</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/campus/apply" className="hover:text-violet">Campus Registration</Link><Link to="/contact" className="hover:text-violet">Contact</Link><Link to="/privacy" className="hover:text-violet">Privacy Policy</Link><Link to="/terms" className="hover:text-violet">Terms of Service</Link></div></div>
       </div>
       <div className="border-t border-app py-5 text-center text-xs text-muted">© {new Date().getFullYear()} {PLATFORM_NAME}. V1 demo build — sample data, no real payments.</div>
     </footer>
@@ -150,6 +150,7 @@ const v11Nav: NavItem[] = [
   { to: '/admin/applications', label: 'Campus applications', icon: <ClipboardCheck size={18} /> },
   { to: '/admin/invitations', label: 'Admin invitations', icon: <Mail size={18} /> },
   { to: '/admin/audit', label: 'Audit log', icon: <History size={18} /> },
+  { to: '/admin/profile-audit', label: 'Profile auditing', icon: <Users size={18} /> },
   { to: '/admin/campus-setup', label: 'Campus setup', icon: <Building2 size={18} /> },
   { to: '/admin/skills', label: 'Skills management', icon: <Layers size={18} /> },
   { to: '/admin/moderation-center', label: 'Fraud & moderation', icon: <Flag size={18} /> },
@@ -157,13 +158,13 @@ const v11Nav: NavItem[] = [
 ]
 
 const stateAdminNav: NavItem[] = [
-  adminNav[0], v11Nav[0], v11Nav[1], v11Nav[2], v11Nav[5], v11Nav[6], adminNav[7],
+  adminNav[0], v11Nav[0], v11Nav[1], v11Nav[2], v11Nav[3], v11Nav[6], v11Nav[7], adminNav[7],
 ]
 const campusAdminNav: NavItem[] = [
   adminNav[0], adminNav[1], adminNav[2], adminNav[3], adminNav[4], adminNav[5], adminNav[6],
-  v11Nav[3], v11Nav[4], v11Nav[2], v11Nav[5], adminNav[9],
+  v11Nav[4], v11Nav[5], v11Nav[2], v11Nav[3], v11Nav[6], adminNav[9],
 ]
-const departmentAdminNav: NavItem[] = [adminNav[0], v11Nav[4], v11Nav[2]]
+const departmentAdminNav: NavItem[] = [adminNav[0], v11Nav[5], v11Nav[2], v11Nav[3]]
 
 export function AdminLayout() {
   const { currentUser } = useApp()

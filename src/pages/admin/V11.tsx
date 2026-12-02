@@ -16,7 +16,7 @@ import { ACADEMIC_LEVELS, DEGREE_TYPES, INDIAN_STATES, INSTITUTION_TYPES, ROLE_L
 import { formatDate, timeAgo, uid } from '../../lib/utils'
 import type { ApplicationStatus, CampusApplication, Course, Department, Role, Skill } from '../../types'
 
-function useAdminScope() {
+export function useAdminScope() {
   const app = useApp()
   const { currentUser, data } = app
   const role = currentUser?.role

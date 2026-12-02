@@ -15,7 +15,7 @@ export function ExploreProjects() {
   const { data, currentUser } = useApp()
   const [params] = useSearchParams()
   const campusId = currentUser?.campusId || PRIMARY_CAMPUS_ID
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(params.get('q') || '')
   const [category, setCategory] = useState(params.get('category') || '')
   const [skill, setSkill] = useState('')
   const [budget, setBudget] = useState('')

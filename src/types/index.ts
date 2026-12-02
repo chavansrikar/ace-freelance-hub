@@ -51,6 +51,7 @@ export interface User {
   phone: string
   avatar: string // data URL or empty
   bio: string
+  intro?: string
   skills: string[]
   github: string
   linkedin: string
