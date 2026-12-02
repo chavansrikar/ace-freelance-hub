@@ -25,7 +25,9 @@ Password for every account: **`demo1234`**
 | Faculty | `faculty@campus.dev` | Faculty dashboard + Quick Tasks |
 | Alumni | `alumni@campus.dev` | Alumni dashboard |
 | Campus Admin | `admin@campus.dev` | Scoped campus admin portal |
-| Super Admin | `super@campus.dev` | Platform admin + campus management |
+| State Admin | `state@campus.dev` | Telangana state dashboard + application review |
+| Skills Admin | `dept@campus.dev` | ACE CSE-AIML department skills dashboard |
+| Super Admin | `super@campus.dev` | Platform owner + campus management |
 
 The login screen has one-click fill buttons for each account.
 
@@ -46,6 +48,8 @@ The login screen has one-click fill buttons for each account.
 **Administration:** Super Admin (campus CRUD, branding/domain/settings, admin assignment, user management, verification queue, project/service moderation, categories, reports, analytics, platform settings) and Campus Admin (same operational tools strictly scoped to their own campus, no campus management). Every action writes an activity-log entry.
 
 **Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
+
+**V1.1 four-level hierarchy:** Platform Owner → State Admin → Campus Admin → Department/Skills Admin, each with its own dashboard and permissions. Public campus applications with review/request-changes/approve history, secure expiring invitations (no passwords in links), dynamic courses and department structures, pre-filled department skill libraries with onboarding recommendations, append-only administrative audit log, evidence-based fraud/moderation investigations, public shareable state (`/states/:slug`) and campus (`/campus/:slug`) pages, and a public campus application form at `/campus/apply`.
 
 ---
 
@@ -89,6 +93,13 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `REQUIREMENTS.md` | Personas, FR/NFRs, competitor analysis, roadmap |
 | `ARCHITECTURE.md` | Layers, tenancy, auth, decisions, limits |
 | `ROLE_ARCHITECTURE.md` | Actor sets, user/admin hierarchy, permission matrix, verification states |
+| `ADMIN_V1_1_AUDIT.md` | Pre-upgrade audit of existing features, schema and risks |
+| `V1_1_IMPLEMENTATION_PLAN.md` | Agent assignments and additive delivery order |
+| `ADMIN_PERMISSION_MATRIX.md` | Four-level authority matrix |
+| `ADMIN_WORKFLOWS.md` | Invitation, application, academic and moderation workflows |
+| `DATABASE_MIGRATIONS.md` | Migration 004 and Neon notes |
+| `SECURITY_AUDIT.md` | Isolation, escalation, audit and invitation review |
+| `TEST_REPORT.md` | Executed checks and QA matrix |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |

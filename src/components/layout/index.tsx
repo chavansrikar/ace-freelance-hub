@@ -5,7 +5,7 @@ import {
   Menu, X, Bell, Search, ChevronDown, LogOut, Settings, User as UserIcon, Sun, Moon,
   LayoutDashboard, BriefcaseBusiness, Users, Sparkles, Files, MessageSquare,
   ShieldCheck, Building2, SlidersHorizontal, Flag, ChartNoAxesCombined, Bookmark,
-  Plus, GraduationCap, Home, PanelLeftClose,
+  Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { Avatar, Badge } from '../ui'
@@ -31,6 +31,7 @@ const publicLinks = [
   { to: '/services', label: 'Services' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/about', label: 'About' },
+  { to: '/campus/apply', label: 'For campuses' },
 ]
 
 export function PublicLayout() {
@@ -97,6 +98,7 @@ const commonNav: NavItem[] = [
 ]
 
 export function navForRole(role: Role): NavItem[] {
+  if (role === 'state_admin' || role === 'department_admin' || role === 'campus_admin') return [{ to: '/admin', label: 'Administration', icon: <LayoutDashboard size={18} /> }, ...commonNav]
   if (role === 'faculty') return [...facultyNav, ...commonNav.slice(0, 1), ...commonNav.slice(2)]
   if (role === 'alumni') return [...alumniNav, ...commonNav.slice(0, 1), ...commonNav.slice(2)]
   return [...studentNav, ...commonNav]
@@ -144,13 +146,32 @@ const adminNav: NavItem[] = [
   { to: '/admin/campuses', label: 'Campuses', icon: <Building2 size={18} /> },
   { to: '/admin/settings', label: 'Platform settings', icon: <Settings size={18} /> },
 ]
-const campusAdminNav = adminNav.filter((n) => n.to !== '/admin/campuses')
+const v11Nav: NavItem[] = [
+  { to: '/admin/applications', label: 'Campus applications', icon: <ClipboardCheck size={18} /> },
+  { to: '/admin/invitations', label: 'Admin invitations', icon: <Mail size={18} /> },
+  { to: '/admin/audit', label: 'Audit log', icon: <History size={18} /> },
+  { to: '/admin/campus-setup', label: 'Campus setup', icon: <Building2 size={18} /> },
+  { to: '/admin/skills', label: 'Skills management', icon: <Layers size={18} /> },
+  { to: '/admin/moderation-center', label: 'Fraud & moderation', icon: <Flag size={18} /> },
+  { to: '/admin/state-profile', label: 'State profile', icon: <GraduationCap size={18} /> },
+]
+
+const stateAdminNav: NavItem[] = [
+  adminNav[0], v11Nav[0], v11Nav[1], v11Nav[2], v11Nav[5], v11Nav[6], adminNav[7],
+]
+const campusAdminNav: NavItem[] = [
+  adminNav[0], adminNav[1], adminNav[2], adminNav[3], adminNav[4], adminNav[5], adminNav[6],
+  v11Nav[3], v11Nav[4], v11Nav[2], v11Nav[5], adminNav[9],
+]
+const departmentAdminNav: NavItem[] = [adminNav[0], v11Nav[4], v11Nav[2]]
 
 export function AdminLayout() {
   const { currentUser } = useApp()
   const isSuper = currentUser?.role === 'super_admin'
+  const isState = currentUser?.role === 'state_admin'
+  const isDept = currentUser?.role === 'department_admin'
   const [mobileOpen, setMobileOpen] = useState(false)
-  const items = isSuper ? adminNav : campusAdminNav
+  const items = isSuper ? [...adminNav, ...v11Nav] : isState ? stateAdminNav : isDept ? departmentAdminNav : campusAdminNav
   const footer = <Link to="/app/dashboard" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted hover:bg-[var(--muted)]/8"><Home size={18} /> Back to marketplace</Link>
   return <div className="min-h-screen">
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-app surface lg:block"><SidebarContent items={items} footer={footer} /></aside>

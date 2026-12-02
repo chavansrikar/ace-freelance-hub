@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { AppData, User, Project, Proposal, Service, Message, Notification, Report, Deliverable, Campus, Category, Role } from '../types'
+import type { AppData, User, Project, Proposal, Service, Message, Notification, Report, Deliverable, Campus, Category, Role, State, StateSettings, CampusApplication, ApplicationStatus, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction } from '../types'
 import { buildSeed, PRIMARY_CAMPUS_ID } from '../data/seed'
 import { uid } from '../lib/utils'
 
@@ -8,18 +8,42 @@ const USER_KEY = 'cfh_user_v1'
 const THEME_KEY = 'cfh_theme_v1'
 
 function loadData(): AppData {
+  const fresh = buildSeed()
   try {
     const raw = localStorage.getItem(DATA_KEY)
-    if (raw) return JSON.parse(raw) as AppData
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<AppData>
+      // Additive V1.1 migration: never drop existing accounts or records.
+      return {
+        ...fresh, ...saved,
+        states: saved.states?.length ? saved.states : fresh.states,
+        stateSettings: saved.stateSettings?.length ? saved.stateSettings : fresh.stateSettings,
+        campusApplications: saved.campusApplications ?? fresh.campusApplications,
+        courses: saved.courses?.length ? saved.courses : fresh.courses,
+        departments: saved.departments?.length ? saved.departments : fresh.departments,
+        skills: saved.skills?.length ? saved.skills : fresh.skills,
+        adminInvitations: saved.adminInvitations ?? fresh.adminInvitations,
+        adminAuditLogs: saved.adminAuditLogs ?? fresh.adminAuditLogs,
+        moderationActions: saved.moderationActions ?? fresh.moderationActions,
+      }
+    }
   } catch { /* fall through to seed */ }
-  return buildSeed()
+  return fresh
 }
 
 type RegisterInput = {
   fullName: string; email: string; password: string; role: Role; campusId: string
   department: string; academicYear: string; graduationYear: string; phone: string
-  avatar: string; skills: string[]
+  avatar: string; skills: string[]; courseId?: string; departmentId?: string
 }
+
+type InvitationInput = {
+  role: Role; email: string; fullName: string; stateId?: string; campusId?: string
+  departmentId?: string; permissions: string[]; avatar?: string; phone?: string
+  designation?: string; courseId?: string
+}
+type ApplicationInput = Omit<CampusApplication, 'id' | 'status' | 'submittedAt' | 'updatedAt' | 'notes'>
+type StateInput = Omit<State, 'id' | 'createdAt'>
 
 interface AppContextValue {
   data: AppData
@@ -53,6 +77,29 @@ interface AppContextValue {
   removeCategory: (id: string) => void
   logActivity: (action: string, detail: string) => void
   resetDemo: () => void
+  // ---- V1.1 administrative hierarchy ----
+  audit: (entry: Omit<AdminAuditLog, 'id' | 'createdAt'>) => void
+  createAdminInvitation: (input: InvitationInput) => { ok: boolean; token?: string; error?: string }
+  acceptInvitation: (token: string, password: string, fullName?: string, avatar?: string) => { ok: boolean; error?: string }
+  revokeInvitation: (id: string) => void
+  createState: (input: StateInput) => void
+  updateState: (id: string, patch: Partial<State>) => void
+  updateStateSettings: (stateId: string, patch: Partial<StateSettings>) => void
+  submitApplication: (input: ApplicationInput) => void
+  updateApplication: (id: string, patch: Partial<ApplicationInput>) => void
+  reviewApplication: (id: string, status: ApplicationStatus, reviewerId: string, note?: string, reason?: string) => void
+  approveApplication: (id: string, reviewerId: string) => { ok: boolean; campusId?: string; error?: string }
+  addCourse: (course: Course) => void
+  updateCourse: (id: string, patch: Partial<Course>) => void
+  deleteCourse: (id: string) => void
+  addDepartment: (department: Department) => void
+  updateDepartment: (id: string, patch: Partial<Department>) => void
+  deleteDepartment: (id: string) => void
+  addSkill: (skill: Skill) => void
+  updateSkill: (id: string, patch: Partial<Skill>) => void
+  deleteSkill: (id: string) => void
+  assignDepartmentAdmin: (userId: string, departmentId: string) => void
+  addModerationAction: (reportId: string, action: ModerationAction['action'], note: string) => void
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -99,6 +146,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       password: input.password, role: input.role, department: input.department,
       designation: input.role === 'faculty' ? 'Faculty Member' : input.role === 'alumni' ? 'Alumni' : '',
       academicYear: input.academicYear, graduationYear: input.graduationYear, phone: input.phone,
+      stateId: campus?.stateId, courseId: input.courseId, departmentId: input.departmentId,
       avatar: input.avatar, bio: '', skills: input.skills, github: '', linkedin: '',
       availability: 'available', verification: autoVerified ? 'verified' : 'pending',
       profileCompletion: input.avatar ? 55 : 40, joinedAt: new Date().toISOString(),
@@ -193,6 +241,152 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setUserId(null)
   }, [])
 
+  // ---- V1.1 administrative hierarchy actions ----
+  const audit = useCallback((entry: Omit<AdminAuditLog, 'id' | 'createdAt'>) => {
+    setData((d) => ({ ...d, adminAuditLogs: [{ ...entry, id: uid('aud'), createdAt: new Date().toISOString() }, ...d.adminAuditLogs] }))
+  }, [])
+
+  const createAdminInvitation = useCallback((input: InvitationInput) => {
+    const email = input.email.trim().toLowerCase()
+    if (data.users.some((u) => u.email.toLowerCase() === email)) return { ok: false, error: 'An account with this email already exists.' }
+    if (data.adminInvitations.some((i) => i.email.toLowerCase() === email && i.status === 'pending')) return { ok: false, error: 'A pending invitation already exists for this email.' }
+    const token = `invite_${Math.random().toString(36).slice(2, 10)}${Math.random().toString(36).slice(2, 6)}`
+    const user: User = {
+      id: uid('usr'), campusId: input.campusId || PRIMARY_CAMPUS_ID,
+      fullName: input.fullName, email, password: '!invited!', role: input.role,
+      department: input.designation || 'Administration', designation: input.designation || 'Administrator',
+      stateId: input.stateId, courseId: input.courseId, departmentId: input.departmentId,
+      academicYear: '', graduationYear: '', phone: input.phone || '', avatar: input.avatar || '',
+      bio: `Invited ${input.role.replace('_', ' ')} administrator.`, skills: [], github: '', linkedin: '',
+      availability: 'available', verification: 'pending', profileCompletion: 35,
+      joinedAt: new Date().toISOString(), rating: 0, reviewsCount: 0, completedProjects: 0,
+      experience: [], portfolio: [], privacy: 'private',
+    }
+    const invitation: AdminInvitation = {
+      id: uid('inv'), role: input.role, stateId: input.stateId, campusId: input.campusId,
+      departmentId: input.departmentId, email, fullName: input.fullName, token, status: 'pending',
+      permissions: input.permissions, createdBy: currentUser?.id || 'system',
+      createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
+    }
+    setData((d) => ({ ...d, users: [...d.users, user], adminInvitations: [invitation, ...d.adminInvitations] }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', stateId: input.stateId, campusId: input.campusId, departmentId: input.departmentId, action: `Created ${input.role.replace('_', ' ')} invitation`, targetType: 'admin_invitation', targetId: invitation.id, outcome: 'success', metadata: `email: ${email}` })
+    return { ok: true, token }
+  }, [data.users, data.adminInvitations, currentUser, audit])
+
+  const acceptInvitation = useCallback((token: string, password: string, fullName?: string, avatar?: string) => {
+    const invite = data.adminInvitations.find((i) => i.token === token && i.status === 'pending')
+    if (!invite) return { ok: false, error: 'This invitation is invalid or has already been used.' }
+    if (new Date(invite.expiresAt).getTime() < Date.now()) return { ok: false, error: 'This invitation has expired. Ask an administrator to send a new one.' }
+    if (password.length < 6) return { ok: false, error: 'Password must be at least 6 characters.' }
+    setData((d) => ({
+      ...d,
+      users: d.users.map((u) => u.email.toLowerCase() === invite.email.toLowerCase() ? { ...u, password, verification: 'verified', fullName: fullName || u.fullName, avatar: avatar || u.avatar, profileCompletion: u.avatar || avatar ? 85 : 65 } : u),
+      adminInvitations: d.adminInvitations.map((i) => i.id === invite.id ? { ...i, status: 'accepted' } : i),
+    }))
+    audit({ actorId: data.users.find((u) => u.email.toLowerCase() === invite.email.toLowerCase())?.id || 'system', actorRole: invite.role, stateId: invite.stateId, campusId: invite.campusId, departmentId: invite.departmentId, action: 'Accepted administrator invitation', targetType: 'admin_invitation', targetId: invite.id, outcome: 'success' })
+    return { ok: true }
+  }, [data.adminInvitations, data.users, audit])
+
+  const revokeInvitation = useCallback((id: string) => {
+    setData((d) => ({ ...d, adminInvitations: d.adminInvitations.map((i) => i.id === id ? { ...i, status: 'revoked' } : i) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', action: 'Revoked administrator invitation', targetType: 'admin_invitation', targetId: id, outcome: 'success' })
+  }, [currentUser, audit])
+
+  const createState = useCallback((input: StateInput) => {
+    const id = uid('st')
+    setData((d) => ({ ...d, states: [...d.states, { ...input, id, createdAt: new Date().toISOString() }], stateSettings: [...d.stateSettings, { stateId: id, requireDocumentReview: true, autoApproveDomain: false, onboardingEnabled: true }] }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', stateId: id, action: 'Created state', targetType: 'state', targetId: id, outcome: 'success', metadata: input.name })
+  }, [currentUser, audit])
+
+  const updateState = useCallback((id: string, patch: Partial<State>) => {
+    setData((d) => ({ ...d, states: d.states.map((s) => s.id === id ? { ...s, ...patch } : s) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', stateId: id, action: 'Updated state', targetType: 'state', targetId: id, outcome: 'success' })
+  }, [currentUser, audit])
+
+  const updateStateSettings = useCallback((stateId: string, patch: Partial<StateSettings>) => {
+    setData((d) => ({ ...d, stateSettings: d.stateSettings.map((s) => s.stateId === stateId ? { ...s, ...patch } : s) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', stateId, action: 'Updated state settings', targetType: 'state_settings', targetId: stateId, outcome: 'success' })
+  }, [currentUser, audit])
+
+  const submitApplication = useCallback((input: ApplicationInput) => {
+    const id = uid('app')
+    setData((d) => ({ ...d, campusApplications: [{ ...input, id, status: 'submitted', submittedAt: new Date().toISOString(), updatedAt: new Date().toISOString(), notes: [] }, ...d.campusApplications] }))
+    const admin = data.users.find((u) => u.role === 'state_admin' && u.stateId === input.stateId)
+    if (admin) notify(admin.id, 'New campus application', `${input.institutionName} applied to join your state.`, 'info', '/admin/applications')
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'guest', stateId: input.stateId, action: 'Submitted campus application', targetType: 'campus_application', targetId: id, outcome: 'success' })
+  }, [data.users, currentUser, notify, audit])
+
+  const updateApplication = useCallback((id: string, patch: Partial<ApplicationInput>) => {
+    setData((d) => ({ ...d, campusApplications: d.campusApplications.map((a) => a.id === id ? { ...a, ...patch, status: 'submitted', updatedAt: new Date().toISOString() } : a) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'guest', action: 'Updated and resubmitted campus application', targetType: 'campus_application', targetId: id, outcome: 'success' })
+  }, [currentUser, audit])
+
+  const reviewApplication = useCallback((id: string, status: ApplicationStatus, reviewerId: string, note?: string, reason?: string) => {
+    setData((d) => ({ ...d, campusApplications: d.campusApplications.map((a) => a.id === id ? {
+      ...a, status, reviewedBy: reviewerId, decidedAt: new Date().toISOString(), rejectionReason: reason || a.rejectionReason,
+      updatedAt: new Date().toISOString(), notes: note ? [...a.notes, { id: uid('note'), authorId: reviewerId, note, createdAt: new Date().toISOString() }] : a.notes,
+    } : a) }))
+    const app = data.campusApplications.find((a) => a.id === id)
+    if (app) notify(app.applicantEmail === currentUser?.email ? currentUser.id : 'system', 'Campus application update', `${app.institutionName}: ${status.replace(/_/g, ' ')}`, status === 'approved' ? 'success' : 'warning')
+    audit({ actorId: reviewerId, actorRole: currentUser?.role || 'state_admin', stateId: app?.stateId, action: `Reviewed campus application — ${status}`, targetType: 'campus_application', targetId: id, outcome: 'success', reason })
+  }, [data.campusApplications, currentUser, notify, audit])
+
+  const approveApplication = useCallback((id: string, reviewerId: string) => {
+    const app = data.campusApplications.find((a) => a.id === id)
+    if (!app) return { ok: false, error: 'Application not found.' }
+    if (data.campuses.some((c) => c.name.toLowerCase() === app.institutionName.toLowerCase())) return { ok: false, error: 'This campus is already on the platform.' }
+    const campusId = uid('camp')
+    const campus: Campus = {
+      id: campusId, name: app.institutionName, slug: app.institutionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      description: app.description, location: `${app.district}, ${app.stateId.replace('st_', '')}`, website: app.website,
+      emailDomain: `@${app.website.replace(/^https?:\/\//, '').split('/')[0].split('.')[0]}.edu`,
+      logoColor: app.logoColor, coverGradient: `from-[#7965C1] via-[#A99BEA] to-[#FAF9F6]`,
+      stateId: app.stateId, logoUrl: '', bannerUrl: '', institutionType: app.institutionType, address: app.address, status: 'active',
+      createdAt: new Date().toISOString(), settings: { allowStudentPosting: true, requireVerification: true, autoApproveDomain: false },
+    }
+    setData((d) => ({ ...d, campuses: [...d.campuses, campus], campusApplications: d.campusApplications.map((a) => a.id === id ? { ...a, status: 'approved', reviewedBy: reviewerId, decidedAt: new Date().toISOString(), updatedAt: new Date().toISOString() } : a) }))
+    const token = `invite_${Math.random().toString(36).slice(2, 10)}`
+    setData((d) => ({ ...d, adminInvitations: [{ id: uid('inv'), role: 'campus_admin', stateId: app.stateId, campusId, email: app.contactEmail, fullName: app.contactPerson, token, status: 'pending', permissions: ['campus_branding', 'course_management', 'department_management', 'user_verification'], createdBy: reviewerId, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() }, ...d.adminInvitations] }))
+    audit({ actorId: reviewerId, actorRole: currentUser?.role || 'state_admin', stateId: app.stateId, campusId, action: 'Approved campus application and generated admin invitation', targetType: 'campus_application', targetId: id, outcome: 'success' })
+    return { ok: true, campusId, token }
+  }, [data.campusApplications, data.campuses, currentUser, audit])
+
+  const addCourse = useCallback((course: Course) => { setData((d) => ({ ...d, courses: [...d.courses, course] })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', campusId: course.campusId, action: 'Created course', targetType: 'course', targetId: course.id, outcome: 'success' }) }, [currentUser, audit])
+  const updateCourse = useCallback((id: string, patch: Partial<Course>) => { setData((d) => ({ ...d, courses: d.courses.map((c) => c.id === id ? { ...c, ...patch } : c) })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Updated course', targetType: 'course', targetId: id, outcome: 'success' }) }, [currentUser, audit])
+  const deleteCourse = useCallback((id: string) => {
+    if (data.departments.some((d) => d.courseId === id)) { audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Blocked course deletion', targetType: 'course', targetId: id, outcome: 'denied', reason: 'Course still has departments' }); return }
+    setData((d) => ({ ...d, courses: d.courses.filter((c) => c.id !== id) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Deleted course', targetType: 'course', targetId: id, outcome: 'success' })
+  }, [data.departments, currentUser, audit])
+
+  const addDepartment = useCallback((department: Department) => { setData((d) => ({ ...d, departments: [...d.departments, department] })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', campusId: department.campusId, action: 'Created department', targetType: 'department', targetId: department.id, outcome: 'success' }) }, [currentUser, audit])
+  const updateDepartment = useCallback((id: string, patch: Partial<Department>) => { setData((d) => ({ ...d, departments: d.departments.map((x) => x.id === id ? { ...x, ...patch } : x) })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Updated department', targetType: 'department', targetId: id, outcome: 'success' }) }, [currentUser, audit])
+  const deleteDepartment = useCallback((id: string) => {
+    if (data.skills.some((s) => s.departmentId === id)) { audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Blocked department deletion', targetType: 'department', targetId: id, outcome: 'denied', reason: 'Department still has skills' }); return }
+    setData((d) => ({ ...d, departments: d.departments.filter((x) => x.id !== id) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Deleted department', targetType: 'department', targetId: id, outcome: 'success' })
+  }, [data.skills, currentUser, audit])
+
+  const addSkill = useCallback((skill: Skill) => { setData((d) => ({ ...d, skills: [...d.skills, skill] })); audit({ actorId: skill.createdBy, actorRole: currentUser?.role || 'department_admin', campusId: skill.campusId, departmentId: skill.departmentId, action: 'Added skill', targetType: 'skill', targetId: skill.id, outcome: 'success' }) }, [currentUser, audit])
+  const updateSkill = useCallback((id: string, patch: Partial<Skill>) => { setData((d) => ({ ...d, skills: d.skills.map((s) => s.id === id ? { ...s, ...patch } : s) })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'department_admin', action: 'Updated skill', targetType: 'skill', targetId: id, outcome: 'success' }) }, [currentUser, audit])
+  const deleteSkill = useCallback((id: string) => { setData((d) => ({ ...d, skills: d.skills.filter((s) => s.id !== id) })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'department_admin', action: 'Deleted skill', targetType: 'skill', targetId: id, outcome: 'success' }) }, [currentUser, audit])
+
+  const assignDepartmentAdmin = useCallback((userId: string, departmentId: string) => {
+    const dept = data.departments.find((d) => d.id === departmentId)
+    updateUser(userId, { role: 'department_admin', departmentId, courseId: dept?.courseId })
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', campusId: dept?.campusId, departmentId, action: 'Assigned department admin', targetType: 'user', targetId: userId, outcome: 'success' })
+  }, [data.departments, currentUser, updateUser, audit])
+
+  const addModerationAction = useCallback((reportId: string, action: ModerationAction['action'], note: string) => {
+    setData((d) => ({ ...d, moderationActions: [{ id: uid('ma'), reportId, actorId: currentUser?.id || 'system', action, note, createdAt: new Date().toISOString() }, ...d.moderationActions] }))
+    if (action === 'suspended') {
+      const report = data.reports.find((r) => r.id === reportId)
+      const target = report?.targetType === 'user' ? data.users.find((u) => u.id === report.targetId) : undefined
+      if (target) updateUser(target.id, { verification: 'suspended' })
+    }
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: `Moderation action — ${action}`, targetType: 'report', targetId: reportId, outcome: 'success', reason: note })
+  }, [currentUser, data.reports, data.users, updateUser, audit])
+
   const value: AppContextValue = {
     data, currentUser, theme, toggleTheme: () => setTheme((t) => t === 'light' ? 'dark' : 'light'),
     login, register, logout, getUser, currentCampus, updateUser,
@@ -200,6 +394,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     startConversation, sendMessage, notify, markNotificationsRead, toggleSaved,
     addReport, updateReport, addDeliverable, updateDeliverable,
     addCampus, updateCampus, addCategory, removeCategory, logActivity, resetDemo,
+    audit, createAdminInvitation, acceptInvitation, revokeInvitation,
+    createState, updateState, updateStateSettings,
+    submitApplication, updateApplication, reviewApplication, approveApplication,
+    addCourse, updateCourse, deleteCourse, addDepartment, updateDepartment, deleteDepartment,
+    addSkill, updateSkill, deleteSkill, assignDepartmentAdmin, addModerationAction,
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
