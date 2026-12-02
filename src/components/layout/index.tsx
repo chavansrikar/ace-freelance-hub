@@ -15,9 +15,9 @@ import { PLATFORM_NAME } from '../../lib/constants'
 import type { Role } from '../../types'
 
 export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
-  return <Link to="/" className="flex items-center gap-2.5">
-    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet font-display text-lg font-extrabold text-white shadow-soft">C</span>
-    {!compact && <span className={cn('font-display text-[17px] font-extrabold tracking-tight', light ? 'text-white' : 'text-[var(--text)]')}>{PLATFORM_NAME}</span>}
+  return <Link to="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet font-display text-lg font-extrabold text-white shadow-soft">C</span>
+    {!compact && <span className={cn('whitespace-nowrap font-display text-[17px] font-extrabold tracking-tight', light ? 'text-white' : 'text-[var(--text)]')}>{PLATFORM_NAME}</span>}
   </Link>
 }
 
@@ -43,17 +43,17 @@ export function PublicLayout() {
   const unread = currentUser ? data.notifications.filter((n) => n.userId === currentUser.id && !n.read).length : 0
   return <div className="min-h-screen">
     <header className="sticky top-0 z-50 border-b border-app surface/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
         <Logo />
-        <nav className="hidden items-center gap-6 lg:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>{l.label}</NavLink>)}</nav>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] md:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus?.name.split(' ').slice(0, 2).join(' ') || 'Your campus'}</span>
+        <nav className="hidden items-center gap-4 xl:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('shrink-0 whitespace-nowrap text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>{l.label}</NavLink>)}</nav>
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+          {currentUser && currentCampus && <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] 2xl:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus.name.split(' ').slice(0, 2).join(' ')}</span>}
           <ThemeToggle />
           {currentUser ? <button onClick={() => navigate('/app/dashboard')} className="btn-primary !px-3 !py-2"><Avatar name={currentUser.fullName} src={currentUser.avatar} size={26} /><span className="hidden sm:inline">Dashboard</span>{unread > 0 && <span className="rounded-full bg-white/25 px-1.5 text-[10px]">{unread}</span>}</button> : <><Link to="/login" className="btn-ghost !px-3 !py-2 hidden sm:inline-flex">Log in</Link><Link to="/register" className="btn-primary !px-3 !py-2">Join Now</Link></>}
-          <button className="rounded-xl border border-app p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={18} /> : <Menu size={18} />}</button>
+          <button className="rounded-xl border border-app p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
       </div>
-      {open && <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} className="overflow-hidden border-t border-app surface lg:hidden"><div className="flex flex-col p-4">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-lavender/10">{l.label}</NavLink>)}{!currentUser && <Link to="/login" onClick={() => setOpen(false)} className="mt-2 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-lavender/10">Log in</Link>}</div></motion.nav>}
+      {open && <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} className="overflow-hidden border-t border-app surface xl:hidden"><div className="flex flex-col p-4">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-lavender/10">{l.label}</NavLink>)}{!currentUser && <><Link to="/login" onClick={() => setOpen(false)} className="mt-2 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-lavender/10">Log in</Link><Link to="/register" onClick={() => setOpen(false)} className="btn-primary mt-2">Join Now</Link></>}</div></motion.nav>}
     </header>
     <main><Outlet /></main>
     <footer className="mt-20 border-t border-app">
