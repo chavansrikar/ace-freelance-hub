@@ -62,7 +62,8 @@ Verify: open the production URL, visit `/`, `/login`, `/projects`, sign in with 
 - [x] SPA rewrite configured for client-side routes
 - [x] Secrets excluded from git (`.gitignore`, `.env.example` only)
 - [x] Demo mode works with zero configuration
-- [ ] Remote repository and Vercel URL confirmed at handoff
+- [x] Remote repository created: https://github.com/chavansrikar/campus-freelance-hub
+- [x] Vercel production deployment verified: https://campus-freelance-hub-sandy.vercel.app (all public and deep-link routes returned 200, asset bundle served)
 - [ ] Live auth/storage integration when credentials are provisioned
 
 ## 6. Rollback

@@ -19,7 +19,7 @@ One technical lead integrating structured specialist workstreams: Product/BA, UI
 | 9 | Super Admin & Campus Admin portals | Done | 10 admin screens with real scoped operations and audit log |
 | 10 | Messaging, notifications, reviews | Done | Conversations, messages, notifications, reviews/ratings |
 | 11 | Testing, security & optimisation | Done | Production build verified, route smoke test, QA checklist, RLS review |
-| 12 | GitHub & Vercel deployment | In progress | Repository, README, deployment config; live deploy attempted at handoff |
+| 12 | GitHub & Vercel deployment | Done | Repository pushed, Vercel production URL verified with route checks |
 
 ## Stage gates
 

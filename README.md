@@ -110,8 +110,8 @@ Never commit `.env.local`. Service-role keys and database URLs must remain serve
 
 `vercel.json` configures Vite, `npm run build`, `dist`, and an SPA rewrite for client-side routes. See `DEPLOYMENT.md` for CLI and dashboard steps, backend provisioning and the production checklist.
 
-- GitHub: `https://github.com/chavansrikar/campus-freelance-hub` (confirm after push)
-- Vercel: _pending deployment confirmation_
+- GitHub: [github.com/chavansrikar/campus-freelance-hub](https://github.com/chavansrikar/campus-freelance-hub)
+- Vercel (production, verified): [campus-freelance-hub-sandy.vercel.app](https://campus-freelance-hub-sandy.vercel.app)
 
 ## Known limitations
 

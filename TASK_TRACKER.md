@@ -12,13 +12,13 @@ Legend: ✅ complete · 🔄 in progress · ⏳ planned.
 | E — Admin & platform | Super/Campus admin portals | 10 admin screens, scoped operations, audit log | ✅ |
 | F — QA & testing | Workflow and build verification | Production build, route smoke test, TESTING_REPORT.md | ✅ |
 | G — Security & code review | Authz, isolation, upload safety | RLS review, duplicate-proposal guard, role escalation checks, no secret exposure | ✅ |
-| H — DevOps & deployment | GitHub, Vercel, docs | .gitignore, vercel.json, .env.example, DEPLOYMENT.md, README.md | 🔄 |
+| H — DevOps & deployment | GitHub, Vercel, docs | .gitignore, vercel.json, .env.example, DEPLOYMENT.md, README.md, live production deployment | ✅ |
 
 ## Integration notes
 
 - All agents used one shared `src/types` domain model and one design token set; no disconnected implementations were accepted.
 - The Product/BA workstream ran as a parallel subagent and its output was reviewed by the technical lead before acceptance.
-- Deployment remains in progress until the remote repository and Vercel project are confirmed live at handoff.
+- Deployment confirmed: repository at github.com/chavansrikar/campus-freelance-hub and Vercel production URL campus-freelance-hub-sandy.vercel.app; public and deep-link routes returned 200.
 
 ## Follow-up backlog (post-V1)
 
