@@ -88,6 +88,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `PROJECT_PLAN.md` | 12 development stages and gates |
 | `REQUIREMENTS.md` | Personas, FR/NFRs, competitor analysis, roadmap |
 | `ARCHITECTURE.md` | Layers, tenancy, auth, decisions, limits |
+| `ROLE_ARCHITECTURE.md` | Actor sets, user/admin hierarchy, permission matrix, verification states |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
