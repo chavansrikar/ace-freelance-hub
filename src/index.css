@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --text: #25242C;
+  --muted: #6B6875;
+  --border: #ECE9E4;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #18171D;
+  --surface: #232229;
+  --text: #F5F3EF;
+  --muted: #A8A5B2;
+  --border: #35333D;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .surface { background: var(--surface); }
+  .text-muted { color: var(--muted); }
+  .border-app { border-color: var(--border); }
+  .card {
+    @apply surface rounded-2xl border border-app shadow-soft;
+  }
+  .input {
+    @apply w-full rounded-xl border border-app bg-transparent px-4 py-2.5 text-sm outline-none transition
+      focus:border-violet focus:ring-2 focus:ring-violet/15 placeholder:text-[var(--muted)];
+  }
+  .label { @apply mb-1.5 block text-sm font-medium; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-violet text-white hover:bg-[#6955ad] shadow-soft; }
+  .btn-ghost { @apply btn border border-app surface hover:border-violet/40; }
+  .btn-soft { @apply btn bg-lavender/20 text-violet hover:bg-lavender/35; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-lavender/15 px-3 py-1 text-xs font-medium text-violet;
+  }
+  .section-title { @apply font-display text-2xl font-bold tracking-tight sm:text-3xl; }
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cfcbd6; border-radius: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #44414e; }
+
+.gradient-hero {
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgba(169,155,234,0.35), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgba(244,233,237,0.7), transparent 65%),
+    var(--bg);
+}
+
+.grid-pattern {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+}

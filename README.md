@@ -1,0 +1,127 @@
+# Campus Freelance Hub
+
+A multi-campus freelancing marketplace connecting students, faculty and alumni within a verified college community. V1 is a polished, fully interactive React application that runs in **demo mode with zero configuration**, with a multi-tenant PostgreSQL schema and RLS policies ready for a Supabase or Neon backend.
+
+> **Demo honesty note:** V1 uses realistic local sample data. Budgets and prices are display-only, there are no payment transactions or real money movement, and "verified" statuses in demo mode are seeded sample states — not real institutional verification. No simulated transaction is presented as real.
+
+---
+
+## Quick start
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+```
+
+`npm run build` type-checks and produces `dist/`; `npm run preview` serves the production build.
+
+## Demo accounts
+
+Password for every account: **`demo1234`**
+
+| Role | Email | Landing |
+|---|---|---|
+| Student | `student@campus.dev` | Student dashboard |
+| Faculty | `faculty@campus.dev` | Faculty dashboard + Quick Tasks |
+| Alumni | `alumni@campus.dev` | Alumni dashboard |
+| Campus Admin | `admin@campus.dev` | Scoped campus admin portal |
+| Super Admin | `super@campus.dev` | Platform admin + campus management |
+
+The login screen has one-click fill buttons for each account.
+
+---
+
+## What is implemented
+
+**Public:** premium landing page, Explore Projects (search, category/skill/budget/status filters, sorting), Explore Freelancers, Explore Services, About, How It Works, login and registration.
+
+**Marketplace:** project posting, full project detail with status tracker, apply with cover message/price/delivery, duplicate-application prevention, save/bookmark, similar projects, reports, service packages with fixed price/delivery/revisions.
+
+**Faculty Quick Tasks:** signature 6-step wizard (template → requirements → skills → budget → files → publish) with six academic templates; tasks flow into the same marketplace with a distinct badge.
+
+**Profiles:** student/faculty/alumni profiles with photo upload and preview, skills, bio, portfolio items, GitHub/LinkedIn, availability, privacy control, ratings and reviews.
+
+**Workflows:** role-based dashboards, proposal review (shortlist/accept/reject), project lifecycle transitions, deliverable submission and approval, revision requests, project-scoped messaging, notifications with read states.
+
+**Administration:** Super Admin (campus CRUD, branding/domain/settings, admin assignment, user management, verification queue, project/service moderation, categories, reports, analytics, platform settings) and Campus Admin (same operational tools strictly scoped to their own campus, no campus management). Every action writes an activity-log entry.
+
+**Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+  U[Browser] --> R[React Router + route guards]
+  R --> L[Public / App / Admin layouts]
+  L --> P[Public · App · Admin pages]
+  P --> D[Domain components + UI primitives]
+  D --> S[AppContext: auth, actions, campus-scoped data, persistence]
+  S --> M[(Demo store · localStorage)]
+  S -. optional adapter .-> B[(Supabase / Neon Postgres + Auth + Storage)]
+  B --> RLS[RLS: campus isolation + role checks]
+```
+
+- **Stack:** React 18, Vite 5, TypeScript 5, Tailwind CSS 3, React Router 6, Framer Motion, Lucide React.
+- **State:** one `AppContext` exposing typed actions; all mutations are campus-scoped and persisted locally in demo mode.
+- **Backend adapter:** `src/lib/supabase.ts` creates an anon client when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set. Live CRUD wiring is the next integration step; the RLS migrations are production-ready.
+- **Full details:** `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `DESIGN_SYSTEM.md`.
+
+## Repository layout
+
+```
+src/
+  components/{ui,shared,layout}   Reusable UI, domain cards, layouts and nav
+  context/AppContext.tsx          Auth, actions, scoped data, theme, persistence
+  data/seed.ts                    Realistic sample campuses, users and marketplace data
+  pages/{public,app,admin}        All 33+ application screens
+  types/index.ts                  Central domain model
+  lib/                            Utilities, constants, backend adapter
+supabase/migrations/              Schema, RLS policies, seed SQL
+```
+
+## Documentation
+
+| File | Purpose |
+|---|---|
+| `PROJECT_PLAN.md` | 12 development stages and gates |
+| `REQUIREMENTS.md` | Personas, FR/NFRs, competitor analysis, roadmap |
+| `ARCHITECTURE.md` | Layers, tenancy, auth, decisions, limits |
+| `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
+| `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
+| `TASK_TRACKER.md` | Specialist workstreams and status |
+| `TESTING_REPORT.md` | Executed checks and manual QA matrix |
+| `DEPLOYMENT.md` | GitHub, Vercel and backend setup |
+
+## Environment
+
+Demo mode needs no variables. To prepare a live deployment, copy `.env.example` to `.env.local`:
+
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_DATA_MODE=demo        # switch to live after wiring the adapter
+```
+
+Never commit `.env.local`. Service-role keys and database URLs must remain server-side only.
+
+## Deployment
+
+`vercel.json` configures Vite, `npm run build`, `dist`, and an SPA rewrite for client-side routes. See `DEPLOYMENT.md` for CLI and dashboard steps, backend provisioning and the production checklist.
+
+- GitHub: `https://github.com/chavansrikar/campus-freelance-hub` (confirm after push)
+- Vercel: _pending deployment confirmation_
+
+## Known limitations
+
+- Demo data is per-browser (`localStorage`); it is not shared across devices or users.
+- No real authentication emails, password reset or file upload to storage in demo mode — those flows are handled by Supabase Auth/Storage when configured.
+- No payments, escrow, earnings or invoices in V1.
+- Analytics charts are illustrative sample trends, not live aggregates.
+- The JS bundle is ~150 KB gzipped; route-level code splitting is a follow-up.
+- Live CRUD adapter is scaffolded but not yet wired to every screen.
+
+## Future roadmap
+
+AI freelancer matching and task-description generation, skill verification, campus reputation scores, escrow and milestone payments, freelancer availability calendars, team projects, campus internships, event-based opportunities, multi-campus collaboration, custom campus themes and campus subscriptions. See `REQUIREMENTS.md` for the structured roadmap.
