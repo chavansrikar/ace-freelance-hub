@@ -24,6 +24,7 @@ import {
 } from './pages/public/V11'
 import ProfileAudit from './pages/admin/V12'
 import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
+import Overview from './pages/public/Overview'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { currentUser } = useApp()
@@ -48,6 +49,8 @@ function AppRoutes() {
       <Route path="freelancers/:id" element={<FreelancerProfile />} />
       <Route path="services" element={<ExploreServices />} />
       <Route path="about" element={<About />} />
+      <Route path="overview" element={<Overview />} />
+      <Route path="pitch-deck" element={<Overview />} />
       <Route path="how-it-works" element={<HowItWorks />} />
       <Route path="login" element={<Login />} />
       <Route path="register" element={<Register />} />
