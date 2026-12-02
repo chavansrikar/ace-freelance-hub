@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "seed:demo-admins": "node scripts/seed-demo-admins.mjs",
-    "reset:demo-admins": "node scripts/reset-demo-admins.mjs"
+    "reset:demo-admins": "node scripts/reset-demo-admins.mjs",
+    "test:e2e": "node tests/smoke.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.46.1",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
+    "playwright": "^1.65.2",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",

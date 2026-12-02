@@ -29,7 +29,7 @@ function loadData(): AppData {
         campusApplications: saved.campusApplications ?? fresh.campusApplications,
         courses: saved.courses?.length ? saved.courses : fresh.courses,
         departments: saved.departments?.length ? saved.departments : fresh.departments,
-        skills: saved.skills?.length ? saved.skills : fresh.skills,
+        skills: saved.skills?.length ? [...saved.skills, ...fresh.skills.filter((s) => !saved.skills!.some((x) => x.id === s.id))] : fresh.skills,
         adminInvitations: saved.adminInvitations ?? fresh.adminInvitations,
         adminAuditLogs: saved.adminAuditLogs ?? fresh.adminAuditLogs,
         moderationActions: saved.moderationActions ?? fresh.moderationActions,

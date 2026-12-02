@@ -392,6 +392,7 @@ const skills: Skill[] = [
   sk('sk_dsa', 'Data Structures', 'Computer Science', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
   sk('sk_algo', 'Algorithms', 'Computer Science', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
   // CSE-AIML
+  sk('sk_aiml_python', 'Python', 'Programming', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech'),
   sk('sk_ml', 'Machine Learning', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Intermediate'),
   sk('sk_dl', 'Deep Learning', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Advanced'),
   sk('sk_tf', 'TensorFlow', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Intermediate'),
