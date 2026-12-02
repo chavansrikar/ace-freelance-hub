@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* V1.4 type scale: slightly larger default reading sizes across the product.
+   Declared after Tailwind utilities so utility classes pick up the new sizes. */
+.text-xs { font-size: 0.8125rem; }
+.text-sm { font-size: 0.9375rem; }
+.btn, .label { font-size: 0.9375rem; }
+
 :root {
   color-scheme: light;
   --bg: #FAF9F6;

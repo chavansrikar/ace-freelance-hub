@@ -57,7 +57,7 @@ export default function Landing() {
         <div className="mx-auto max-w-4xl text-center">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet/20 surface px-4 py-2 text-xs font-semibold text-violet shadow-soft"><Sparkles size={14} /> An independent marketplace for campus talent</motion.div>
           <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">Turn Your Campus Skills<br />Into <span className="text-violet">Real Opportunities.</span></motion.h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">Find talented freelancers, discover projects, and collaborate with your college community in one professional marketplace.</motion.p>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">Find talented freelancers, discover projects, and collaborate with your college community in one professional marketplace.</motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-2xl surface p-2 shadow-lift">
             <Search size={18} className="ml-3 text-violet" />
             <input className="w-full bg-transparent py-2 text-sm outline-none placeholder:text-muted" placeholder="Search projects, skills, or services..." onKeyDown={(e) => { if (e.key === 'Enter') navigate(`/projects?q=${encodeURIComponent((e.target as HTMLInputElement).value)}`) }} />
@@ -78,7 +78,7 @@ export default function Landing() {
 
     {/* Identity strip */}
     <section className="border-b border-app surface"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-10 sm:px-6">
-      <div className="max-w-2xl"><span className="text-xs font-bold uppercase tracking-[0.2em] text-violet">Campus Freelance Hub</span><h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">Your Skills. Your Campus. Your Opportunities.</h2><p className="mt-2 text-sm text-muted">Discover freelance opportunities, showcase your talent, and connect with students, faculty, and alumni through your campus community.</p></div>
+      <div className="max-w-2xl"><span className="text-xs font-bold uppercase tracking-[0.2em] text-violet">Campus Freelance Hub</span><h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">Your Skills. Your Campus. Your Opportunities.</h2><p className="mt-2 max-w-3xl text-base text-muted">Discover freelance opportunities, showcase your talent, and connect with students, faculty, and alumni through your campus community.</p></div>
       <div className="flex flex-wrap gap-3"><Link to="/register" className="btn-primary">Join Your Campus <ArrowRight size={15} /></Link><Link to="/projects" className="btn-ghost">Explore Projects</Link></div>
     </div></section>
 
