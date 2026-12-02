@@ -7,7 +7,7 @@ import { Alert, Avatar, Button, Card, Checkbox, Input, Select, Textarea } from '
 import { DEMO_ACCOUNTS, DEPARTMENTS, SKILLS } from '../../lib/constants'
 import { cn } from '../../lib/utils'
 import type { Role } from '../../types'
-import { StudentSkillPicker } from './V11'
+import AcademicSelector, { EMPTY_ACADEMIC, type AcademicSelection } from '../../components/shared/AcademicSelector'
 
 function AuthShell({ children, title, subtitle }: { children: React.ReactNode; title: string; subtitle: string }) {
   return <div className="gradient-hero min-h-[calc(100vh-4rem)]"><div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
@@ -72,19 +72,15 @@ export function Register() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
-  const [campusId, setCampusId] = useState(data.campuses.find((c) => c.status === 'active')?.id || data.campuses[0].id)
-  const [department, setDepartment] = useState(DEPARTMENTS[0])
+  const [phone, setPhone] = useState('')
+  const [intro, setIntro] = useState('')
   const [academicYear, setAcademicYear] = useState('')
   const [graduationYear, setGraduationYear] = useState('')
-  const [phone, setPhone] = useState('')
-  const [courseId, setCourseId] = useState('')
-  const [departmentId, setDepartmentId] = useState('')
   const [avatar, setAvatar] = useState('')
-  const [skills, setSkills] = useState<string[]>([])
+  const [academic, setAcademic] = useState<AcademicSelection>({ ...EMPTY_ACADEMIC, stateId: data.states[0]?.id || '' })
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
 
-  const toggleSkill = (s: string) => setSkills((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s])
   const onPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -94,31 +90,41 @@ export function Register() {
     reader.onload = () => { setAvatar(String(reader.result)); setError('') }
     reader.readAsDataURL(file)
   }
+  const changeAcademic = (next: AcademicSelection) => {
+    setAcademic(next)
+    setError('')
+  }
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (!fullName.trim()) return setError('Enter your full name.')
     if (password !== confirm) return setError('Passwords do not match.')
     if (password.length < 6) return setError('Password must be at least 6 characters.')
+    if (!academic.campusId) return setError('Select your college from the academic identity section.')
     if (!agree) return setError('Please accept the community guidelines.')
-    const res = register({ fullName, email, password, role, campusId, department, academicYear, graduationYear, phone, avatar, skills, courseId: courseId || undefined, departmentId: departmentId || undefined })
+    const departmentName = data.departments.find((d) => d.id === academic.departmentId)?.name || 'General'
+    const res = register({
+      fullName, email, password, role, campusId: academic.campusId, department: departmentName,
+      academicYear, graduationYear, phone, avatar, skills: academic.skills,
+      courseId: academic.courseId || undefined, departmentId: academic.departmentId || undefined,
+      stateId: academic.stateId || undefined, intro,
+    })
     if (!res.ok) return setError(res.error || 'Registration failed.')
     navigate('/app/dashboard', { state: { welcome: true, requiresVerification: res.requiresVerification } })
   }
 
-  const campus = data.campuses.find((c) => c.id === campusId)
+  const campus = data.campuses.find((c) => c.id === academic.campusId)
   const domainMatch = campus && email.toLowerCase().endsWith(campus.emailDomain.toLowerCase())
 
-  return <AuthShell title="Create your account" subtitle="Join your campus community in under two minutes.">
+  return <AuthShell title="Create your account" subtitle="Tell us who you are academically, then choose the skills you can offer.">
     {error && <div className="mb-4"><Alert tone="error">{error}</Alert></div>}
     <form onSubmit={submit} className="space-y-5">
       <div><label className="label">I am joining as</label><div className="grid grid-cols-3 gap-2">{roleOptions.map((r) => <button type="button" key={r.id} onClick={() => setRole(r.id)} className={cn('rounded-xl border p-3 text-left transition', role === r.id ? 'border-violet bg-lavender/12' : 'border-app hover:border-violet/40')}><span className={cn('mb-2 flex h-8 w-8 items-center justify-center rounded-lg', role === r.id ? 'bg-violet text-white' : 'bg-[var(--muted)]/10 text-muted')}>{r.icon}</span><span className="block text-xs font-bold">{r.label}</span><span className="mt-0.5 hidden text-[10px] text-muted sm:block">{r.desc}</span></button>)}</div></div>
-      <div className="flex items-center gap-4"><div className="relative"><Avatar name={fullName || 'You'} src={avatar} size={64} /><button type="button" onClick={() => fileRef.current?.click()} className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-violet text-white shadow"><Upload size={12} /></button><input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} /></div><div className="min-w-0 flex-1"><div className="text-sm font-bold">Profile photo</div><p className="mt-1 text-xs text-muted">Optional now — add a clear photo so classmates can recognise you. JPG/PNG up to 4 MB.</p>{avatar && <button type="button" onClick={() => setAvatar('')} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><X size={12} /> Remove photo</button>}</div></div>
+      <div className="flex items-center gap-4"><div className="relative"><Avatar name={fullName || 'You'} src={avatar} size={64} /><button type="button" onClick={() => fileRef.current?.click()} className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-violet text-white shadow"><Upload size={12} /></button><input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} /></div><div className="min-w-0 flex-1"><div className="text-sm font-bold">Profile photograph</div><p className="mt-1 text-xs text-muted">JPG/PNG up to 4 MB. Shown across the marketplace.</p>{avatar && <button type="button" onClick={() => setAvatar('')} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><X size={12} /> Remove photo</button>}</div></div>
       <div className="grid gap-4 sm:grid-cols-2"><Input label="Full name" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name" /><Input label="Email address" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@campus.edu" /></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Input label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" /><Input label="Confirm password" type="password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat password" /></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Select label="Campus" value={campusId} onChange={(e) => setCampusId(e.target.value)}>{data.campuses.filter((c) => c.status === 'active').map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select><Select label="Department" value={department} onChange={(e) => setDepartment(e.target.value)}>{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</Select></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Input label={role === 'alumni' ? 'Graduation year' : 'Course / academic year'} value={role === 'alumni' ? graduationYear : academicYear} onChange={(e) => role === 'alumni' ? setGraduationYear(e.target.value) : setAcademicYear(e.target.value)} placeholder={role === 'alumni' ? 'e.g. 2021' : 'e.g. 3rd Year'} /><Input label="Phone (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Select label="Course (for recommended skills)" value={courseId} onChange={(e) => { setCourseId(e.target.value); setDepartmentId('') }}><option value="">Select course</option>{data.courses.filter((c) => c.campusId === campusId && c.active).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select><Select label="Department / specialisation" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}><option value="">Select department</option>{data.departments.filter((d) => d.campusId === campusId && d.active && (!courseId || d.courseId === courseId)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</Select></div>
-      <StudentSkillPicker campusId={campusId} courseId={courseId} departmentId={departmentId} selected={skills} onToggle={toggleSkill} fallback={SKILLS} />
+      <div className="grid gap-4 sm:grid-cols-2"><Input label="Phone (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /><Input label={role === 'alumni' ? 'Graduation year' : 'Academic year'} value={role === 'alumni' ? graduationYear : academicYear} onChange={(e) => role === 'alumni' ? setGraduationYear(e.target.value) : setAcademicYear(e.target.value)} placeholder={role === 'alumni' ? 'e.g. 2021' : 'e.g. 3rd Year'} /></div>
+      <Textarea label="Short professional introduction" value={intro} onChange={(e) => setIntro(e.target.value)} placeholder="A sentence or two about what you do and what you are looking for…" rows={3} />
+      <AcademicSelector value={academic} onChange={changeAcademic} />
       <div><div className="mb-2 flex items-center gap-2 text-xs"><Info size={14} className={domainMatch ? 'text-emerald-500' : 'text-amber-500'} />{domainMatch ? <span className="text-emerald-600">Official campus domain detected — your account will be auto-verified.</span> : <span className="text-muted">Using a personal email? Your account will stay <b>pending</b> until a campus admin verifies you.</span>}</div><Checkbox checked={agree} onChange={setAgree} label="I agree to the community guidelines and campus verification rules." /></div>
       <Button type="submit" className="w-full">Create account <ArrowRight size={15} /></Button>
     </form>

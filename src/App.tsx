@@ -22,6 +22,8 @@ import {
 import {
   StateProfilePage, CampusProfilePage, CampusApplyPage, InviteAcceptPage,
 } from './pages/public/V11'
+import ProfileAudit from './pages/admin/V12'
+import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { currentUser } = useApp()
@@ -54,6 +56,9 @@ function AppRoutes() {
       <Route path="campus/:slug" element={<CampusProfilePage />} />
       <Route path="states/:slug" element={<StateProfilePage />} />
       <Route path="invite/:token" element={<InviteAcceptPage />} />
+      <Route path="contact" element={<ContactPage />} />
+      <Route path="privacy" element={<PrivacyPage />} />
+      <Route path="terms" element={<TermsPage />} />
     </Route>
 
     <Route path="app" element={<RequireAuth><AppLayout /></RequireAuth>}>
@@ -78,11 +83,12 @@ function AppRoutes() {
       <Route path="settings" element={<Settings />} />
     </Route>
 
-    <Route path="admin" element={<RequireAuth><RequireRole roles={['super_admin', 'campus_admin']}><AdminLayout /></RequireRole></RequireAuth>}>
+    <Route path="admin" element={<RequireAuth><RequireRole roles={['super_admin', 'state_admin', 'campus_admin', 'department_admin']}><AdminLayout /></RequireRole></RequireAuth>}>
       <Route index element={<AdminHome />} />
       <Route path="applications" element={<RequireRole roles={['super_admin', 'state_admin']}><CampusApplications /></RequireRole>} />
       <Route path="invitations" element={<AdminInvitations />} />
       <Route path="audit" element={<AuditLogs />} />
+      <Route path="profile-audit" element={<ProfileAudit />} />
       <Route path="campus-setup" element={<RequireRole roles={['super_admin', 'campus_admin']}><CampusSetup /></RequireRole>} />
       <Route path="skills" element={<RequireRole roles={['super_admin', 'campus_admin', 'department_admin']}><SkillsManager /></RequireRole>} />
       <Route path="moderation-center" element={<ModerationCenter />} />

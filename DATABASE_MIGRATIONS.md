@@ -6,6 +6,7 @@
 2. `supabase/migrations/002_rls.sql` — base tenant/role RLS
 3. `supabase/migrations/003_seed.sql` — optional base seed
 4. `supabase/migrations/004_v1_1_hierarchy.sql` — V1.1 additive upgrade
+5. `supabase/migrations/005_v1_2_profiles.sql` — V1.2 academic classification and profile auditing
 
 ## What 004 adds
 
@@ -16,6 +17,14 @@
 **New helpers:** `is_state_admin_of(state)`, `is_campus_admin_of(campus)`, `is_department_admin_of(campus, department)`.
 
 **Safety:** every statement is guarded (`IF NOT EXISTS`, `DROP POLICY IF EXISTS`). Existing RLS policies and records are untouched. `admin_audit_logs` has INSERT and SELECT policies only — no UPDATE/DELETE policy, making it append-only for all roles.
+
+## What 005 adds
+
+- `users.intro` — short professional introduction shown on profile cards.
+- Indexes on `(state_id, campus_id, course_id, department_id)`, `(role, verification_status)` and `user_skills(skill_id)` for cascading dropdowns and scoped profile auditing.
+- Foreign keys from `users` to `states`, `courses` and `departments` (guarded).
+- RLS policies allowing State Admins to inspect profiles across their state and Department/Skills Admins to inspect profiles in their department.
+- Explicit confirmation that registration alone never grants `verified` status — only administrators can verify.
 
 ## Neon note
 

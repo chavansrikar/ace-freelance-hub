@@ -49,6 +49,8 @@ The login screen has one-click fill buttons for each account.
 
 **Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
 
+**V1.2 academic profiles & marketplace homepage:** cascading State → College → Course → Department → Skills selection driven by admin-managed data, contextual skill recommendations during registration and profile editing, separated academic identity and professional skills, role-scoped profile auditing with verify/suspend/escalate actions recorded in the audit log, and a new independent marketplace-first public homepage with no placeholder college branding (`/contact`, `/privacy`, `/terms` included).
+
 **V1.1 four-level hierarchy:** Platform Owner → State Admin → Campus Admin → Department/Skills Admin, each with its own dashboard and permissions. Public campus applications with review/request-changes/approve history, secure expiring invitations (no passwords in links), dynamic courses and department structures, pre-filled department skill libraries with onboarding recommendations, append-only administrative audit log, evidence-based fraud/moderation investigations, public shareable state (`/states/:slug`) and campus (`/campus/:slug`) pages, and a public campus application form at `/campus/apply`.
 
 ---
@@ -100,6 +102,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `DATABASE_MIGRATIONS.md` | Migration 004 and Neon notes |
 | `SECURITY_AUDIT.md` | Isolation, escalation, audit and invitation review |
 | `TEST_REPORT.md` | Executed checks and QA matrix |
+| `V1_2_REPORT.md` | V1.2 academic profiles, homepage upgrade and verification |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
