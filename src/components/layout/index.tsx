@@ -5,7 +5,7 @@ import {
   Menu, X, Bell, Search, ChevronDown, LogOut, Settings, User as UserIcon, Sun, Moon,
   LayoutDashboard, BriefcaseBusiness, Users, Sparkles, Files, MessageSquare,
   ShieldCheck, Building2, SlidersHorizontal, Flag, ChartNoAxesCombined, Bookmark,
-  Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers,
+  Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers, Presentation,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import InstallPrompt from '../shared/InstallPrompt'
@@ -30,6 +30,7 @@ const publicLinks = [
   { to: '/projects', label: 'Explore Projects' },
   { to: '/freelancers', label: 'Find Talent' },
   { to: '/services', label: 'Services' },
+  { to: '/overview', label: 'Overview' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/about', label: 'About' },
   { to: '/campus/apply', label: 'For campuses' },
@@ -59,7 +60,7 @@ export function PublicLayout() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div><Logo /><p className="mt-4 max-w-xs text-sm text-muted">A trusted campus marketplace where students, faculty and alumni turn great ideas into real collaborations.</p><div className="mt-4 flex items-center gap-2"><Badge tone="sage">Delhi · Hyderabad · Bengaluru</Badge></div></div>
         <div><h4 className="mb-3 text-sm font-bold">Marketplace</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/projects" className="hover:text-violet">Find projects</Link><Link to="/freelancers" className="hover:text-violet">Find freelancers</Link><Link to="/services" className="hover:text-violet">Browse services</Link><Link to="/faculty-quick-tasks" className="hover:text-violet">Faculty Quick Tasks</Link></div></div>
-        <div><h4 className="mb-3 text-sm font-bold">Platform</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/how-it-works" className="hover:text-violet">How it works</Link><Link to="/about" className="hover:text-violet">About us</Link><Link to="/register" className="hover:text-violet">Join your campus</Link><Link to="/login" className="hover:text-violet">Sign in</Link></div></div>
+        <div><h4 className="mb-3 text-sm font-bold">Platform</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/how-it-works" className="hover:text-violet">How it works</Link><Link to="/about" className="hover:text-violet">About us</Link><Link to="/overview" className="hover:text-violet">Pitch deck / overview</Link><Link to="/register" className="hover:text-violet">Join your campus</Link><Link to="/login" className="hover:text-violet">Sign in</Link></div></div>
         <div><h4 className="mb-3 text-sm font-bold">Campus & legal</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/campus/apply" className="hover:text-violet">Campus Registration</Link><Link to="/contact" className="hover:text-violet">Contact</Link><Link to="/privacy" className="hover:text-violet">Privacy Policy</Link><Link to="/terms" className="hover:text-violet">Terms of Service</Link></div></div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-app py-4"><span className="text-xs text-muted">© {new Date().getFullYear()} {PLATFORM_NAME}. V1 demo build — sample data, no real payments.</span><InstallPrompt /></div>
@@ -116,7 +117,7 @@ function Topbar({ title }: { title?: string }) {
   const unread = currentUser ? data.notifications.filter((n) => n.userId === currentUser.id && !n.read).length : 0
   return <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-app surface/90 px-4 backdrop-blur-xl sm:px-6">
     <div className="flex items-center gap-3"><span className="text-sm font-semibold text-muted">{title || 'Workspace'}</span>{currentCampus && <Badge tone="sage" className="hidden sm:inline-flex">{currentCampus.name}</Badge>}</div>
-    <div className="flex items-center gap-2"><ThemeToggle /><button onClick={() => navigate('/app/notifications')} className="relative rounded-xl border border-app p-2 text-muted hover:text-violet"><Bell size={17} />{unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-violet px-1 text-[9px] font-bold text-white">{unread}</span>}</button>
+    <div className="flex items-center gap-2"><Link to="/overview" className="hidden rounded-xl border border-app p-2 text-muted transition hover:text-violet sm:inline-flex" title="Product overview & pitch deck" aria-label="Product overview"><Presentation size={17} /></Link><ThemeToggle /><button onClick={() => navigate('/app/notifications')} className="relative rounded-xl border border-app p-2 text-muted hover:text-violet"><Bell size={17} />{unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-violet px-1 text-[9px] font-bold text-white">{unread}</span>}</button>
       <div className="relative"><button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 rounded-xl border border-app py-1 pl-1 pr-2"><Avatar name={currentUser?.fullName || 'User'} src={currentUser?.avatar} size={28} /><ChevronDown size={14} className="text-muted" /></button>
         {profileOpen && <div className="surface absolute right-0 top-12 w-60 rounded-2xl border border-app p-2 shadow-lift"><div className="border-b border-app px-2 py-2"><div className="text-sm font-bold">{currentUser?.fullName}</div><div className="text-xs text-muted">{currentUser?.email}</div></div><button onClick={() => { navigate('/app/profile'); setProfileOpen(false) }} className="mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-lavender/10"><UserIcon size={15} /> My profile</button><button onClick={() => { navigate('/app/settings'); setProfileOpen(false) }} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-lavender/10"><Settings size={15} /> Settings</button><button onClick={() => { logout(); navigate('/') }} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-rose-600 hover:bg-rose-50"><LogOut size={15} /> Log out</button></div>}
       </div>

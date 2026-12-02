@@ -49,6 +49,8 @@ The login screen has one-click fill buttons for each account.
 
 **Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
 
+**Pitch-deck overview:** `/overview` (alias `/pitch-deck`) presents an 11-slide, presentation-mode walkthrough of the problem, solution, personas, multi-tenant hierarchy, academic classification, product surface, security, demo traction, business model and roadmap. Linked from the header nav, admin topbar and footer.
+
 **Responsive auth + PWA + demo hierarchy:** compact two-column registration with all fields restored, password eye toggles everywhere, installable PWA with a privacy-safe service worker and offline page, and four demo admin accounts (`*.demo`) with an idempotent Supabase Auth seeder. See `DEMO_ADMIN_SETUP.md`.
 
 **V1.2 academic profiles & marketplace homepage:** cascading State → College → Course → Department → Skills selection driven by admin-managed data, contextual skill recommendations during registration and profile editing, separated academic identity and professional skills, role-scoped profile auditing with verify/suspend/escalate actions recorded in the audit log, and a new independent marketplace-first public homepage with no placeholder college branding (`/contact`, `/privacy`, `/terms` included).
