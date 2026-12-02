@@ -24,6 +24,13 @@ Branch: `feature/ui-pwa-demo-v1-3`. Existing architecture, routes, roles, data a
 | `src/pages/public/Overview.tsx`, `src/App.tsx`, `src/components/layout/index.tsx` | 11-slide pitch-deck overview at `/overview` and `/pitch-deck`, with presentation mode, keyboard navigation and header/footer/topbar links. |
 | `DEMO_ADMIN_SETUP.md` | Demo account table, setup/reset commands, security rules and full hierarchy walkthrough. |
 
+## UI/UX refinement pass
+
+- Global `:focus-visible` ring, reduced-motion support and consistent card/button transitions.
+- Public navigation now shows an animated active underline; header spacing and alignment remain single-row.
+- App layout gains a thumb-friendly **bottom navigation** (Home, Explore, Inbox, Profile) below `lg`, with safe-area padding and content offset so nothing is covered.
+- Modals use `92dvh` and safe-area padding on mobile.
+
 ## Database migrations
 
 **None added.** Existing migrations already provide `users.intro`, academic columns, state/campus/department admin RLS and append-only audit logging (`001`–`005`). The demo seeder uses Supabase Auth for identities, so no plaintext password column was introduced.

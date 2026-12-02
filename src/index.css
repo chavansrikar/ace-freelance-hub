@@ -8,6 +8,18 @@
 .text-sm { font-size: 0.9375rem; }
 .btn, .label { font-size: 0.9375rem; }
 
+/* Consistent, accessible interaction feedback */
+:where(a, button, input, select, textarea, [role='button']):focus-visible {
+  outline: 2px solid #7965C1;
+  outline-offset: 2px;
+}
+.card { transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 :root {
   color-scheme: light;
   --bg: #FAF9F6;

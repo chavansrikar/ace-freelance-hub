@@ -45,7 +45,9 @@ export function PublicLayout() {
     <header className="sticky top-0 z-50 border-b border-app surface/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
         <Logo responsive />
-        <nav className="hidden items-center gap-4 xl:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('shrink-0 whitespace-nowrap text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>{l.label}</NavLink>)}</nav>
+        <nav className="hidden items-center gap-4 xl:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>
+          {({ isActive }) => <>{l.label}{isActive && <motion.span layoutId="public-nav-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-violet" />}</>}
+        </NavLink>)}</nav>
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           {currentUser && currentCampus && <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] 2xl:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus.name.split(' ').slice(0, 2).join(' ')}</span>}
           <ThemeToggle />
@@ -143,7 +145,17 @@ export function AppLayout() {
   return <div className="min-h-screen">
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-app surface lg:block"><SidebarContent items={items} /></aside>
     {mobileOpen && <div className="fixed inset-0 z-40 bg-charcoal/50 lg:hidden" onClick={() => setMobileOpen(false)}><motion.aside initial={{ x: -260 }} animate={{ x: 0 }} className="h-full w-64 surface" onClick={(e) => e.stopPropagation()}><SidebarContent items={items} onNavigate={() => setMobileOpen(false)} /></motion.aside></div>}
-    <div className="lg:pl-64"><Topbar /><div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8"><button className="mb-4 flex items-center gap-2 rounded-xl border border-app px-3 py-2 text-sm lg:hidden" onClick={() => setMobileOpen(true)}><Menu size={16} /> Menu</button><Outlet /></div></div>
+    <div className="lg:pl-64"><Topbar /><div className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:pb-8 lg:py-8"><button className="mb-4 flex items-center gap-2 rounded-xl border border-app px-3 py-2 text-sm lg:hidden" onClick={() => setMobileOpen(true)}><Menu size={16} /> Menu</button><Outlet /></div></div>
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-app surface/95 px-2 pt-1.5 backdrop-blur-xl lg:hidden" style={{ paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom, 0px))' }}>
+      {[
+        { to: '/app/dashboard', label: 'Home', icon: <Home size={19} /> },
+        { to: '/app/projects', label: 'Explore', icon: <BriefcaseBusiness size={19} /> },
+        { to: '/app/messages', label: 'Inbox', icon: <MessageSquare size={19} /> },
+        { to: '/app/profile', label: 'Profile', icon: <UserIcon size={19} /> },
+      ].map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition', isActive ? 'text-violet' : 'text-muted')}>
+        {n.icon}<span>{n.label}</span>
+      </NavLink>)}
+    </nav>
   </div>
 }
 
