@@ -100,7 +100,11 @@ const commonNav: NavItem[] = [
 ]
 
 export function navForRole(role: Role): NavItem[] {
-  if (role === 'state_admin' || role === 'department_admin' || role === 'campus_admin') return [{ to: '/admin', label: 'Administration', icon: <LayoutDashboard size={18} /> }, ...commonNav]
+  if (['super_admin', 'state_admin', 'department_admin', 'campus_admin'].includes(role)) return [
+    { to: '/admin', label: 'Administration', icon: <LayoutDashboard size={18} /> },
+    { to: '/app/dashboard', label: 'Dashboard', icon: <Home size={18} /> },
+    ...commonNav,
+  ]
   if (role === 'faculty') return [...facultyNav, ...commonNav.slice(0, 1), ...commonNav.slice(2)]
   if (role === 'alumni') return [...alumniNav, ...commonNav.slice(0, 1), ...commonNav.slice(2)]
   return [...studentNav, ...commonNav]
@@ -115,8 +119,15 @@ function Topbar({ title }: { title?: string }) {
   const navigate = useNavigate()
   const [profileOpen, setProfileOpen] = useState(false)
   const unread = currentUser ? data.notifications.filter((n) => n.userId === currentUser.id && !n.read).length : 0
+  const role = currentUser?.role
+  const isAdminRole = ['super_admin', 'state_admin', 'campus_admin', 'department_admin'].includes(role || '')
+  const scopeLabel = role === 'super_admin' ? 'All campuses'
+    : role === 'state_admin' ? data.states.find((s) => s.id === currentUser?.stateId)?.name
+    : role === 'campus_admin' ? data.campuses.find((c) => c.id === currentUser?.campusId)?.name
+    : role === 'department_admin' ? data.departments.find((d) => d.id === currentUser?.departmentId)?.name
+    : undefined
   return <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-app surface/90 px-4 backdrop-blur-xl sm:px-6">
-    <div className="flex items-center gap-3"><span className="text-sm font-semibold text-muted">{title || 'Workspace'}</span>{currentCampus && <Badge tone="sage" className="hidden sm:inline-flex">{currentCampus.name}</Badge>}</div>
+    <div className="flex min-w-0 items-center gap-3"><span className="truncate text-sm font-semibold text-muted">{title || (isAdminRole ? 'Administration' : 'Workspace')}</span>{isAdminRole ? <Badge tone="sage" className="hidden shrink-0 sm:inline-flex">{scopeLabel || 'Administration'}</Badge> : currentCampus && <Badge tone="sage" className="hidden shrink-0 sm:inline-flex">{currentCampus.name}</Badge>}</div>
     <div className="flex items-center gap-2"><Link to="/overview" className="hidden rounded-xl border border-app p-2 text-muted transition hover:text-violet sm:inline-flex" title="Product overview & pitch deck" aria-label="Product overview"><Presentation size={17} /></Link><ThemeToggle /><button onClick={() => navigate('/app/notifications')} className="relative rounded-xl border border-app p-2 text-muted hover:text-violet"><Bell size={17} />{unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-violet px-1 text-[9px] font-bold text-white">{unread}</span>}</button>
       <div className="relative"><button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 rounded-xl border border-app py-1 pl-1 pr-2"><Avatar name={currentUser?.fullName || 'User'} src={currentUser?.avatar} size={28} /><ChevronDown size={14} className="text-muted" /></button>
         {profileOpen && <div className="surface absolute right-0 top-12 w-60 rounded-2xl border border-app p-2 shadow-lift"><div className="border-b border-app px-2 py-2"><div className="text-sm font-bold">{currentUser?.fullName}</div><div className="text-xs text-muted">{currentUser?.email}</div></div><button onClick={() => { navigate('/app/profile'); setProfileOpen(false) }} className="mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-lavender/10"><UserIcon size={15} /> My profile</button><button onClick={() => { navigate('/app/settings'); setProfileOpen(false) }} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-lavender/10"><Settings size={15} /> Settings</button><button onClick={() => { logout(); navigate('/') }} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-rose-600 hover:bg-rose-50"><LogOut size={15} /> Log out</button></div>}
