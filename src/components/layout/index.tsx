@@ -14,10 +14,10 @@ import { cn } from '../../lib/utils'
 import { PLATFORM_NAME } from '../../lib/constants'
 import type { Role } from '../../types'
 
-export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+export function Logo({ light = false, compact = false, responsive = false }: { light?: boolean; compact?: boolean; responsive?: boolean }) {
   return <Link to="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet font-display text-lg font-extrabold text-white shadow-soft">C</span>
-    {!compact && <span className={cn('whitespace-nowrap font-display text-[18px] font-extrabold tracking-tight', light ? 'text-white' : 'text-[var(--text)]')}>{PLATFORM_NAME}</span>}
+    {!compact && <span className={cn('whitespace-nowrap font-display text-[18px] font-extrabold tracking-tight', light ? 'text-white' : 'text-[var(--text)]', responsive && 'hidden sm:inline')}>{PLATFORM_NAME}</span>}
   </Link>
 }
 
@@ -44,7 +44,7 @@ export function PublicLayout() {
   return <div className="min-h-screen">
     <header className="sticky top-0 z-50 border-b border-app surface/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
-        <Logo />
+        <Logo responsive />
         <nav className="hidden items-center gap-4 xl:flex">{publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={({ isActive }) => cn('shrink-0 whitespace-nowrap text-sm font-medium transition hover:text-violet', isActive ? 'text-violet' : 'text-muted')}>{l.label}</NavLink>)}</nav>
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           {currentUser && currentCampus && <span className="hidden items-center gap-1.5 rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-[#3f6b52] 2xl:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{currentCampus.name.split(' ').slice(0, 2).join(' ')}</span>}

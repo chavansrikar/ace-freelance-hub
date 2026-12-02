@@ -1,0 +1,11 @@
+import { firefox } from 'playwright'
+const b=await firefox.launch({headless:true}); const p=await b.newPage()
+await p.goto('https://campus-freelance-hub-sandy.vercel.app/register')
+const s=p.locator('select')
+await s.nth(0).selectOption('st_telangana')
+await p.waitForTimeout(400)
+await s.nth(1).selectOption('camp_ace')
+console.log('COURSES', await s.nth(2).locator('option').allTextContents())
+await s.nth(2).selectOption({index:1})
+console.log('DEPTS', await s.nth(3).locator('option').allTextContents())
+await b.close()
