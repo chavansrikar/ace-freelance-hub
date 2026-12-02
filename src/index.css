@@ -54,6 +54,17 @@ body {
   .section-title { @apply font-display text-2xl font-bold tracking-tight sm:text-3xl; }
 }
 
+/* V1.1 mobile-first touch targets */
+@media (pointer: coarse) {
+  button, a.btn, label.btn, select, input[type='file'] + label { min-height: 44px; }
+  .btn, .btn-primary, .btn-ghost, .btn-soft { min-height: 44px; }
+}
+input, select, textarea { font-size: 16px; }
+@media (max-width: 640px) {
+  .card { border-radius: 1rem; }
+  table { font-size: 13px; }
+}
+
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cfcbd6; border-radius: 10px; }

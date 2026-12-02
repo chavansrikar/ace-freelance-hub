@@ -10,6 +10,7 @@ import { Avatar, Badge, Button, Card, Rating, SectionHeading } from '../../compo
 import { ProjectCard, ServiceCard } from '../../components/shared'
 import { formatCurrency } from '../../lib/utils'
 import { PRIMARY_CAMPUS_ID } from '../../data/seed'
+import { HomePageExtra } from './V11'
 
 const categories = [
   { name: 'Presentations', icon: <Presentation size={20} />, tone: 'bg-blush text-[#9a5c73]' },
@@ -92,6 +93,8 @@ export default function Landing() {
 
     {/* Services */}
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20"><SectionHeading eyebrow="Services" title="Ready-made help, on demand" subtitle="Clear packages, fixed prices and delivery timelines from campus freelancers." action={<Link to="/services" className="inline-flex items-center gap-1 text-sm font-semibold text-violet">Browse services <ArrowRight size={15} /></Link>} /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{featuredServices.map((s) => <ServiceCard key={s.id} service={s} />)}</div></section>
+
+    <HomePageExtra />
 
     {/* Trust + CTA */}
     <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24"><div className="grid gap-4 md:grid-cols-3">{[

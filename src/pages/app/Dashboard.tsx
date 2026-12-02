@@ -88,7 +88,8 @@ function AlumniDashboard() {
 function AdminDashboard() {
   const { currentUser, data } = useApp()
   const isSuper = currentUser?.role === 'super_admin'
-  const visibleCampuses = isSuper ? data.campuses : data.campuses.filter((c) => c.id === currentUser!.campusId)
+  const isState = currentUser?.role === 'state_admin'
+  const visibleCampuses = isSuper ? data.campuses : isState ? data.campuses.filter((c) => c.stateId === currentUser!.stateId) : data.campuses.filter((c) => c.id === currentUser!.campusId)
   const ids = visibleCampuses.map((c) => c.id)
   const users = data.users.filter((u) => ids.includes(u.campusId))
   const projects = data.projects.filter((p) => ids.includes(p.campusId))
@@ -103,7 +104,7 @@ export default function Dashboard() {
   const { currentUser } = useApp()
   if (!currentUser) return null
   const role = currentUser.role
-  const isAdmin = role === 'super_admin' || role === 'campus_admin'
+  const isAdmin = ['super_admin', 'campus_admin', 'state_admin', 'department_admin'].includes(role)
   const quickActions = role === 'faculty'
     ? [{ to: '/app/quick-tasks', label: 'Quick Post Task', icon: <Sparkles size={18} /> }, { to: '/app/post-project', label: 'Post a project', icon: <Plus size={18} /> }, { to: '/app/freelancers', label: 'Find talent', icon: <Users size={18} /> }]
     : role === 'alumni'

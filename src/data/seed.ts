@@ -1,4 +1,4 @@
-import type { AppData, Campus, User, Project, Proposal, Service, Conversation, Message, Notification, Review, Deliverable, Category, Report, ActivityLog } from '../types'
+import type { AppData, Campus, User, Project, Proposal, Service, Conversation, Message, Notification, Review, Deliverable, Category, Report, ActivityLog, State, StateSettings, CampusApplication, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction } from '../types'
 
 const daysAgo = (d: number) => new Date(Date.now() - d * 86400000).toISOString()
 const daysFromNow = (d: number) => new Date(Date.now() + d * 86400000).toISOString()
@@ -14,7 +14,8 @@ const campuses: Campus[] = [
     id: C.northbridge, name: 'Northbridge Institute of Technology', slug: 'northbridge',
     description: 'A premier technology campus building the next generation of engineers, designers and problem solvers.',
     location: 'Hyderabad, Telangana', website: 'https://northbridge.edu', emailDomain: '@northbridge.edu',
-    logoColor: '#7965C1', coverGradient: 'from-[#7965C1] via-[#A99BEA] to-[#F4E9ED]', status: 'active',
+    logoColor: '#7965C1', coverGradient: 'from-[#7965C1] via-[#A99BEA] to-[#F4E9ED]', stateId: 'st_telangana',
+    institutionType: 'Institute of Technology', address: 'Northbridge Campus Road, Hyderabad, Telangana', status: 'active',
     createdAt: daysAgo(420),
     settings: { allowStudentPosting: true, requireVerification: true, autoApproveDomain: true },
   },
@@ -22,7 +23,8 @@ const campuses: Campus[] = [
     id: C.lakeside, name: 'Lakeside College of Arts & Science', slug: 'lakeside',
     description: 'A vibrant liberal arts campus where creativity meets rigorous academic inquiry.',
     location: 'Bengaluru, Karnataka', website: 'https://lakeside.edu', emailDomain: '@lakeside.edu',
-    logoColor: '#5E8C78', coverGradient: 'from-[#5E8C78] via-[#DCE8DF] to-[#FAF9F6]', status: 'active',
+    logoColor: '#5E8C78', coverGradient: 'from-[#5E8C78] via-[#DCE8DF] to-[#FAF9F6]', stateId: 'st_karnataka',
+    institutionType: 'Degree College', address: 'Lakeside Road, Bengaluru, Karnataka', status: 'active',
     createdAt: daysAgo(300),
     settings: { allowStudentPosting: true, requireVerification: true, autoApproveDomain: false },
   },
@@ -30,9 +32,19 @@ const campuses: Campus[] = [
     id: C.westfield, name: 'Westfield University', slug: 'westfield',
     description: 'A research-led university connecting ambitious students with meaningful industry collaboration.',
     location: 'Pune, Maharashtra', website: 'https://westfield.edu', emailDomain: '@westfield.edu',
-    logoColor: '#C08A5E', coverGradient: 'from-[#C08A5E] via-[#F4E9ED] to-[#FAF9F6]', status: 'inactive',
+    logoColor: '#C08A5E', coverGradient: 'from-[#C08A5E] via-[#F4E9ED] to-[#FAF9F6]', stateId: 'st_maharashtra',
+    institutionType: 'University', address: 'Westfield Avenue, Pune, Maharashtra', status: 'inactive',
     createdAt: daysAgo(180),
     settings: { allowStudentPosting: false, requireVerification: true, autoApproveDomain: false },
+  },
+  {
+    id: 'camp_ace', name: 'ACE Engineering College', slug: 'ace-engineering-college',
+    description: 'An engineering campus in Telangana with strong programs in computer science, electronics and applied sciences.',
+    location: 'Ghatkesar, Telangana', website: 'https://aceengineering.edu', emailDomain: '@ace.edu',
+    logoColor: '#4E7C9C', coverGradient: 'from-[#4E7C9C] via-[#DCE8DF] to-[#FAF9F6]', stateId: 'st_telangana',
+    institutionType: 'Engineering College', address: 'Ghatkesar, Medchal District, Telangana 501301', status: 'active',
+    createdAt: daysAgo(60),
+    settings: { allowStudentPosting: true, requireVerification: true, autoApproveDomain: true },
   },
 ]
 
@@ -109,6 +121,22 @@ const users: User[] = [
   }),
   u('usr_adminL', C.lakeside, 'Campus Admin (Lakeside)', 'lakeside_admin@campus.dev', 'campus_admin', 'Administration', 'Campus Administrator', {}),
   u('usr_wstu', C.westfield, 'Westfield Student', 'student@westfield.edu', 'student', 'Mechanical Engineering', 'B.Tech 2nd Year', { verification: 'pending' }),
+  u('usr_stateT', C.northbridge, 'Anitha Reddy', 'state@campus.dev', 'state_admin', 'Administration', 'Telangana State Admin', {
+    avatar: 'https://i.pravatar.cc/160?u=statet', stateId: 'st_telangana',
+    bio: 'State administrator responsible for campus onboarding and approvals across Telangana.', privacy: 'private',
+  }),
+  u('usr_aceAdmin', 'camp_ace', 'Dr. Ramesh Babu', 'aceadmin@campus.dev', 'campus_admin', 'Computer Science', 'Campus Administrator', {
+    avatar: 'https://i.pravatar.cc/160?u=aceadmin', stateId: 'st_telangana',
+    bio: 'Campus administrator for ACE Engineering College.', privacy: 'private',
+  }),
+  u('usr_deptAIML', 'camp_ace', 'Priya Nair', 'dept@campus.dev', 'department_admin', 'Computer Science', 'CSE-AIML Skills Admin', {
+    avatar: 'https://i.pravatar.cc/160?u=deptaiml', stateId: 'st_telangana', courseId: 'crs_ace_btech', departmentId: 'dep_ace_aiml',
+    bio: 'Manages the skill catalogue for CSE – Artificial Intelligence and Machine Learning at ACE.', privacy: 'private',
+  }),
+  u('usr_aceStudent', 'camp_ace', 'Siddharth Rao', 'student@ace.edu', 'student', 'CSE - AIML', 'B.Tech 3rd Year', {
+    avatar: 'https://i.pravatar.cc/160?u=acestudent', stateId: 'st_telangana', courseId: 'crs_ace_btech', departmentId: 'dep_ace_aiml',
+    skills: ['Python', 'Machine Learning', 'SQL'], academicYear: '3rd Year', bio: 'Interested in applied ML and data engineering.',
+  }),
 ]
 
 const p = (
@@ -299,6 +327,157 @@ const activityLogs: ActivityLog[] = [
   { id: 'log_4', campusId: C.lakeside, actorId: 'usr_adminL', action: 'Updated settings', detail: 'Manual verification was enabled for Lakeside College.', createdAt: daysAgo(7) },
 ]
 
+// ---------------- V1.1 administrative hierarchy seed ----------------
+const states: State[] = [
+  { id: 'st_telangana', name: 'Telangana', slug: 'telangana', description: 'A growing hub of engineering and technology campuses, connected through a shared verified marketplace.', coverColor: '#7965C1', adminId: 'usr_stateT', createdAt: daysAgo(200) },
+  { id: 'st_karnataka', name: 'Karnataka', slug: 'karnataka', description: 'Colleges across Bengaluru and beyond building a trusted campus talent network.', coverColor: '#5E8C78', createdAt: daysAgo(180) },
+  { id: 'st_maharashtra', name: 'Maharashtra', slug: 'maharashtra', description: 'Universities and institutes onboarding through the state approval workflow.', coverColor: '#C08A5E', createdAt: daysAgo(150) },
+]
+
+const stateSettings: StateSettings[] = states.map((s) => ({ stateId: s.id, requireDocumentReview: true, autoApproveDomain: false, onboardingEnabled: true }))
+
+const courses: Course[] = [
+  { id: 'crs_nb_btech', campusId: C.northbridge, name: 'B.Tech', code: 'BTECH', duration: '4 years', degreeType: 'B.Tech', level: 'Undergraduate', description: 'Bachelor of Technology across engineering disciplines.', active: true },
+  { id: 'crs_ace_btech', campusId: 'camp_ace', name: 'B.Tech', code: 'BTECH', duration: '4 years', degreeType: 'B.Tech', level: 'Undergraduate', description: 'Undergraduate engineering programme.', active: true },
+  { id: 'crs_ace_mtech', campusId: 'camp_ace', name: 'M.Tech', code: 'MTECH', duration: '2 years', degreeType: 'M.Tech', level: 'Postgraduate', description: 'Postgraduate engineering specialisations.', active: true },
+  { id: 'crs_ace_mba', campusId: 'camp_ace', name: 'MBA', code: 'MBA', duration: '2 years', degreeType: 'MBA', level: 'Postgraduate', description: 'Master of Business Administration.', active: true },
+]
+
+const dept = (id: string, campusId: string, courseId: string, name: string, description: string, imageColor: string): Department => ({ id, campusId, courseId, name, description, imageColor, active: true })
+const departments: Department[] = [
+  dept('dep_nb_cs', C.northbridge, 'crs_nb_btech', 'Computer Science & Engineering', 'Core computing, software and systems curriculum.', '#7965C1'),
+  dept('dep_ace_cse', 'camp_ace', 'crs_ace_btech', 'Computer Science and Engineering', 'Foundations of computing, programming and software engineering.', '#7965C1'),
+  dept('dep_ace_aiml', 'camp_ace', 'crs_ace_btech', 'CSE – Artificial Intelligence and Machine Learning', 'Applied AI, machine learning and intelligent systems specialisation.', '#4E7C9C'),
+  dept('dep_ace_ds', 'camp_ace', 'crs_ace_btech', 'CSE – Data Science', 'Data engineering, statistics and analytics specialisation.', '#5E8C78'),
+  dept('dep_ace_iot', 'camp_ace', 'crs_ace_btech', 'CSE – Internet of Things', 'Embedded connectivity and smart systems specialisation.', '#C08A5E'),
+  dept('dep_ace_ece', 'camp_ace', 'crs_ace_btech', 'Electronics and Communication Engineering', 'Electronics, signal processing and communication systems.', '#9A5C73'),
+  dept('dep_ace_eee', 'camp_ace', 'crs_ace_btech', 'Electrical and Electronics Engineering', 'Power systems, machines and electrical design.', '#B4774F'),
+  dept('dep_ace_civil', 'camp_ace', 'crs_ace_btech', 'Civil Engineering', 'Structures, construction and infrastructure.', '#6B8E7F'),
+  dept('dep_ace_mech', 'camp_ace', 'crs_ace_btech', 'Mechanical Engineering', 'Design, manufacturing and thermal systems.', '#4E7C9C'),
+]
+
+const sk = (id: string, name: string, category: string, campusId: string, departmentId: string, courseId: string, level = 'Foundational', recommended = true): Skill => ({
+  id, name, description: `${name} — recommended skill for ${departments.find((d) => d.id === departmentId)?.name || 'this department'}.`,
+  category, campusId, departmentId, courseId, level, active: true, recommended, createdBy: 'usr_deptAIML', createdAt: daysAgo(30),
+})
+
+const skills: Skill[] = [
+  // CSE
+  sk('sk_c', 'C', 'Programming', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_cpp', 'C++', 'Programming', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_java', 'Java', 'Programming', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_python', 'Python', 'Programming', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_js', 'JavaScript', 'Web', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_html', 'HTML', 'Web', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_css', 'CSS', 'Web', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_react', 'React', 'Web', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_node', 'Node.js', 'Web', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_sql', 'SQL', 'Data', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_git', 'Git', 'Tools', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_dsa', 'Data Structures', 'Computer Science', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  sk('sk_algo', 'Algorithms', 'Computer Science', 'camp_ace', 'dep_ace_cse', 'crs_ace_btech'),
+  // CSE-AIML
+  sk('sk_ml', 'Machine Learning', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_dl', 'Deep Learning', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Advanced'),
+  sk('sk_tf', 'TensorFlow', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_pt', 'PyTorch', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_nlp', 'Natural Language Processing', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Advanced'),
+  sk('sk_cv', 'Computer Vision', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Advanced'),
+  sk('sk_genai', 'Generative AI', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Advanced'),
+  sk('sk_prompt', 'Prompt Engineering', 'AI/ML', 'camp_ace', 'dep_ace_aiml', 'crs_ace_btech', 'Foundational', false),
+  // Data Science
+  sk('sk_r', 'R', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_stats', 'Statistics', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_pbi', 'Power BI', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_tableau', 'Tableau', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_viz', 'Data Visualization', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_pandas', 'Pandas', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  sk('sk_numpy', 'NumPy', 'Data', 'camp_ace', 'dep_ace_ds', 'crs_ace_btech'),
+  // ECE / EEE / Civil / Mechanical
+  sk('sk_embedded', 'Embedded Systems', 'Hardware', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_vlsi', 'VLSI', 'Hardware', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech', 'Advanced'),
+  sk('sk_verilog', 'Verilog', 'Hardware', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_matlab', 'MATLAB', 'Tools', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech'),
+  sk('sk_iot', 'Internet of Things', 'Hardware', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_pcb', 'PCB Design', 'Hardware', 'camp_ace', 'dep_ace_ece', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_power', 'Power Systems', 'Electrical', 'camp_ace', 'dep_ace_eee', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_machines', 'Electrical Machines', 'Electrical', 'camp_ace', 'dep_ace_eee', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_pe', 'Power Electronics', 'Electrical', 'camp_ace', 'dep_ace_eee', 'crs_ace_btech', 'Advanced'),
+  sk('sk_electrical', 'Electrical Design', 'Electrical', 'camp_ace', 'dep_ace_eee', 'crs_ace_btech'),
+  sk('sk_plc', 'PLC', 'Electrical', 'camp_ace', 'dep_ace_eee', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_autocad', 'AutoCAD', 'Design', 'camp_ace', 'dep_ace_civil', 'crs_ace_btech'),
+  sk('sk_revit', 'Revit', 'Design', 'camp_ace', 'dep_ace_civil', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_struct', 'Structural Analysis', 'Civil', 'camp_ace', 'dep_ace_civil', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_staad', 'STAAD.Pro', 'Civil', 'camp_ace', 'dep_ace_civil', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_survey', 'Surveying', 'Civil', 'camp_ace', 'dep_ace_civil', 'crs_ace_btech'),
+  sk('sk_solid', 'SolidWorks', 'Design', 'camp_ace', 'dep_ace_mech', 'crs_ace_btech', 'Intermediate'),
+  sk('sk_catia', 'CATIA', 'Design', 'camp_ace', 'dep_ace_mech', 'crs_ace_btech', 'Advanced'),
+  sk('sk_ansys', 'ANSYS', 'Design', 'camp_ace', 'dep_ace_mech', 'crs_ace_btech', 'Advanced'),
+  sk('sk_manufacturing', 'Manufacturing', 'Mechanical', 'camp_ace', 'dep_ace_mech', 'crs_ace_btech'),
+  // Northbridge
+  sk('sk_nb_python', 'Python', 'Programming', C.northbridge, 'dep_nb_cs', 'crs_nb_btech'),
+  sk('sk_nb_react', 'React', 'Web', C.northbridge, 'dep_nb_cs', 'crs_nb_btech', 'Intermediate'),
+  sk('sk_nb_sql', 'SQL', 'Data', C.northbridge, 'dep_nb_cs', 'crs_nb_btech'),
+  sk('sk_nb_ml', 'Machine Learning', 'AI/ML', C.northbridge, 'dep_nb_cs', 'crs_nb_btech', 'Advanced'),
+]
+
+const campusApplications: CampusApplication[] = [
+  {
+    id: 'app_riverbend', stateId: 'st_telangana', institutionName: 'Riverbend Institute of Technology',
+    institutionType: 'Engineering College', district: 'Medchal', address: 'Riverbend Road, Medchal, Telangana 501401',
+    website: 'https://riverbend.edu', officialEmail: 'registrar@riverbend.edu', contactPerson: 'Dr. S. Lakshmi',
+    contactEmail: 'registrar@riverbend.edu', logoColor: '#8A6FBE', bannerColor: '#A99BEA',
+    description: 'A new engineering institute offering programs in computing and electronics, seeking to join the campus marketplace.',
+    courses: ['B.Tech', 'M.Tech'], departments: ['Computer Science and Engineering', 'Electronics and Communication Engineering'],
+    studentPopulation: '2400', documents: ['affiliation_certificate.pdf', 'gst_registration.pdf'],
+    status: 'under_review', applicantName: 'Dr. S. Lakshmi', applicantEmail: 'registrar@riverbend.edu',
+    submittedAt: daysAgo(3), updatedAt: daysAgo(1), reviewedBy: 'usr_stateT',
+    notes: [{ id: 'note_1', authorId: 'usr_stateT', note: 'Affiliation certificate uploaded. Please add the official course structure.', createdAt: daysAgo(2) }],
+  },
+  {
+    id: 'app_hillside', stateId: 'st_telangana', institutionName: 'Hillside Degree College',
+    institutionType: 'Degree College', district: 'Rangareddy', address: 'Hillside Road, Shamshabad, Telangana',
+    website: 'https://hillside.edu', officialEmail: 'principal@hillside.edu', contactPerson: 'Prof. M. Reddy',
+    contactEmail: 'principal@hillside.edu', logoColor: '#5E8C78', bannerColor: '#DCE8DF',
+    description: 'A degree college with strong humanities and commerce programs.',
+    courses: ['BA', 'B.Com'], departments: ['English', 'Commerce', 'Economics'], studentPopulation: '1500',
+    documents: ['institution_registration.pdf'], status: 'additional_info_required',
+    applicantName: 'Prof. M. Reddy', applicantEmail: 'principal@hillside.edu',
+    submittedAt: daysAgo(8), updatedAt: daysAgo(2), reviewedBy: 'usr_stateT',
+    rejectionReason: 'Please upload the recognised institution identity proof.',
+    notes: [{ id: 'note_2', authorId: 'usr_stateT', note: 'Requested institution identity proof before approval.', createdAt: daysAgo(2) }],
+  },
+]
+
+const adminInvitations: AdminInvitation[] = [
+  {
+    id: 'inv_karnataka', role: 'state_admin', stateId: 'st_karnataka', email: 'state.karnataka@campus.dev',
+    fullName: 'Karnataka State Admin', token: 'demo-invite-karnataka-8f3a', status: 'pending',
+    permissions: ['campus_approval', 'campus_admin_creation', 'state_audit'], createdBy: 'usr_super',
+    createdAt: daysAgo(4), expiresAt: daysFromNow(7),
+  },
+  {
+    id: 'inv_ace', role: 'campus_admin', campusId: 'camp_ace', stateId: 'st_telangana',
+    email: 'aceadmin@campus.dev', fullName: 'Dr. Ramesh Babu', token: 'demo-invite-ace-2b91', status: 'accepted',
+    permissions: ['campus_branding', 'course_management', 'department_management', 'user_verification'],
+    createdBy: 'usr_stateT', createdAt: daysAgo(60), expiresAt: daysAgo(53),
+  },
+]
+
+const adminAuditLogs: AdminAuditLog[] = [
+  { id: 'aud_1', actorId: 'usr_stateT', actorRole: 'state_admin', stateId: 'st_telangana', action: 'Reviewed campus application', targetType: 'campus_application', targetId: 'app_riverbend', outcome: 'success', metadata: 'status: under_review', createdAt: daysAgo(2) },
+  { id: 'aud_2', actorId: 'usr_stateT', actorRole: 'state_admin', stateId: 'st_telangana', action: 'Requested additional information', targetType: 'campus_application', targetId: 'app_hillside', outcome: 'success', reason: 'Missing identity proof', createdAt: daysAgo(2) },
+  { id: 'aud_3', actorId: 'usr_aceAdmin', actorRole: 'campus_admin', campusId: 'camp_ace', action: 'Created course', targetType: 'course', targetId: 'crs_ace_btech', outcome: 'success', createdAt: daysAgo(40) },
+  { id: 'aud_4', actorId: 'usr_aceAdmin', actorRole: 'campus_admin', campusId: 'camp_ace', action: 'Assigned department admin', targetType: 'user', targetId: 'usr_deptAIML', outcome: 'success', metadata: 'department: CSE-AIML', createdAt: daysAgo(25) },
+  { id: 'aud_5', actorId: 'usr_deptAIML', actorRole: 'department_admin', campusId: 'camp_ace', departmentId: 'dep_ace_aiml', action: 'Added skill', targetType: 'skill', targetId: 'sk_genai', outcome: 'success', createdAt: daysAgo(20) },
+  { id: 'aud_6', actorId: 'usr_super', actorRole: 'super_admin', action: 'Created state admin invitation', targetType: 'admin_invitation', targetId: 'inv_karnataka', outcome: 'success', createdAt: daysAgo(4) },
+  { id: 'aud_7', actorId: 'usr_krao', actorRole: 'campus_admin', campusId: C.northbridge, action: 'Denied cross-campus access', targetType: 'campus', targetId: 'camp_ace', outcome: 'denied', reason: 'Admin scope is Northbridge only', createdAt: daysAgo(1) },
+]
+
+const moderationActions: ModerationAction[] = [
+  { id: 'ma_1', reportId: 'rep_1', actorId: 'usr_krao', action: 'investigating', note: 'Checking whether the service listing belongs to another campus.', createdAt: daysAgo(1) },
+]
+
 export function buildSeed(): AppData {
   return {
     campuses: structuredClone(campuses), users: structuredClone(users), projects: structuredClone(projects),
@@ -308,6 +487,11 @@ export function buildSeed(): AppData {
     deliverables: structuredClone(deliverables), categories: structuredClone(categories),
     reports: structuredClone(reports), activityLogs: structuredClone(activityLogs),
     savedProjects: [{ userId: 'usr_aarav', projectId: 'prj_4' }, { userId: 'usr_aarav', projectId: 'prj_7' }],
+    states: structuredClone(states), stateSettings: structuredClone(stateSettings),
+    campusApplications: structuredClone(campusApplications), courses: structuredClone(courses),
+    departments: structuredClone(departments), skills: structuredClone(skills),
+    adminInvitations: structuredClone(adminInvitations), adminAuditLogs: structuredClone(adminAuditLogs),
+    moderationActions: structuredClone(moderationActions),
   }
 }
 

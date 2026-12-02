@@ -1,11 +1,14 @@
 import type { Role } from '../types'
 
-export const ROLE_LABELS: Record<Role, string> = {
+export const ROLE_LABELS: Record<string, string> = {
   student: 'Student',
   faculty: 'Faculty',
   alumni: 'Alumni',
   campus_admin: 'Campus Admin',
   super_admin: 'Super Admin',
+  state_admin: 'State Admin',
+  department_admin: 'Department / Skills Admin',
+  guest: 'Guest',
 }
 
 export const SKILLS = [
@@ -82,7 +85,19 @@ export const DEMO_ACCOUNTS = [
   { role: 'Faculty', email: 'faculty@campus.dev', label: 'Dr. Meera Iyer' },
   { role: 'Alumni', email: 'alumni@campus.dev', label: 'Rohan Verma' },
   { role: 'Campus Admin', email: 'admin@campus.dev', label: 'Prof. K. Rao' },
+  { role: 'State Admin', email: 'state@campus.dev', label: 'Telangana State Admin' },
+  { role: 'Skills Admin', email: 'dept@campus.dev', label: 'ACE CSE-AIML Admin' },
   { role: 'Super Admin', email: 'super@campus.dev', label: 'Platform Admin' },
+]
+
+export const INSTITUTION_TYPES = ['University', 'Engineering College', 'Degree College', 'Polytechnic', 'Institute of Technology', 'Other']
+export const DEGREE_TYPES = ['B.Tech', 'M.Tech', 'MBA', 'B.Pharm', 'M.Pharm', 'Diploma', 'B.Sc', 'M.Sc', 'BCA', 'MCA', 'Other']
+export const ACADEMIC_LEVELS = ['Undergraduate', 'Postgraduate', 'Diploma', 'Doctoral']
+export const INDIAN_STATES = [
+  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat',
+  'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh',
+  'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan',
+  'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
 ]
 
 export const PLATFORM_NAME = 'Campus Freelance Hub'

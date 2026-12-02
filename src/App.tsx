@@ -15,6 +15,13 @@ import QuickTasks from './pages/app/QuickTasks'
 import { EditProfile, FreelancerProfile, MyProfile, PortfolioManager } from './pages/app/Profile'
 import { Messages, Notifications, Settings } from './pages/app/Communication'
 import { AdminPage } from './pages/admin'
+import {
+  AdminHome, CampusApplications, AdminInvitations, AuditLogs, CampusSetup,
+  SkillsManager, ModerationCenter, StateProfileManager,
+} from './pages/admin/V11'
+import {
+  StateProfilePage, CampusProfilePage, CampusApplyPage, InviteAcceptPage,
+} from './pages/public/V11'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { currentUser } = useApp()
@@ -43,6 +50,10 @@ function AppRoutes() {
       <Route path="login" element={<Login />} />
       <Route path="register" element={<Register />} />
       <Route path="faculty-quick-tasks" element={<RequireAuth><Navigate to="/app/quick-tasks" replace /></RequireAuth>} />
+      <Route path="campus/apply" element={<CampusApplyPage />} />
+      <Route path="campus/:slug" element={<CampusProfilePage />} />
+      <Route path="states/:slug" element={<StateProfilePage />} />
+      <Route path="invite/:token" element={<InviteAcceptPage />} />
     </Route>
 
     <Route path="app" element={<RequireAuth><AppLayout /></RequireAuth>}>
@@ -68,7 +79,14 @@ function AppRoutes() {
     </Route>
 
     <Route path="admin" element={<RequireAuth><RequireRole roles={['super_admin', 'campus_admin']}><AdminLayout /></RequireRole></RequireAuth>}>
-      <Route index element={<AdminPage page="overview" />} />
+      <Route index element={<AdminHome />} />
+      <Route path="applications" element={<RequireRole roles={['super_admin', 'state_admin']}><CampusApplications /></RequireRole>} />
+      <Route path="invitations" element={<AdminInvitations />} />
+      <Route path="audit" element={<AuditLogs />} />
+      <Route path="campus-setup" element={<RequireRole roles={['super_admin', 'campus_admin']}><CampusSetup /></RequireRole>} />
+      <Route path="skills" element={<RequireRole roles={['super_admin', 'campus_admin', 'department_admin']}><SkillsManager /></RequireRole>} />
+      <Route path="moderation-center" element={<ModerationCenter />} />
+      <Route path="state-profile" element={<RequireRole roles={['state_admin', 'super_admin']}><StateProfileManager /></RequireRole>} />
       <Route path="users" element={<AdminPage page="users" />} />
       <Route path="verifications" element={<AdminPage page="verifications" />} />
       <Route path="projects" element={<AdminPage page="projects" />} />

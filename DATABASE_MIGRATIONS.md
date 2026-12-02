@@ -1,0 +1,35 @@
+# Database Migrations — V1.1
+
+## Order
+
+1. `supabase/migrations/001_schema.sql` — base 33-table schema
+2. `supabase/migrations/002_rls.sql` — base tenant/role RLS
+3. `supabase/migrations/003_seed.sql` — optional base seed
+4. `supabase/migrations/004_v1_1_hierarchy.sql` — V1.1 additive upgrade
+
+## What 004 adds
+
+**Altered existing tables:** `users` (+state_id, course_id, department_id), `campuses` (+state_id, logo_url, banner_url, institution_type, address), `skills` (+description, category, department_id, course_id, level, active, recommended, created_by), `departments` (+course_id with FK, description, image_color, active), `user_skills` (+course_id, department_id).
+
+**New tables:** `states`, `state_settings`, `campus_applications`, `campus_application_notes`, `courses`, `department_admins`, `department_skills`, `course_skills`, `admin_invitations`, `admin_audit_logs`, `moderation_actions`.
+
+**New helpers:** `is_state_admin_of(state)`, `is_campus_admin_of(campus)`, `is_department_admin_of(campus, department)`.
+
+**Safety:** every statement is guarded (`IF NOT EXISTS`, `DROP POLICY IF EXISTS`). Existing RLS policies and records are untouched. `admin_audit_logs` has INSERT and SELECT policies only — no UPDATE/DELETE policy, making it append-only for all roles.
+
+## Neon note
+
+The schema is standard PostgreSQL. In `002_rls.sql` and `004_v1_1_hierarchy.sql`, replace `auth.uid()` with a session setting lookup:
+
+```sql
+CREATE OR REPLACE FUNCTION public.current_app_user_id()
+RETURNS uuid LANGUAGE sql STABLE AS $$
+  SELECT nullif(current_setting('app.user_id', true), '')::uuid
+$$;
+```
+
+Set `app.user_id` per request from your verified session, never from a client-controlled header. Supabase-specific storage policies in `002_rls.sql` must be replaced by your object-store authorisation.
+
+## Reversibility
+
+To roll back V1.1 on a non-production database, drop the new policies and tables in reverse order and drop the added columns. Do not run rollback on production with live administrative data. In the demo runtime, **Settings → Reset demo data** restores the original V1.1 seed without touching any deployed backend.

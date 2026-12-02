@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Eye, EyeOff, ShieldCheck, Sparkles, Upload, X, CheckCircle2, Info, GraduationCap, BriefcaseBusiness, UserRound, MessageSquare } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
@@ -7,6 +7,7 @@ import { Alert, Avatar, Button, Card, Checkbox, Input, Select, Textarea } from '
 import { DEMO_ACCOUNTS, DEPARTMENTS, SKILLS } from '../../lib/constants'
 import { cn } from '../../lib/utils'
 import type { Role } from '../../types'
+import { StudentSkillPicker } from './V11'
 
 function AuthShell({ children, title, subtitle }: { children: React.ReactNode; title: string; subtitle: string }) {
   return <div className="gradient-hero min-h-[calc(100vh-4rem)]"><div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
@@ -22,6 +23,8 @@ function AuthShell({ children, title, subtitle }: { children: React.ReactNode; t
 export function Login() {
   const { login, data } = useApp()
   const navigate = useNavigate()
+  const location = useLocation()
+  const invited = (location.state as { invited?: boolean; email?: string } | null)?.invited
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -38,6 +41,7 @@ export function Login() {
   const quickFill = (mail: string) => { setEmail(mail); setPassword('demo1234'); setError('') }
 
   return <AuthShell title="Welcome back" subtitle="Sign in to continue to your campus workspace.">
+    {invited && <div className="mb-4"><Alert tone="success">Your administrator account is ready. Sign in with the email from your invitation and the password you just created.</Alert></div>}
     {error && <div className="mb-4"><Alert tone="error">{error}</Alert></div>}
     <form onSubmit={submit} className="space-y-4">
       <Input label="Email address" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@campus.edu" />
@@ -73,6 +77,8 @@ export function Register() {
   const [academicYear, setAcademicYear] = useState('')
   const [graduationYear, setGraduationYear] = useState('')
   const [phone, setPhone] = useState('')
+  const [courseId, setCourseId] = useState('')
+  const [departmentId, setDepartmentId] = useState('')
   const [avatar, setAvatar] = useState('')
   const [skills, setSkills] = useState<string[]>([])
   const [agree, setAgree] = useState(false)
@@ -94,7 +100,7 @@ export function Register() {
     if (password !== confirm) return setError('Passwords do not match.')
     if (password.length < 6) return setError('Password must be at least 6 characters.')
     if (!agree) return setError('Please accept the community guidelines.')
-    const res = register({ fullName, email, password, role, campusId, department, academicYear, graduationYear, phone, avatar, skills })
+    const res = register({ fullName, email, password, role, campusId, department, academicYear, graduationYear, phone, avatar, skills, courseId: courseId || undefined, departmentId: departmentId || undefined })
     if (!res.ok) return setError(res.error || 'Registration failed.')
     navigate('/app/dashboard', { state: { welcome: true, requiresVerification: res.requiresVerification } })
   }
@@ -111,7 +117,8 @@ export function Register() {
       <div className="grid gap-4 sm:grid-cols-2"><Input label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" /><Input label="Confirm password" type="password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat password" /></div>
       <div className="grid gap-4 sm:grid-cols-2"><Select label="Campus" value={campusId} onChange={(e) => setCampusId(e.target.value)}>{data.campuses.filter((c) => c.status === 'active').map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select><Select label="Department" value={department} onChange={(e) => setDepartment(e.target.value)}>{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</Select></div>
       <div className="grid gap-4 sm:grid-cols-2"><Input label={role === 'alumni' ? 'Graduation year' : 'Course / academic year'} value={role === 'alumni' ? graduationYear : academicYear} onChange={(e) => role === 'alumni' ? setGraduationYear(e.target.value) : setAcademicYear(e.target.value)} placeholder={role === 'alumni' ? 'e.g. 2021' : 'e.g. 3rd Year'} /><Input label="Phone (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /></div>
-      <div><label className="label">Skills & interests (optional)</label><div className="flex flex-wrap gap-1.5">{SKILLS.map((s) => <button type="button" key={s} onClick={() => toggleSkill(s)} className={cn('rounded-lg border px-2.5 py-1 text-[11px] font-medium transition', skills.includes(s) ? 'border-violet bg-violet text-white' : 'border-app text-muted hover:border-violet/40')}>{skills.includes(s) && '✓ '}{s}</button>)}</div></div>
+      <div className="grid gap-4 sm:grid-cols-2"><Select label="Course (for recommended skills)" value={courseId} onChange={(e) => { setCourseId(e.target.value); setDepartmentId('') }}><option value="">Select course</option>{data.courses.filter((c) => c.campusId === campusId && c.active).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select><Select label="Department / specialisation" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}><option value="">Select department</option>{data.departments.filter((d) => d.campusId === campusId && d.active && (!courseId || d.courseId === courseId)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</Select></div>
+      <StudentSkillPicker campusId={campusId} courseId={courseId} departmentId={departmentId} selected={skills} onToggle={toggleSkill} fallback={SKILLS} />
       <div><div className="mb-2 flex items-center gap-2 text-xs"><Info size={14} className={domainMatch ? 'text-emerald-500' : 'text-amber-500'} />{domainMatch ? <span className="text-emerald-600">Official campus domain detected — your account will be auto-verified.</span> : <span className="text-muted">Using a personal email? Your account will stay <b>pending</b> until a campus admin verifies you.</span>}</div><Checkbox checked={agree} onChange={setAgree} label="I agree to the community guidelines and campus verification rules." /></div>
       <Button type="submit" className="w-full">Create account <ArrowRight size={15} /></Button>
     </form>
