@@ -56,6 +56,12 @@ Verify: open the production URL, visit `/`, `/login`, `/projects`, sign in with 
 6. Enable Email auth, set the site URL and redirect allow-list, and create private `avatars` / `attachments` buckets if not created by the migration.
 7. Never set `SUPABASE_SERVICE_ROLE_KEY` or `DATABASE_URL` as `VITE_*` variables — they must stay server-side only.
 
+### PWA notes
+
+`public/` contains the web manifest, brand icons, `sw.js` and `offline.html`. Vite copies them into `dist/` automatically. The service worker is registered only in production builds and deliberately excludes auth, Supabase, admin, messaging and proposal routes from caching. Installation is progressive enhancement — the site works normally on browsers without install support.
+
+Demo admin accounts are **not** seeded automatically. On staging only, follow `DEMO_ADMIN_SETUP.md` and run `npm run seed:demo-admins` with server-side variables.
+
 ## 5. Production checklist
 
 - [x] `npm run build` passes

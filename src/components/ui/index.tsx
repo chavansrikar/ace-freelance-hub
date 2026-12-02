@@ -1,7 +1,7 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, Star, X } from 'lucide-react'
+import { Check, Star, X, Eye, EyeOff } from 'lucide-react'
 import { cn, initials, statusLabel } from '../../lib/utils'
 
 export function Button({ variant = 'primary', size = 'md', className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -48,6 +48,12 @@ export function Card({ children, className, ...props }: { children: ReactNode; c
 
 export function Input({ label, hint, className, ...props }: InputHTMLAttributes<HTMLInputElement> & { label?: string; hint?: string }) {
   return <div className="w-full"><label className="label">{label}</label><input className={cn('input', className)} {...props} />{hint && <p className="mt-1 text-xs text-muted">{hint}</p>}</div>
+}
+
+/** Password input with an accessible show/hide toggle. */
+export function PasswordInput({ label, hint, className, ...props }: InputHTMLAttributes<HTMLInputElement> & { label?: string; hint?: string }) {
+  const [visible, setVisible] = useState(false)
+  return <div className="w-full"><label className="label">{label}</label><div className="relative"><input className={cn('input pr-11', className)} type={visible ? 'text' : 'password'} {...props} /><button type="button" onClick={() => setVisible((v) => !v)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted transition hover:text-violet focus:outline-none focus:ring-2 focus:ring-violet/30" aria-label={visible ? 'Hide password' : 'Show password'} aria-pressed={visible}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>{hint && <p className="mt-1 text-xs text-muted">{hint}</p>}</div>
 }
 
 export function Textarea({ label, hint, className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label?: string; hint?: string }) {

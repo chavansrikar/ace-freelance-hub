@@ -59,10 +59,10 @@ export default function AcademicSelector({ value, onChange, allowCustomSkills = 
     setCustomSkill('')
   }
 
-  return <div className="space-y-5">
+  return <div className={cn(compact ? 'space-y-3' : 'space-y-5')}>
     <div>
       <div className="mb-3 flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-lavender/18 text-violet"><GraduationCap size={16} /></span><div><div className="text-sm font-bold">Academic identity</div><div className="text-[11px] text-muted">Classified through State → College → Course → Department.</div></div></div>
-      <div className={cn('grid gap-3', compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2')}>
+      <div className={cn('grid sm:grid-cols-2', compact ? 'gap-2' : 'gap-3')}>
         <Select label="State" value={value.stateId} onChange={(e) => onChange({ stateId: e.target.value, campusId: '', courseId: '', departmentId: '', skills: [] })}>
           <option value="">Select state</option>
           {data.states.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}

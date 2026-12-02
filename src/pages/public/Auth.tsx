@@ -1,22 +1,26 @@
 import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Eye, EyeOff, ShieldCheck, Sparkles, Upload, X, CheckCircle2, Info, GraduationCap, BriefcaseBusiness, UserRound, MessageSquare } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Sparkles, Upload, X, CheckCircle2, Info, GraduationCap, BriefcaseBusiness, UserRound, MessageSquare } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { Alert, Avatar, Button, Card, Checkbox, Input, Select, Textarea } from '../../components/ui'
+import { Alert, Avatar, Button, Card, Checkbox, Input, PasswordInput, Select, Textarea } from '../../components/ui'
 import { DEMO_ACCOUNTS, DEPARTMENTS, SKILLS } from '../../lib/constants'
 import { cn } from '../../lib/utils'
 import type { Role } from '../../types'
 import AcademicSelector, { EMPTY_ACADEMIC, type AcademicSelection } from '../../components/shared/AcademicSelector'
 
-function AuthShell({ children, title, subtitle }: { children: React.ReactNode; title: string; subtitle: string }) {
-  return <div className="gradient-hero min-h-[calc(100vh-4rem)]"><div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
-    <div className="hidden flex-col justify-center lg:flex"><span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-violet/20 surface px-4 py-2 text-xs font-semibold text-violet"><Sparkles size={14} /> Your campus, your marketplace</span><h2 className="font-display text-4xl font-extrabold leading-tight tracking-tight">Where campus talent meets real opportunity.</h2><p className="mt-5 max-w-md text-sm leading-relaxed text-muted">A private, verified space for students, faculty and alumni to work together — built for the way colleges actually operate.</p><div className="mt-9 space-y-4">{[
-      { icon: <ShieldCheck size={18} />, t: 'Verification you can trust', d: 'Official domains, admin approval and clear status — no fake profiles.' },
-      { icon: <GraduationCap size={18} />, t: 'One campus, one community', d: 'Every project, service and conversation is isolated to your campus.' },
-      { icon: <BriefcaseBusiness size={18} />, t: 'Work that builds a reputation', d: 'Deliverables, reviews and history that stay with you.' },
-    ].map((f) => <div key={f.t} className="flex gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lavender/20 text-violet">{f.icon}</span><div><div className="text-sm font-bold">{f.t}</div><div className="mt-0.5 text-xs text-muted">{f.d}</div></div></div>)}</div></div>
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="mx-auto w-full max-w-md"><Card className="p-6 sm:p-8"><h1 className="font-display text-2xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-muted">{subtitle}</p><div className="mt-7">{children}</div></Card></motion.div>
+function AuthShell({ children, title, subtitle, wide = false }: { children: React.ReactNode; title: string; subtitle: string; wide?: boolean }) {
+  return <div className="gradient-hero min-h-[calc(100dvh-4rem)]"><div className={cn('mx-auto grid w-full gap-5 px-4 py-5 sm:px-6 lg:py-6', wide ? 'max-w-[1440px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]' : 'max-w-6xl lg:grid-cols-2')}>
+    <div className="hidden flex-col justify-center lg:flex"><span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-violet/20 surface px-3 py-1.5 text-[11px] font-semibold text-violet"><Sparkles size={13} /> Your campus, your marketplace</span>
+      <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight xl:text-4xl">Where campus talent meets real opportunity.</h2>
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">A private, verified space for students, faculty and alumni to work together — built for the way colleges actually operate.</p>
+      <div className="mt-5 space-y-3">{[
+        { icon: <ShieldCheck size={17} />, t: 'Verification you can trust', d: 'Official domains, admin approval and clear status.' },
+        { icon: <GraduationCap size={17} />, t: 'One campus, one community', d: 'Projects and conversations stay within your campus.' },
+        { icon: <BriefcaseBusiness size={17} />, t: 'Work that builds a reputation', d: 'Deliverables, reviews and history that stay with you.' },
+      ].map((f) => <div key={f.t} className="flex gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lavender/20 text-violet">{f.icon}</span><div><div className="text-sm font-bold">{f.t}</div><div className="text-xs text-muted">{f.d}</div></div></div>)}</div>
+    </div>
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={wide ? 'w-full' : 'mx-auto w-full max-w-md'}><Card className={cn('p-5 sm:p-6', wide && 'lg:p-6')}><h1 className="font-display text-xl font-extrabold sm:text-2xl">{title}</h1><p className="mt-1 text-xs text-muted sm:text-sm">{subtitle}</p><div className="mt-4 sm:mt-5">{children}</div></Card></motion.div>
   </div></div>
 }
 
@@ -27,7 +31,6 @@ export function Login() {
   const invited = (location.state as { invited?: boolean; email?: string } | null)?.invited
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [show, setShow] = useState(false)
   const [error, setError] = useState('')
   const [remember, setRemember] = useState(true)
 
@@ -36,7 +39,7 @@ export function Login() {
     const res = login(email, password)
     if (!res.ok) return setError(res.error || 'Unable to sign in.')
     const user = data.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase())!
-    navigate(user.role === 'super_admin' || user.role === 'campus_admin' ? '/admin' : '/app/dashboard')
+    navigate(['super_admin', 'state_admin', 'campus_admin', 'department_admin'].includes(user.role) ? '/admin' : '/app/dashboard')
   }
   const quickFill = (mail: string) => { setEmail(mail); setPassword('demo1234'); setError('') }
 
@@ -45,13 +48,13 @@ export function Login() {
     {error && <div className="mb-4"><Alert tone="error">{error}</Alert></div>}
     <form onSubmit={submit} className="space-y-4">
       <Input label="Email address" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@campus.edu" />
-      <div className="relative"><Input label="Password" type={show ? 'text' : 'password'} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" /><button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-9 text-muted hover:text-violet" aria-label="Toggle password">{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+      <PasswordInput label="Password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
       <div className="flex items-center justify-between"><Checkbox checked={remember} onChange={setRemember} label="Remember me" /><button type="button" onClick={() => setError('Demo mode: password reset is simulated. Use the demo accounts below, or reset in a live Supabase deployment.')} className="text-xs font-semibold text-violet">Forgot password?</button></div>
       {error.startsWith('Demo mode') && <Alert tone="info">{error}</Alert>}
       <Button type="submit" className="w-full">Sign in <ArrowRight size={15} /></Button>
     </form>
-    <div className="my-6 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-[var(--border)]" /> DEMO ACCOUNTS <span className="h-px flex-1 bg-[var(--border)]" /></div>
-    <div className="space-y-1.5">{DEMO_ACCOUNTS.map((a) => <button key={a.email} onClick={() => quickFill(a.email)} className="flex w-full items-center justify-between rounded-xl border border-app px-3 py-2.5 text-left text-sm transition hover:border-violet/40 hover:bg-lavender/8"><span><span className="font-semibold">{a.label}</span><span className="ml-2 text-xs text-muted">{a.role}</span></span><span className="text-xs text-violet">Use →</span></button>)}</div>
+    <div className="my-4 flex items-center gap-3 text-[11px] text-muted"><span className="h-px flex-1 bg-[var(--border)]" /> DEMO ACCOUNTS <span className="h-px flex-1 bg-[var(--border)]" /></div>
+    <div className="grid gap-1.5 sm:grid-cols-2">{DEMO_ACCOUNTS.map((a) => <button key={a.email} onClick={() => quickFill(a.email)} className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-app px-3 py-2 text-left text-sm transition hover:border-violet/40 hover:bg-lavender/8"><span className="min-w-0"><span className="block truncate font-semibold">{a.label}</span><span className="block truncate text-[10px] text-muted">{a.role} · {a.email}</span></span><span className="shrink-0 text-xs text-violet">Use →</span></button>)}</div>
     <p className="mt-3 text-center text-[11px] text-muted">All demo accounts use password <b>demo1234</b>. No real accounts or payments are involved.</p>
     <p className="mt-5 text-center text-sm text-muted">New here? <Link to="/register" className="font-semibold text-violet">Create an account</Link></p>
   </AuthShell>
@@ -116,19 +119,28 @@ export function Register() {
   const campus = data.campuses.find((c) => c.id === academic.campusId)
   const domainMatch = campus && email.toLowerCase().endsWith(campus.emailDomain.toLowerCase())
 
-  return <AuthShell title="Create your account" subtitle="Tell us who you are academically, then choose the skills you can offer.">
-    {error && <div className="mb-4"><Alert tone="error">{error}</Alert></div>}
-    <form onSubmit={submit} className="space-y-5">
-      <div><label className="label">I am joining as</label><div className="grid grid-cols-3 gap-2">{roleOptions.map((r) => <button type="button" key={r.id} onClick={() => setRole(r.id)} className={cn('rounded-xl border p-3 text-left transition', role === r.id ? 'border-violet bg-lavender/12' : 'border-app hover:border-violet/40')}><span className={cn('mb-2 flex h-8 w-8 items-center justify-center rounded-lg', role === r.id ? 'bg-violet text-white' : 'bg-[var(--muted)]/10 text-muted')}>{r.icon}</span><span className="block text-xs font-bold">{r.label}</span><span className="mt-0.5 hidden text-[10px] text-muted sm:block">{r.desc}</span></button>)}</div></div>
-      <div className="flex items-center gap-4"><div className="relative"><Avatar name={fullName || 'You'} src={avatar} size={64} /><button type="button" onClick={() => fileRef.current?.click()} className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-violet text-white shadow"><Upload size={12} /></button><input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} /></div><div className="min-w-0 flex-1"><div className="text-sm font-bold">Profile photograph</div><p className="mt-1 text-xs text-muted">JPG/PNG up to 4 MB. Shown across the marketplace.</p>{avatar && <button type="button" onClick={() => setAvatar('')} className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><X size={12} /> Remove photo</button>}</div></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Input label="Full name" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name" /><Input label="Email address" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@campus.edu" /></div>
-      <div className="grid gap-4 sm:grid-cols-2"><Input label="Phone (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /><Input label={role === 'alumni' ? 'Graduation year' : 'Academic year'} value={role === 'alumni' ? graduationYear : academicYear} onChange={(e) => role === 'alumni' ? setGraduationYear(e.target.value) : setAcademicYear(e.target.value)} placeholder={role === 'alumni' ? 'e.g. 2021' : 'e.g. 3rd Year'} /></div>
-      <Textarea label="Short professional introduction" value={intro} onChange={(e) => setIntro(e.target.value)} placeholder="A sentence or two about what you do and what you are looking for…" rows={3} />
-      <AcademicSelector value={academic} onChange={changeAcademic} />
-      <div><div className="mb-2 flex items-center gap-2 text-xs"><Info size={14} className={domainMatch ? 'text-emerald-500' : 'text-amber-500'} />{domainMatch ? <span className="text-emerald-600">Official campus domain detected — your account will be auto-verified.</span> : <span className="text-muted">Using a personal email? Your account will stay <b>pending</b> until a campus admin verifies you.</span>}</div><Checkbox checked={agree} onChange={setAgree} label="I agree to the community guidelines and campus verification rules." /></div>
-      <Button type="submit" className="w-full">Create account <ArrowRight size={15} /></Button>
+  return <AuthShell wide title="Create your account" subtitle="Tell us who you are academically, then choose the skills you can offer.">
+    {error && <div className="mb-3"><Alert tone="error">{error}</Alert></div>}
+    <form onSubmit={submit} className="space-y-3">
+      <div className="grid gap-3 xl:grid-cols-2">
+        <div className="space-y-3">
+          <section className="rounded-2xl border border-app p-4"><h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-violet">A · Account information</h2>
+            <div className="grid grid-cols-3 gap-2">{roleOptions.map((r) => <button type="button" key={r.id} onClick={() => setRole(r.id)} className={cn('flex min-h-[52px] items-center gap-2 rounded-xl border p-2 text-left transition', role === r.id ? 'border-violet bg-lavender/12' : 'border-app hover:border-violet/40')}><span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', role === r.id ? 'bg-violet text-white' : 'bg-[var(--muted)]/10 text-muted')}>{r.icon}</span><span><span className="block text-xs font-bold">{r.label}</span><span className="hidden text-[10px] text-muted sm:block">{r.desc}</span></span></button>)}</div>
+            <div className="mt-3 flex items-center gap-3"><div className="relative"><Avatar name={fullName || 'You'} src={avatar} size={52} /><button type="button" onClick={() => fileRef.current?.click()} className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-violet text-white shadow"><Upload size={11} /></button><input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} /></div><div className="min-w-0 flex-1"><div className="text-xs font-bold">Profile photograph</div><p className="text-[11px] text-muted">JPG/PNG up to 4 MB.{avatar && <button type="button" onClick={() => setAvatar('')} className="ml-2 font-semibold text-rose-600">Remove</button>}</p></div></div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2"><Input label="Full name" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name" /><Input label="Email address" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@campus.edu" /><Input label="Phone (optional)" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" /><Input label={role === 'alumni' ? 'Graduation year' : 'Academic year'} value={role === 'alumni' ? graduationYear : academicYear} onChange={(e) => role === 'alumni' ? setGraduationYear(e.target.value) : setAcademicYear(e.target.value)} placeholder={role === 'alumni' ? 'e.g. 2021' : 'e.g. 3rd Year'} /></div>
+            <div className="mt-2"><Textarea label="Short professional introduction" value={intro} onChange={(e) => setIntro(e.target.value)} placeholder="A sentence or two about what you do…" rows={2} /></div>
+          </section>
+          <section className="rounded-2xl border border-app p-4"><h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-violet">C · Account completion</h2>
+            <div className="grid gap-2 sm:grid-cols-2"><PasswordInput label="Password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" /><PasswordInput label="Confirm password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat password" /></div>
+            <div className="mt-3 flex items-start gap-2 text-[11px]"><Info size={14} className={domainMatch ? 'mt-0.5 shrink-0 text-emerald-500' : 'mt-0.5 shrink-0 text-amber-500'} />{domainMatch ? <span className="text-emerald-600">Official campus domain detected — auto-verified.</span> : <span className="text-muted">Personal email? Your account stays pending until campus review.</span>}</div>
+            <div className="mt-2"><Checkbox checked={agree} onChange={setAgree} label="I agree to the community guidelines and campus verification rules." /></div>
+            <Button type="submit" className="mt-3 w-full">Create account <ArrowRight size={15} /></Button>
+            <p className="mt-2 text-center text-xs text-muted">Already a member? <Link to="/login" className="font-semibold text-violet">Sign in</Link></p>
+          </section>
+        </div>
+        <section className="rounded-2xl border border-app p-4"><h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-violet">B · Academic identity</h2><AcademicSelector compact value={academic} onChange={changeAcademic} /></section>
+      </div>
     </form>
-    <p className="mt-5 text-center text-sm text-muted">Already a member? <Link to="/login" className="font-semibold text-violet">Sign in</Link></p>
   </AuthShell>
 }
 
