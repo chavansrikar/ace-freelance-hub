@@ -88,7 +88,19 @@ export const DEMO_ACCOUNTS = [
   { role: 'State Admin', email: 'state@campus.dev', label: 'Telangana State Admin' },
   { role: 'Skills Admin', email: 'dept@campus.dev', label: 'ACE CSE-AIML Admin' },
   { role: 'Super Admin', email: 'super@campus.dev', label: 'Platform Admin' },
+  { role: 'Platform Owner', email: 'owner@campusfreelancehub.demo', label: 'Platform Owner (demo)' },
+  { role: 'State Admin', email: 'telangana.admin@campusfreelancehub.demo', label: 'Telangana State Admin (demo)' },
+  { role: 'Campus Admin', email: 'ace.admin@campusfreelancehub.demo', label: 'ACE Campus Admin (demo)' },
+  { role: 'Skills Admin', email: 'cseaiml.admin@campusfreelancehub.demo', label: 'ACE CSE-AIML Admin (demo)' },
 ]
+
+/** Dev/staging only. Demo emails are intentionally not real institutional addresses. */
+export const DEMO_ADMIN_ACCOUNTS = [
+  { level: 'Platform Owner', email: 'owner@campusfreelancehub.demo', role: 'super_admin', scope: 'Entire platform' },
+  { level: 'State Admin', email: 'telangana.admin@campusfreelancehub.demo', role: 'state_admin', scope: 'Telangana' },
+  { level: 'Campus Admin', email: 'ace.admin@campusfreelancehub.demo', role: 'campus_admin', scope: 'ACE Engineering College, Telangana' },
+  { level: 'Department Admin', email: 'cseaiml.admin@campusfreelancehub.demo', role: 'department_admin', scope: 'B.Tech → CSE–AIML, ACE' },
+] as const
 
 export const INSTITUTION_TYPES = ['University', 'Engineering College', 'Degree College', 'Polytechnic', 'Institute of Technology', 'Other']
 export const DEGREE_TYPES = ['B.Tech', 'M.Tech', 'MBA', 'B.Pharm', 'M.Pharm', 'Diploma', 'B.Sc', 'M.Sc', 'BCA', 'MCA', 'Other']

@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "seed:demo-admins": "node scripts/seed-demo-admins.mjs",
+    "reset:demo-admins": "node scripts/reset-demo-admins.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.46.1",

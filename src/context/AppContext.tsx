@@ -14,8 +14,16 @@ function loadData(): AppData {
     if (raw) {
       const saved = JSON.parse(raw) as Partial<AppData>
       // Additive V1.1 migration: never drop existing accounts or records.
+      // Merge seed-only demo admin accounts without overwriting existing records.
+      const existingIds = new Set((saved.users || []).map((u) => u.id))
+      const existingEmails = new Set((saved.users || []).map((u) => u.email.toLowerCase()))
+      const mergedUsers = [
+        ...(saved.users || []),
+        ...fresh.users.filter((u) => !existingIds.has(u.id) && !existingEmails.has(u.email.toLowerCase())),
+      ]
       return {
         ...fresh, ...saved,
+        users: mergedUsers,
         states: saved.states?.length ? saved.states : fresh.states,
         stateSettings: saved.stateSettings?.length ? saved.stateSettings : fresh.stateSettings,
         campusApplications: saved.campusApplications ?? fresh.campusApplications,

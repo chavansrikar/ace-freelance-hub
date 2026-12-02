@@ -6,7 +6,7 @@ import {
   ClipboardCheck, Mail,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { Alert, Avatar, Badge, Button, Card, EmptyState, Input, Select, Textarea } from '../../components/ui'
+import { Alert, Avatar, Badge, Button, Card, EmptyState, Input, PasswordInput, Select, Textarea } from '../../components/ui'
 import { ProjectCard, ServiceCard } from '../../components/shared'
 import { INDIAN_STATES, INSTITUTION_TYPES } from '../../lib/constants'
 
@@ -97,7 +97,7 @@ export function InviteAcceptPage() {
   if (!invite) return <div className="mx-auto max-w-2xl px-4 py-16"><EmptyState icon={<LockKeyhole size={24} />} title="Invitation not found" description="This link is invalid or has already been used." action={<Link to="/login" className="btn-primary">Go to sign in</Link>} /></div>
   return <div className="mx-auto max-w-xl px-4 py-14 sm:px-6"><Card className="p-7"><Badge tone="sage"><ShieldCheck size={11} /> Secure invitation</Badge><h1 className="mt-3 font-display text-2xl font-extrabold">Set up your administrator account</h1><p className="mt-2 text-sm text-muted">You were invited as <b>{invite.fullName}</b> ({invite.role.replace('_', ' ')}). Establish your own password — no password was sent in the invitation.</p>
     {error && <div className="mt-4"><Alert tone="error">{error}</Alert></div>}
-    <form onSubmit={submit} className="mt-6 space-y-4"><div className="flex items-center gap-4"><Avatar name={fullName || invite.fullName} src={avatar} size={64} /><label className="btn-ghost !py-2"><Upload size={15} /> Profile photo<input type="file" accept="image/*" className="hidden" onChange={photo} /></label></div><Input label="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} /><Input label="Official email" value={invite.email} disabled /><Input label="Create password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" /><Input label="Confirm password" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /><div className="flex flex-wrap gap-1">{invite.permissions.map((p) => <Badge key={p} tone="lavender">{p.replace(/_/g, ' ')}</Badge>)}</div><Button type="submit" className="w-full"><CheckCircle2 size={15} /> Accept invitation</Button></form>
+    <form onSubmit={submit} className="mt-6 space-y-4"><div className="flex items-center gap-4"><Avatar name={fullName || invite.fullName} src={avatar} size={64} /><label className="btn-ghost !py-2"><Upload size={15} /> Profile photo<input type="file" accept="image/*" className="hidden" onChange={photo} /></label></div><Input label="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} /><Input label="Official email" value={invite.email} disabled /><PasswordInput label="Create password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" /><PasswordInput label="Confirm password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /><div className="flex flex-wrap gap-1">{invite.permissions.map((p) => <Badge key={p} tone="lavender">{p.replace(/_/g, ' ')}</Badge>)}</div><Button type="submit" className="w-full"><CheckCircle2 size={15} /> Accept invitation</Button></form>
     <p className="mt-4 text-center text-xs text-muted">This invitation expires {new Date(invite.expiresAt).toLocaleDateString('en-IN')}.</p>
   </Card></div>
 }

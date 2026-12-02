@@ -20,9 +20,12 @@
   --border: #35333D;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
+  min-height: 100dvh;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
@@ -63,6 +66,13 @@ input, select, textarea { font-size: 16px; }
 @media (max-width: 640px) {
   .card { border-radius: 1rem; }
   table { font-size: 13px; }
+  .modal-sheet { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Keyboard-friendly mobile forms: keep controls above the on-screen keyboard. */
+@media (max-width: 767px) {
+  input, select, textarea { scroll-margin-bottom: 24px; }
+  .btn, button { -webkit-tap-highlight-color: transparent; }
 }
 
 ::-webkit-scrollbar { width: 9px; height: 9px; }

@@ -8,6 +8,7 @@ import {
   Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
+import InstallPrompt from '../shared/InstallPrompt'
 import { Avatar, Badge } from '../ui'
 import { cn } from '../../lib/utils'
 import { PLATFORM_NAME } from '../../lib/constants'
@@ -61,7 +62,7 @@ export function PublicLayout() {
         <div><h4 className="mb-3 text-sm font-bold">Platform</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/how-it-works" className="hover:text-violet">How it works</Link><Link to="/about" className="hover:text-violet">About us</Link><Link to="/register" className="hover:text-violet">Join your campus</Link><Link to="/login" className="hover:text-violet">Sign in</Link></div></div>
         <div><h4 className="mb-3 text-sm font-bold">Campus & legal</h4><div className="flex flex-col gap-2 text-sm text-muted"><Link to="/campus/apply" className="hover:text-violet">Campus Registration</Link><Link to="/contact" className="hover:text-violet">Contact</Link><Link to="/privacy" className="hover:text-violet">Privacy Policy</Link><Link to="/terms" className="hover:text-violet">Terms of Service</Link></div></div>
       </div>
-      <div className="border-t border-app py-5 text-center text-xs text-muted">© {new Date().getFullYear()} {PLATFORM_NAME}. V1 demo build — sample data, no real payments.</div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-app py-4"><span className="text-xs text-muted">© {new Date().getFullYear()} {PLATFORM_NAME}. V1 demo build — sample data, no real payments.</span><InstallPrompt /></div>
     </footer>
   </div>
 }
