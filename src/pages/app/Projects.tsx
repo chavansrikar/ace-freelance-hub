@@ -219,11 +219,12 @@ export function ProjectDetails() {
         <Card className="p-6"><div className="font-display text-3xl font-extrabold text-violet">{formatCurrency(project.budget)}</div><div className="text-xs text-muted">{project.paymentType === 'fixed' ? 'Fixed-price budget' : 'Hourly rate'} · V1 has no payments</div>
           <div className="mt-5 space-y-1"><InfoRow icon={<CalendarDays size={16} />} label="Deadline" value={formatDate(project.deadline)} /><InfoRow icon={<Users size={16} />} label="Category" value={project.category} /><InfoRow icon={<CircleDollarSign size={16} />} label="Campus" value={data.campuses.find((c) => c.id === project.campusId)?.name || '—'} /></div>
           <div className="mt-5 flex flex-col gap-2">
+            {!isOwner && !currentUser && <Button onClick={() => navigate('/login', { state: { from: `/projects/${project.id}` } })}><Send size={15} /> Sign in to apply</Button>}
             {!isOwner && currentUser?.verification === 'verified' && !myProposal && <Button onClick={() => navigate(`/projects/${project.id}/apply`)}><Send size={15} /> Apply for project</Button>}
-            {!isOwner && currentUser?.verification !== 'verified' && <Button disabled>Verification required</Button>}
+            {!isOwner && currentUser && currentUser.verification !== 'verified' && <Button disabled>Verification required</Button>}
             {myProposal && <Button variant="soft" onClick={() => navigate('/app/my-proposals')}><CheckCircle2 size={15} /> Proposal submitted</Button>}
-            {currentUser && <Button variant="ghost" onClick={() => toggleSaved(project.id)}><Bookmark size={15} className={saved ? 'fill-violet text-violet' : ''} /> {saved ? 'Saved' : 'Save project'}</Button>}
-            {currentUser && !isOwner && <Button variant="ghost" onClick={() => { const cid = startConversation(project.ownerId, project.id); if (cid) navigate(`/app/messages?c=${cid}`) }}><MessageSquare size={15} /> Message owner</Button>}
+            <Button variant="ghost" onClick={() => currentUser ? toggleSaved(project.id) : navigate('/login')}><Bookmark size={15} className={saved ? 'fill-violet text-violet' : ''} /> {saved ? 'Saved' : 'Save project'}</Button>
+            {!isOwner && <Button variant="ghost" onClick={() => { if (!currentUser) return navigate('/login'); const cid = startConversation(project.ownerId, project.id); if (cid) navigate(`/app/messages?c=${cid}`) }}><MessageSquare size={15} /> Message owner</Button>}
             {conversation && <Button variant="ghost" onClick={() => navigate(`/app/messages?c=${conversation.id}`)}><MessageSquare size={15} /> Open project chat</Button>}
           </div>
         </Card>

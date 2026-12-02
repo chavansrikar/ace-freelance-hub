@@ -36,6 +36,7 @@ function AppRoutes() {
       <Route path="projects" element={<ExploreProjects />} />
       <Route path="projects/:id" element={<ProjectDetails />} />
       <Route path="freelancers" element={<ExploreFreelancers />} />
+      <Route path="freelancers/:id" element={<FreelancerProfile />} />
       <Route path="services" element={<ExploreServices />} />
       <Route path="about" element={<About />} />
       <Route path="how-it-works" element={<HowItWorks />} />

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Bookmark, CalendarDays, Clock, MapPin, Sparkles, TrendingUp, Users, Briefcase, CheckCircle2, ArrowUpRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Project, Service, User } from '../../types'
@@ -64,7 +64,8 @@ export function ServiceCard({ service }: { service: Service }) {
 }
 
 export function FreelancerCard({ user }: { user: User }) {
-  const { data, startConversation } = useApp()
+  const { data, startConversation, currentUser } = useApp()
+  const navigate = useNavigate()
   const completed = data.projects.filter((p) => p.status === 'completed' && p.selectedProposalId && data.proposals.some((pr) => pr.id === p.selectedProposalId && pr.freelancerId === user.id)).length || user.completedProjects
   return (
     <Card className="flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-violet/30 hover:shadow-lift">
@@ -76,7 +77,7 @@ export function FreelancerCard({ user }: { user: User }) {
       <p className="mt-3 line-clamp-2 text-sm text-muted">{user.bio || 'Campus member ready to collaborate.'}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">{user.skills.slice(0, 4).map((s) => <span key={s} className="rounded-lg bg-lavender/12 px-2 py-1 text-[11px] font-medium text-violet">{s}</span>)}</div>
       <div className="mt-4 flex items-center justify-between border-t border-app pt-3 text-xs text-muted"><span className="inline-flex items-center gap-1"><CheckCircle2 size={13} className="text-emerald-500" /> {completed} projects</span><span className="inline-flex items-center gap-1"><MapPin size={13} /> {user.department}</span></div>
-      <button onClick={() => startConversation(user.id)} className="btn-soft mt-4 w-full !py-2">Invite to collaborate <ArrowUpRight size={14} /></button>
+      <button onClick={() => { if (!currentUser) return navigate('/login'); startConversation(user.id) }} className="btn-soft mt-4 w-full !py-2">{currentUser ? 'Invite to collaborate' : 'Sign in to collaborate'} <ArrowUpRight size={14} /></button>
     </Card>
   )
 }
