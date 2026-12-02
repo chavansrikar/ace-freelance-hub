@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "seed:demo-admins": "node scripts/seed-demo-admins.mjs",
-    "reset:demo-admins": "node scripts/reset-demo-admins.mjs"
+    "reset:demo-admins": "node scripts/reset-demo-admins.mjs",
+    "test:e2e": "node tests/smoke.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.46.1",
