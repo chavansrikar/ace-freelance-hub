@@ -76,7 +76,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: { open: b
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[100] flex items-end justify-center bg-charcoal/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
-          <motion.div className={cn('surface max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-app p-6 shadow-lift sm:rounded-3xl', widths[size])} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} onMouseDown={(e) => e.stopPropagation()}>
+          <motion.div className={cn('surface modal-sheet max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-app p-6 shadow-lift sm:rounded-3xl', widths[size])} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} onMouseDown={(e) => e.stopPropagation()}>
             <div className="mb-5 flex items-center justify-between gap-4"><h3 className="font-display text-lg font-bold">{title}</h3><button className="rounded-lg p-1.5 hover:bg-[var(--muted)]/10" onClick={onClose} aria-label="Close"><X size={18} /></button></div>
             {children}
           </motion.div>
