@@ -10,6 +10,8 @@
 | Regression of V1 records | Same data check | ✅ All 13 projects, 10 services, 14+ accounts and proposals preserved |
 | Route smoke test (local preview) | `npm run preview -- --port 4174` + HTTP GET | ✅ `/`, `/campus/apply`, `/campus/ace-engineering-college`, `/states/telangana`, `/invite/:token`, `/login`, `/projects` → 200 |
 | SQL review | Manual inspection of `004_v1_1_hierarchy.sql` | ✅ Additive/guarded statements; append-only audit policy; no existing policy dropped |
+| Production deployment | `vercel --prod --yes` from feature branch | ✅ Deployed to https://campus-freelance-hub-sandy.vercel.app |
+| Production route verification | HTTP GET on `/`, `/campus/apply`, `/campus/ace-engineering-college`, `/states/telangana`, `/invite/:token`, `/login`, `/projects`, `/admin` | ✅ All 200; served JS asset hash matches local build (`index-tHKYpp8M.js`) |
 
 Build warning: single chunk > 500 KB (non-blocking; code splitting remains a follow-up).
 

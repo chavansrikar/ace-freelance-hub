@@ -64,6 +64,7 @@ Verify: open the production URL, visit `/`, `/login`, `/projects`, sign in with 
 - [x] Demo mode works with zero configuration
 - [x] Remote repository created: https://github.com/chavansrikar/campus-freelance-hub
 - [x] Vercel production deployment verified: https://campus-freelance-hub-sandy.vercel.app (all public and deep-link routes returned 200, asset bundle served)
+- [x] V1.1 deployed from `feature/admin-hierarchy-v1-1`; new public routes `/campus/apply`, `/campus/:slug`, `/states/:slug`, `/invite/:token` verified at 200
 - [ ] Live auth/storage integration when credentials are provisioned
 
 ## 6. Rollback
