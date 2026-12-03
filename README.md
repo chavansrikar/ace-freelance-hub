@@ -109,6 +109,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `V1_2_REPORT.md` | V1.2 academic profiles, homepage upgrade and verification |
 | `UI_PWA_DEMO_REPORT.md` | Responsive auth layouts, PWA support and demo admin setup |
 | `DEMO_ADMIN_SETUP.md` | Four demo admin accounts, secure Supabase seeding and walkthrough |
+| `SCALABILITY_ROADMAP.md` | Gap analysis vs Upwork/Fiverr/Contra and prioritised scaling plan |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
