@@ -220,6 +220,21 @@ for (const [label, expected] of [
     const grid = await page.locator('form > div').first().evaluate((e) => getComputedStyle(e).gridTemplateColumns)
     assert(grid.split(' ').length === 1, `grid columns: ${grid}`)
   })
+  for (const route of ['/app/dashboard', '/app/projects', '/app/messages', '/app/profile']) {
+    await check(`Mobile ${route} no overflow`, async () => {
+      await loginAs(page, 'Aarav Sharma')
+      await page.goto(`${BASE}${route}`)
+      await page.waitForLoadState('networkidle')
+      await noOverflow(page)
+    })
+  }
+  await check('Mobile bottom navigation works', async () => {
+    const nav = page.locator('nav.fixed.bottom-0')
+    assert(await nav.isVisible(), 'bottom nav missing')
+    assert((await nav.locator('a').count()) === 4, 'bottom nav items missing')
+    const heights = await nav.locator('a').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+    assert(heights.every((h) => h >= 44), `touch targets too small: ${heights}`)
+  })
   await check('No mobile runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
   await ctx.close()
 }
