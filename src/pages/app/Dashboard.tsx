@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { Avatar, Badge, Button, Card, EmptyState, Progress, StatusPill } from '../../components/ui'
-import { MiniStat, PageHeader, ProjectCard, StatCard } from '../../components/shared'
+import { MiniStat, PageHeader, ProjectCard, StatCard, WorkspaceExtras } from '../../components/shared'
 import { formatCurrency, timeAgo } from '../../lib/utils'
 
 function WelcomeBanner() {
@@ -115,5 +115,6 @@ export default function Dashboard() {
     {!isAdmin && <WelcomeBanner />}
     {isAdmin ? <AdminDashboard /> : role === 'faculty' ? <FacultyDashboard /> : role === 'alumni' ? <AlumniDashboard /> : <StudentDashboard />}
     {!isAdmin && <div className="mt-6 flex flex-wrap gap-2 sm:hidden">{quickActions.map((a) => <Link key={a.to} to={a.to} className="btn-ghost !py-2">{a.icon}{a.label}</Link>)}</div>}
+    <WorkspaceExtras />
   </div>
 }

@@ -11,7 +11,7 @@ import {
   Alert, Avatar, Badge, Button, Card, Checkbox, EmptyState, Input, Modal,
   Select, StatusPill, Tabs, Textarea, Progress,
 } from '../../components/ui'
-import { PageHeader, StatCard } from '../../components/shared'
+import { PageHeader, StatCard, WorkspaceExtras } from '../../components/shared'
 import { ACADEMIC_LEVELS, DEGREE_TYPES, INDIAN_STATES, INSTITUTION_TYPES, ROLE_LABELS } from '../../lib/constants'
 import { formatDate, timeAgo, uid } from '../../lib/utils'
 import type { ApplicationStatus, CampusApplication, Course, Department, Role, Skill } from '../../types'
@@ -69,6 +69,7 @@ export function OwnerDashboard() {
     <Card className="mt-6 p-4"><div className="grid gap-3 md:grid-cols-4"><Select label="State" value={state} onChange={(e) => setState(e.target.value)}><option value="">All states</option>{data.states.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select><Select label="Campus" value={campus} onChange={(e) => setCampus(e.target.value)}><option value="">All campuses</option>{data.campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select><Select label="Role" value={role} onChange={(e) => setRole(e.target.value)}><option value="">All roles</option>{Object.entries(ROLE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select><Select label="Status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{['verified', 'pending', 'suspended', 'rejected'].map((s) => <option key={s}>{s}</option>)}</Select></div></Card>
     <div className="mt-6 grid gap-6 lg:grid-cols-2"><Card className="p-5"><h2 className="font-display text-lg font-bold">Administrators</h2><div className="mt-4 space-y-2">{admins.slice(0, 8).map((a) => <div key={a.id} className="flex items-center gap-3 rounded-xl border border-app p-3"><Avatar name={a.fullName} src={a.avatar} size={36} /><div className="min-w-0 flex-1"><div className="text-sm font-semibold">{a.fullName}</div><div className="text-xs text-muted">{ROLE_LABELS[a.role]} · {data.states.find((s) => s.id === a.stateId)?.name || data.campuses.find((c) => c.id === a.campusId)?.name || 'Platform'}</div></div><StatusPill status={a.verification} /></div>)}</div><Link to="/admin/users" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-violet">Manage all users <ChevronRight size={13} /></Link></Card>
       <Card className="p-5"><h2 className="font-display text-lg font-bold">Recent administrative activity</h2><div className="mt-4 space-y-3">{data.adminAuditLogs.slice(0, 8).map((l) => <div key={l.id} className="flex items-start gap-3"><span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${l.outcome === 'denied' ? 'bg-rose-500' : 'bg-violet'}`} /><div><div className="text-sm font-medium">{l.action}</div><div className="text-xs text-muted">{ROLE_LABELS[l.actorRole]} · {timeAgo(l.createdAt)}{l.reason ? ` · ${l.reason}` : ''}</div></div></div>)}</div><Link to="/admin/audit" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-violet">Open full audit log <ChevronRight size={13} /></Link></Card></div>
+    <WorkspaceExtras />
   </div>
 }
 function BriefcaseIcon() { return <Building2 size={19} /> }
