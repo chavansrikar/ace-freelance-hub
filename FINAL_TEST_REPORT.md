@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |---|---|
-| Automated browser checks | **59 / 59 passed** |
+| Automated browser checks | **64 / 64 passed** |
 | Console/page runtime errors | **0** |
 | Horizontal overflow (desktop + 390px mobile) | **0** |
 | TypeScript errors | **0** |
@@ -32,14 +32,21 @@ Dashboard, projects, freelancers, services, my proposals, my services, profile, 
 ### Pitch deck & PWA (5 checks)
 11 slides rendered, presentation mode with 2-minute autoplay controls and working next navigation, manifest valid (`standalone`), offline page/icons/service worker served.
 
-### Mobile 390 × 844 (10 checks)
-Home, register, login, projects, freelancers, overview and campus-apply have no horizontal overflow; mobile menu opens with Join Now; registration stacks to one column; no runtime errors.
+### Mobile 390 × 844 (15 checks)
+Home, register, login, projects, freelancers, overview, campus-apply and four authenticated app pages have no horizontal overflow; mobile menu opens with Join Now; app bottom navigation has four ≥44px touch targets; registration stacks to one column; no runtime errors.
+
+### Accessibility & motion (agent + browser inspection)
+`:focus-visible` outline present, animated public-nav active underline present, reduced-motion transitions collapse to ~0s.
 
 ## Bugs found and fixed during this pass
 
 1. **Mobile login overflow (399px > 390px)** — long demo-account emails forced the card wider than the viewport. Added `min-w-0 w-full overflow-hidden` to demo buttons and their grid.
 2. **CSE–AIML skills missing Python** — registration for the example department showed ML skills but not Python. Added Python to the CSE–AIML recommended library and merge new seed skills into saved demo data.
-3. (Earlier in the same session) header wrapping, student nav shown to Platform Owner, unclear admin heading — all fixed and re-verified here.
+3. **Mobile dashboard overflow (194px)** from an unconstrained grid track holding a long conversation title. Added `.grid > * { min-width: 0 }` and four mobile app routes plus bottom-nav touch-target checks to the suite.
+4. **`.gitignore` hardening** — replaced explicit env variants with `.env*` and `!.env.example`.
+5. (Earlier in the same session) header wrapping, student nav shown to Platform Owner, unclear admin heading — all fixed and re-verified here.
+
+A parallel security-verification agent confirmed all six security/config items passed: route guards, RLS migrations, service-worker exclusions, seeder production guards and no secret exposure. Two other parallel agents hit the free usage limit, so their QA/a11y checks were completed directly.
 
 ## Commands
 

@@ -13,6 +13,7 @@
   outline: 2px solid #7965C1;
   outline-offset: 2px;
 }
+.grid > * { min-width: 0; }
 .card { transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
