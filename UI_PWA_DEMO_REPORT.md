@@ -30,6 +30,7 @@ Branch: `feature/ui-pwa-demo-v1-3`. Existing architecture, routes, roles, data a
 - Public navigation now shows an animated active underline; header spacing and alignment remain single-row.
 - App layout gains a thumb-friendly **bottom navigation** (Home, Explore, Inbox, Profile) below `lg`, with safe-area padding and content offset so nothing is covered.
 - Modals use `92dvh` and safe-area padding on mobile.
+- Dashboards now end with a reusable **"Keep moving"** panel (quick links, contextual getting-started checklist and campus/platform pulse) so the lower area is useful rather than blank. Grid tracks are constrained on mobile to prevent long text from stretching layouts.
 
 ## Database migrations
 
