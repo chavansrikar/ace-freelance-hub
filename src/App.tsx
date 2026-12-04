@@ -25,6 +25,7 @@ import {
 import ProfileAudit from './pages/admin/V12'
 import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
 import Overview from './pages/public/Overview'
+import Impact from './pages/public/Impact'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { currentUser } = useApp()
@@ -50,6 +51,7 @@ function AppRoutes() {
       <Route path="services" element={<ExploreServices />} />
       <Route path="about" element={<About />} />
       <Route path="overview" element={<Overview />} />
+      <Route path="impact" element={<Impact />} />
       <Route path="pitch-deck" element={<Overview />} />
       <Route path="how-it-works" element={<HowItWorks />} />
       <Route path="login" element={<Login />} />
