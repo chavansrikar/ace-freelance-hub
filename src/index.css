@@ -88,6 +88,18 @@ input, select, textarea { font-size: 16px; }
   .modal-sheet { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
+/* Printable pitch sheet */
+.print-only { display: none; }
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .print-sheet { max-width: none !important; padding: 0 !important; }
+  .print-sheet section { break-inside: avoid; }
+  .print-only { display: block !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  .card { box-shadow: none !important; }
+}
+
 /* Keyboard-friendly mobile forms: keep controls above the on-screen keyboard. */
 @media (max-width: 767px) {
   input, select, textarea { scroll-margin-bottom: 24px; }

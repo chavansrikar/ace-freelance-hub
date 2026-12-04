@@ -53,6 +53,13 @@ browser = await firefox.launch({ headless: true })
     assert(await page.locator('header').first().getByRole('link', { name: /Overview/i }).isVisible(), 'Overview link missing')
   })
   await check('Homepage no horizontal overflow', () => noOverflow(page))
+  await check('Impact pitch page renders and has comparison', async () => {
+    await page.goto(`${BASE}/impact`)
+    assert(await page.getByRole('heading', { name: /Every campus can be its own freelance economy/i }).isVisible(), 'impact headline missing')
+    assert((await page.locator('table tbody tr').count()) >= 6, 'comparison rows missing')
+    assert(await page.getByText(/One-page pitch template/i).isVisible(), 'pitch template missing')
+    await noOverflow(page)
+  })
   await check('No homepage runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
   await ctx.close()
 }
@@ -203,7 +210,7 @@ for (const [label, expected] of [
 // ---- Mobile --------------------------------------------------------------
 {
   const { ctx, page, errors } = await newPage({ viewport: { width: 390, height: 844 } })
-  for (const route of ['/', '/register', '/login', '/projects', '/freelancers', '/overview', '/campus/apply']) {
+  for (const route of ['/', '/register', '/login', '/projects', '/freelancers', '/overview', '/impact', '/campus/apply']) {
     await check(`Mobile ${route} no overflow`, async () => {
       await page.goto(`${BASE}${route}`)
       await page.waitForLoadState('networkidle')

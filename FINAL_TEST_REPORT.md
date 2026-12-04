@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |---|---|
-| Automated browser checks | **64 / 64 passed** |
+| Automated browser checks | **66 / 66 passed** |
 | Console/page runtime errors | **0** |
 | Horizontal overflow (desktop + 390px mobile) | **0** |
 | TypeScript errors | **0** |
@@ -14,8 +14,8 @@
 
 ## Coverage
 
-### Public site (6 checks)
-Headline rendering, header single-row alignment, guest campus badge removed, Overview nav link, no overflow, no runtime errors.
+### Public site (8 checks)
+Headline rendering, header single-row alignment, guest campus badge removed, Overview nav link, `/impact` pitch page (headline, comparison rows, pitch template) with no overflow, no runtime errors.
 
 ### Registration (6 checks)
 All required fields present, password eye toggles, cascading State → College → Course → Department → Skills selection, dependent reset on college change, no overflow, no errors.
