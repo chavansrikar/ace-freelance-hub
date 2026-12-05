@@ -62,6 +62,11 @@ browser = await firefox.launch({ headless: true })
     assert(await page.getByText(/One-page pitch template/i).isVisible(), 'pitch template missing')
     await noOverflow(page)
   })
+  await check('Speaker script page lists all slides', async () => {
+    await page.goto(`${BASE}/pitch-script`)
+    assert(await page.getByRole('heading', { name: /Two-minute pitch script/i }).isVisible(), 'script page missing')
+    assert((await page.locator('h2').count()) >= 12, 'scripts missing')
+  })
   await check('Demo guide page and reopenable tour', async () => {
     await page.goto(`${BASE}/demo-guide`)
     assert(await page.getByRole('heading', { name: /How to use Campus Freelance Hub/i }).isVisible(), 'guide page missing')
@@ -196,6 +201,8 @@ for (const [label, expected] of [
     await page.getByRole('button', { name: /Present deck/i }).click()
     assert(await page.getByText(/2 min auto-deck/i).isVisible(), 'auto badge missing')
     assert(await page.getByRole('button', { name: /Pause/i }).isVisible(), 'pause control missing')
+    await page.getByRole('button', { name: /Speaker notes/i }).click()
+    assert(await page.getByText(/What to say · Slide 1/i).isVisible(), 'speaker notes missing')
     const before = (await page.locator('body').innerText()).match(/\d+ \/ 12/)?.[0]
     await page.getByRole('button', { name: /Next/i }).click()
     const after = (await page.locator('body').innerText()).match(/\d+ \/ 12/)?.[0]

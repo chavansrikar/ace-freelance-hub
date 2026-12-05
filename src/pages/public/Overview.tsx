@@ -5,11 +5,12 @@ import {
   ArrowRight, ArrowLeft, X, Presentation, Target, Layers3, Users, BriefcaseBusiness,
   Sparkles, ShieldCheck, GraduationCap, Building2, ChartNoAxesCombined, Rocket,
   CheckCircle2, Network, Zap, Globe2, TrendingUp, CircleDollarSign,
-  Play, Pause, MapPin, FileCheck2,
+  Play, Pause, MapPin, FileCheck2, NotebookPen, Copy,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { Badge, Button, Card } from '../../components/ui'
 import { PLATFORM_NAME } from '../../lib/constants'
+import { pitchScripts } from '../../data/pitchScript'
 
 type Slide = { id: string; kicker: string; title: string; icon: ReactNode; body: ReactNode }
 
@@ -34,6 +35,8 @@ export default function Overview() {
   const [index, setIndex] = useState(0)
   const [presenting, setPresenting] = useState(false)
   const [autoplay, setAutoplay] = useState(true)
+  const [showNotes, setShowNotes] = useState(false)
+  const [copied, setCopied] = useState(false)
   const projects = data.projects.length
   const services = data.services.length
   const verified = data.users.filter((u) => u.verification === 'verified').length
@@ -146,6 +149,8 @@ export default function Overview() {
     },
   ]
 
+  const script = pitchScripts.find((s) => s.id === slides[index].id) || pitchScripts[0]
+
   // Two-minute auto-presenting deck: each slide gets an equal share of 120 s.
   const slideMs = Math.round(120000 / slides.length)
 
@@ -168,17 +173,22 @@ export default function Overview() {
   }, [presenting, slides.length])
 
   if (presenting) return <div className="fixed inset-0 z-[90] overflow-y-auto bg-[var(--bg)]">
-    <div className="sticky top-0 z-10 border-b border-app surface/95 backdrop-blur"><div className="flex items-center justify-between gap-3 px-4 py-3"><div className="flex flex-wrap items-center gap-2"><Presentation size={17} className="text-violet" /><span className="text-sm font-bold">Pitch deck · {slides[index].kicker}</span><Badge tone="gray">{index + 1} / {slides.length}</Badge><Badge tone="lavender">2 min auto-deck</Badge></div><div className="flex shrink-0 items-center gap-2"><button onClick={() => setAutoplay((a) => !a)} className="btn-ghost !py-1.5 !text-xs">{autoplay ? <Pause size={14} /> : <Play size={14} />}{autoplay ? 'Pause' : 'Play'}</button><button onClick={() => setPresenting(false)} className="btn-ghost !py-1.5 !text-xs"><X size={14} /> Exit</button></div></div>
+    <div className="sticky top-0 z-10 border-b border-app surface/95 backdrop-blur"><div className="flex items-center justify-between gap-3 px-4 py-3"><div className="flex flex-wrap items-center gap-2"><Presentation size={17} className="text-violet" /><span className="text-sm font-bold">Pitch deck · {slides[index].kicker}</span><Badge tone="gray">{index + 1} / {slides.length}</Badge><Badge tone="lavender">2 min auto-deck</Badge></div><div className="flex shrink-0 items-center gap-2"><button onClick={() => setShowNotes((n) => !n)} className="btn-ghost !py-1.5 !text-xs"><NotebookPen size={14} /> {showNotes ? 'Hide notes' : 'Speaker notes'}</button><button onClick={() => setAutoplay((a) => !a)} className="btn-ghost !py-1.5 !text-xs">{autoplay ? <Pause size={14} /> : <Play size={14} />}{autoplay ? 'Pause' : 'Play'}</button><button onClick={() => setPresenting(false)} className="btn-ghost !py-1.5 !text-xs"><X size={14} /> Exit</button></div></div>
       <div className="h-1 w-full bg-[var(--muted)]/15">{autoplay && <motion.div key={`${index}-${autoplay}`} className="h-full bg-violet" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: slideMs / 1000, ease: 'linear' }} />}</div>
     </div>
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6"><AnimatePresence mode="wait"><motion.div key={index} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22 }}><SlideShell slide={slides[index]} index={index} total={slides.length} compact /></motion.div></AnimatePresence>
+      {showNotes && <Card className="mt-5 border-violet/25 p-5"><div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><NotebookPen size={16} className="text-violet" /><h3 className="font-display font-bold">What to say · Slide {index + 1}</h3><Badge tone="gray">~{script.seconds}s</Badge></div><Button size="sm" variant="ghost" onClick={() => { navigator.clipboard?.writeText(`${script.title}\n${script.lines.map((l) => `• ${l}`).join('\n')}\nTransition: ${script.transition}`); setCopied(true) }}><Copy size={13} /> {copied ? 'Copied' : 'Copy script'}</Button></div>
+        <div className="mt-3 space-y-2">{script.lines.map((line) => <p key={line} className="flex gap-2 text-sm leading-relaxed text-muted"><span className="text-violet">•</span>{line}</p>)}</div>
+        <p className="mt-3 rounded-xl bg-lavender/10 px-3 py-2 text-xs text-violet"><b>Say next:</b> {script.transition}</p>
+        <Link to="/pitch-script" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-violet">Open full speaker script <ArrowRight size={12} /></Link>
+      </Card>}
       <div className="mt-5 flex items-center justify-between gap-3"><Button variant="ghost" disabled={index === 0} onClick={() => setIndex(index - 1)}><ArrowLeft size={15} /> Previous</Button><div className="flex flex-wrap justify-center gap-1.5">{slides.map((s, i) => <button key={s.id} onClick={() => setIndex(i)} className={`h-2.5 rounded-full transition-all ${i === index ? 'w-7 bg-violet' : 'w-2.5 bg-[var(--muted)]/30'}`} aria-label={`Go to slide ${i + 1}`} />)}</div><Button disabled={index === slides.length - 1} onClick={() => setIndex(index + 1)}>Next <ArrowRight size={15} /></Button></div>
       <p className="mt-3 text-center text-[11px] text-muted">Use ← / → arrow keys to navigate, Esc to exit.</p>
     </div>
   </div>
 
   return <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-    <div className="flex flex-wrap items-end justify-between gap-5"><div><Badge tone="lavender"><Presentation size={12} /> Investor & product overview</Badge><h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">The {PLATFORM_NAME} pitch deck.</h1><p className="mt-3 max-w-2xl text-sm text-muted">What we are solving, who we serve, how the product works, why the architecture scales, and where it goes next — in {slides.length} slides. Presentation mode auto-advances through the full story in about two minutes.</p></div><Button onClick={() => { setIndex(0); setAutoplay(true); setPresenting(true) }}><Play size={15} /> Present deck</Button></div>
+    <div className="flex flex-wrap items-end justify-between gap-5"><div><Badge tone="lavender"><Presentation size={12} /> Investor & product overview</Badge><h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">The {PLATFORM_NAME} pitch deck.</h1><p className="mt-3 max-w-2xl text-sm text-muted">What we are solving, who we serve, how the product works, why the architecture scales, and where it goes next — in {slides.length} slides. Presentation mode auto-advances through the full story in about two minutes.</p></div><div className="flex flex-wrap gap-2"><Button onClick={() => { setIndex(0); setAutoplay(true); setPresenting(true) }}><Play size={15} /> Present deck</Button><Link to="/pitch-script" className="btn-ghost"><NotebookPen size={15} /> Full speaker script</Link></div></div>
     <div className="sticky top-16 z-20 mt-6 flex gap-2 overflow-x-auto rounded-2xl border border-app surface/95 p-2 backdrop-blur">{slides.map((s, i) => <button key={s.id} onClick={() => document.getElementById(`slide-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={`whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition ${i === index ? 'bg-violet text-white' : 'text-muted hover:bg-lavender/10'}`}>{String(i + 1).padStart(2, '0')} · {s.kicker}</button>)}</div>
     <div className="mt-6 space-y-6">{slides.map((s, i) => <div key={s.id} id={`slide-${s.id}`} className="scroll-mt-32" onMouseEnter={() => setIndex(i)}><SlideShell slide={s} index={i} total={slides.length} /></div>)}</div>
     <Card className="mt-8 p-6 text-center"><h2 className="font-display text-xl font-bold">Want to walk through it live?</h2><p className="mt-1 text-sm text-muted">Use presentation mode, or sign in with a demo account to see each workflow in the product.</p><div className="mt-4 flex flex-wrap justify-center gap-2"><Button onClick={() => { setIndex(0); setAutoplay(true); setPresenting(true) }}><Presentation size={15} /> Start presentation</Button><Link to="/login" className="btn-ghost">Open demo accounts</Link></div></Card>
