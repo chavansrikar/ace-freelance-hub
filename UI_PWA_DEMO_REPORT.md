@@ -21,7 +21,7 @@ Branch: `feature/ui-pwa-demo-v1-3`. Existing architecture, routes, roles, data a
 | `src/components/shared/InstallPrompt.tsx`, `src/components/layout/index.tsx` | Optional install prompt in the public footer; safe-area aware footer. |
 | `src/index.css` | Safe-area padding, 100dvh, keyboard-friendly mobile inputs, touch target refinements. |
 | `scripts/seed-demo-admins.mjs`, `scripts/reset-demo-admins.mjs`, `package.json`, `.env.example` | Idempotent Supabase Auth demo seeding and safe reset commands; server-only env template. |
-| `src/pages/public/Overview.tsx`, `src/App.tsx`, `src/components/layout/index.tsx` | 12-slide pitch-deck overview at `/overview` and `/pitch-deck`, with presentation mode, keyboard navigation and header/footer/topbar links. |
+| `src/pages/public/Overview.tsx`, `src/App.tsx`, `src/components/layout/index.tsx` | 16-slide pitch-deck overview at `/overview` and `/pitch-deck`, with presentation mode, keyboard navigation and header/footer/topbar links. |
 | `DEMO_ADMIN_SETUP.md` | Demo account table, setup/reset commands, security rules and full hierarchy walkthrough. |
 
 ## UI/UX refinement pass
