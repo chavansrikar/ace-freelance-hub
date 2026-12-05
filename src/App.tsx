@@ -26,6 +26,8 @@ import ProfileAudit from './pages/admin/V12'
 import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
 import Overview from './pages/public/Overview'
 import Impact from './pages/public/Impact'
+import DemoGuidePage from './pages/public/DemoGuidePage'
+import DemoGuide from './components/shared/DemoGuide'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { currentUser } = useApp()
@@ -52,6 +54,7 @@ function AppRoutes() {
       <Route path="about" element={<About />} />
       <Route path="overview" element={<Overview />} />
       <Route path="impact" element={<Impact />} />
+      <Route path="demo-guide" element={<DemoGuidePage />} />
       <Route path="pitch-deck" element={<Overview />} />
       <Route path="how-it-works" element={<HowItWorks />} />
       <Route path="login" element={<Login />} />
@@ -114,5 +117,5 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><AppProvider><AppRoutes /></AppProvider></BrowserRouter>
+  return <BrowserRouter><AppProvider><AppRoutes /><DemoGuide /></AppProvider></BrowserRouter>
 }

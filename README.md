@@ -49,6 +49,8 @@ The login screen has one-click fill buttons for each account.
 
 **Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
 
+**Guided demo:** first-time visitors see an 8-step visual tour with a clear "Skip — I know how to use it" action. A floating `?` button reopens it anytime, and `/demo-guide` is a permanent full walkthrough page linked from the header/footer and app topbar.
+
 **Impact & pitch showcase:** `/impact` is a polished, printable one-page pitch asset — problem/solution, Upwork/Fiverr comparison, placement flywheel, rollout math, and a reusable pitch skeleton with copy/print actions. Linked in the header, footer and from the deck.
 
 **Pitch-deck overview:** `/overview` (alias `/pitch-deck`) presents an 11-slide, presentation-mode walkthrough of the problem, solution, personas, multi-tenant hierarchy, academic classification, product surface, security, demo traction, business model and roadmap. Linked from the header nav, admin topbar and footer.
