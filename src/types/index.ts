@@ -329,6 +329,42 @@ export interface ModerationAction {
   createdAt: string
 }
 
+// ---- V1.4 Demand Intelligence ----
+export type DemandSearchType = 'freelancer' | 'skill' | 'service' | 'project'
+export type DemandClassificationStatus = 'unclassified' | 'classified' | 'irrelevant'
+
+export interface SearchDemandEvent {
+  id: string
+  searchType: DemandSearchType
+  originalQuery: string
+  normalizedQuery: string
+  classifiedRole: string
+  clusterId: string
+  matchedSkillId?: string
+  resultCount: number
+  stateId?: string
+  campusId?: string
+  departmentId?: string
+  filters: Record<string, string>
+  requesterRef: string
+  classificationStatus: DemandClassificationStatus
+  classificationConfidence: number
+  reviewedBy?: string
+  reviewedAt?: string
+  reviewNote?: string
+  createdAt: string
+}
+
+export interface DemandCluster {
+  id: string
+  name: string
+  description: string
+  color: string
+  keywords: string[]
+  roles: string[]
+  active: boolean
+}
+
 export interface AppData {
   campuses: Campus[]
   users: User[]
@@ -353,4 +389,6 @@ export interface AppData {
   adminInvitations: AdminInvitation[]
   adminAuditLogs: AdminAuditLog[]
   moderationActions: ModerationAction[]
+  demandEvents: SearchDemandEvent[]
+  demandClusters: DemandCluster[]
 }

@@ -23,6 +23,7 @@ import {
   StateProfilePage, CampusProfilePage, CampusApplyPage, InviteAcceptPage,
 } from './pages/public/V11'
 import ProfileAudit from './pages/admin/V12'
+import DemandIntelligence from './pages/admin/Demand'
 import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
 import Overview from './pages/public/Overview'
 import Impact from './pages/public/Impact'
@@ -99,6 +100,7 @@ function AppRoutes() {
       <Route path="invitations" element={<AdminInvitations />} />
       <Route path="audit" element={<AuditLogs />} />
       <Route path="profile-audit" element={<ProfileAudit />} />
+      <Route path="demand" element={<RequireRole roles={['super_admin', 'state_admin']}><DemandIntelligence /></RequireRole>} />
       <Route path="campus-setup" element={<RequireRole roles={['super_admin', 'campus_admin']}><CampusSetup /></RequireRole>} />
       <Route path="skills" element={<RequireRole roles={['super_admin', 'campus_admin', 'department_admin']}><SkillsManager /></RequireRole>} />
       <Route path="moderation-center" element={<ModerationCenter />} />

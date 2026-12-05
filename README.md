@@ -57,6 +57,8 @@ The login screen has one-click fill buttons for each account.
 
 **Multi-campus:** all tenant entities carry `campus_id`; every query is campus-scoped; campus admin cannot read or modify another campus; 33-table relational schema with Row Level Security policies.
 
+**Demand Intelligence:** zero-result searches become privacy-safe demand signals with deterministic skill clustering, Owner/State Admin dashboards, unclassified review and editable taxonomy (`/admin/demand`). No fabricated events are seeded.
+
 **Guided demo:** first-time visitors see an 8-step visual tour with a clear "Skip — I know how to use it" action. A floating `?` button reopens it anytime, and `/demo-guide` is a permanent full walkthrough page linked from the header/footer and app topbar.
 
 **Impact & pitch showcase:** `/impact` is a polished, printable one-page pitch asset — problem/solution, Upwork/Fiverr comparison, placement flywheel, rollout math, and a reusable pitch skeleton with copy/print actions. Linked in the header, footer and from the deck.
@@ -124,6 +126,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `UI_PWA_DEMO_REPORT.md` | Responsive auth layouts, PWA support and demo admin setup |
 | `DEMO_ADMIN_SETUP.md` | Four demo admin accounts, secure Supabase seeding and walkthrough |
 | `SCALABILITY_ROADMAP.md` | Gap analysis vs Upwork/Fiverr/Contra and prioritised scaling plan |
+| `DEMAND_INTELLIGENCE.md` | Unmet-demand tracking, classification, dashboards, privacy and RLS |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
