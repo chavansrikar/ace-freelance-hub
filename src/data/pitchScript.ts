@@ -103,6 +103,43 @@ export const pitchScripts: PitchScript[] = [
     transition: 'This work is being carried by a small, focused team.',
   },
   {
+    id: 'demand-problem', kicker: 'Demand Intelligence · Problem', title: 'Empty searches are lost intelligence.', seconds: 10,
+    lines: [
+      'When a faculty member searches for an AI Engineer and finds nobody, the old experience ended at an empty page.',
+      'That empty result tells us exactly which skill the campus needs but cannot supply — and which department should act.',
+      'We turned that lost signal into a structured, privacy-safe demand event, with no invented statistics.',
+    ],
+    transition: 'Here is how a search becomes an insight.',
+  },
+  {
+    id: 'demand-capture', kicker: 'Demand Intelligence · Mechanism', title: 'A search becomes a structured demand signal.', seconds: 10,
+    lines: [
+      'A submitted search runs first. Only if it genuinely returns zero results do we record it.',
+      'We redact personal data, normalize the phrase and classify it through a deterministic synonym and cluster map.',
+      'Session-level deduplication stops repeated clicks inflating demand, and unknown phrases go to an Unclassified queue.',
+      'Attempts and distinct requesters stay separate so the number means something.',
+    ],
+    transition: 'And administrators see the result immediately.',
+  },
+  {
+    id: 'demand-dashboards', kicker: 'Demand Intelligence · Product', title: 'Dashboards turn signals into decisions.', seconds: 10,
+    lines: [
+      'The Platform Owner sees global demand: top roles, clusters, states, trends and emerging skills.',
+      'The State Admin sees only their own state, with campus breakdowns only where the search truly had a campus scope.',
+      'Both can open a role to see sanitized phrases and counts — never individual searchers — and resolve unclassified terms.',
+    ],
+    transition: 'This is built on the same governance model as the rest of the platform.',
+  },
+  {
+    id: 'demand-trust', kicker: 'Demand Intelligence · Governance', title: 'Privacy and accuracy are built in.', seconds: 10,
+    lines: [
+      'Row-level security permits public zero-result writes but blocks public reads of demand analytics.',
+      'Owners can manage the taxonomy; State Admins can review and suggest, never change global rules or see other states.',
+      'We label these as search-interest signals, not customers or bookings — and the full PRD is one click away.',
+    ],
+    transition: 'Let me introduce the team behind it.',
+  },
+  {
     id: 'team', kicker: 'The team', title: 'Built by a focused product team.', seconds: 10,
     lines: [
       'Chavan Srikar leads the product and technical direction, coordinating architecture, integration and final quality.',

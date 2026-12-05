@@ -33,7 +33,7 @@ Dashboard, projects, freelancers, services, my proposals, my services, profile, 
 Honest zero-result empty state, event creation, Owner dashboard and role detail, State Admin scoped view with no requester identity exposed. Confirmed classification of "LangChain Developer" as Generative AI Developer after fixing keyword-priority and one-letter skill matching bugs.
 
 ### Pitch deck & PWA (5 checks)
-12 slides rendered, presentation mode with 2-minute autoplay controls and working next navigation, manifest valid (`standalone`), offline page/icons/service worker served.
+16 slides rendered, presentation mode with 2-minute autoplay controls and working next navigation, manifest valid (`standalone`), offline page/icons/service worker served.
 
 ### Mobile 390 × 844 (15 checks)
 Home, register, login, projects, freelancers, overview, campus-apply and four authenticated app pages have no horizontal overflow; mobile menu opens with Join Now; app bottom navigation has four ≥44px touch targets; registration stacks to one column; no runtime errors.

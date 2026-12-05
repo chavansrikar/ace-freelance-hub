@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowLeft, X, Presentation, Target, Layers3, Users, BriefcaseBusiness,
   Sparkles, ShieldCheck, GraduationCap, Building2, ChartNoAxesCombined, Rocket,
   CheckCircle2, Network, Zap, Globe2, TrendingUp, CircleDollarSign,
-  Play, Pause, MapPin, FileCheck2, NotebookPen, Copy,
+  Play, Pause, MapPin, FileCheck2, NotebookPen, Copy, Search,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { Badge, Button, Card } from '../../components/ui'
@@ -134,6 +134,42 @@ export default function Overview() {
         { icon: <CircleDollarSign size={16} />, t: 'Transaction fee', d: 'Optional fee once payments and escrow launch.' },
         { icon: <MapPin size={16} />, t: 'State & district clusters', d: 'Premium visibility for approved institutions and employers.' },
       ].map((x) => <div key={x.t} className="flex gap-3 rounded-xl border border-app p-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lavender/18 text-violet">{x.icon}</span><div><div className="text-sm font-bold">{x.t}</div><div className="text-xs text-muted">{x.d}</div></div></div>)}</div></div></div>,
+    },
+    {
+      id: 'demand-problem', kicker: 'Demand Intelligence · Problem', title: 'Empty searches are lost intelligence.', icon: <Search size={20} />,
+      body: <div className="grid gap-6 lg:grid-cols-2"><div><p className="text-sm leading-relaxed text-muted">When someone searches for an AI Engineer, React Developer or Video Editor and finds nobody, the platform used to show an empty page and learn nothing. That signal is exactly what a marketplace needs to grow.</p><Bullets items={[
+        'Which skills the community needs but cannot find',
+        'Which departments should update recommendations',
+        'Where recruitment and onboarding should focus',
+        'Which demand is emerging across states and campuses',
+      ]} /></div><Card className="p-5"><div className="text-xs font-bold uppercase tracking-wide text-violet">The shift</div><h3 className="mt-2 font-display text-lg font-bold">From "no results" to a growth signal</h3><p className="mt-2 text-sm text-muted">Every valid zero-result search becomes an actionable, privacy-safe event — never a fabricated statistic or a presumed customer.</p><Badge tone="sage" className="mt-4">No fake demand seeded</Badge></Card></div>,
+    },
+    {
+      id: 'demand-capture', kicker: 'Demand Intelligence · Mechanism', title: 'A search becomes a structured demand signal.', icon: <Layers3 size={20} />,
+      body: <div><div className="flex flex-wrap items-center gap-2 text-xs font-semibold">{['Submit search', '0 results', 'Sanitize + redact', 'Normalize', 'Classify', 'Store event'].map((s, i) => <span key={s} className="flex items-center gap-1"><span className="rounded-lg bg-lavender/15 px-2 py-1.5">{s}</span>{i < 5 && <ArrowRight size={12} className="text-violet" />}</span>)}</div>
+        <Bullets items={[
+          'Only successfully executed, zero-result searches are recorded — never keystrokes or failed requests',
+          'Synonyms and cluster lookups map roles deterministically; unknown phrases go to Unclassified',
+          '60-second session dedupe; distinct attempts and unique demanders reported separately',
+          'No IP addresses, emails, phone numbers or personal identifiers are stored',
+        ]} /></div>,
+    },
+    {
+      id: 'demand-dashboards', kicker: 'Demand Intelligence · Product', title: 'Dashboards turn signals into decisions.', icon: <ChartNoAxesCombined size={20} />,
+      body: <div><div className="grid gap-6 lg:grid-cols-2"><div><h3 className="font-display font-bold">Platform Owner</h3><p className="mt-1 text-sm text-muted">Global unmet searches, unique demanders, distinct roles, top clusters, state-wise demand, emerging trends and taxonomy control.</p></div><div><h3 className="font-display font-bold">State Admin</h3><p className="mt-1 text-sm text-muted">The same intelligence strictly scoped to one state, with campus breakdowns only where the search was genuinely campus-scoped.</p></div></div><div className="mt-4"><Bullets items={[
+        'Role and cluster detail views show sanitized phrases, counts and trends',
+        'Unclassified review lets administrators map new roles and add synonyms',
+        'Every classification decision is written to the existing audit log',
+      ]} /></div></div>,
+    },
+    {
+      id: 'demand-trust', kicker: 'Demand Intelligence · Governance', title: 'Privacy and accuracy are built in.', icon: <ShieldCheck size={20} />,
+      body: <div><Bullets items={[
+        'RLS allows public zero-result writes but no public reads of demand data',
+        'Owner reads all; State Admin reads only their assigned state; cluster writes are Owner-only',
+        'Aggregated analytics only — no requester identities, emails or private activity',
+        'Search interest is never presented as confirmed customers, projects or bookings',
+      ]} /><div className="mt-4 flex flex-wrap gap-2"><Link to="/pitch-script" className="btn-ghost !py-2">Full speaker script</Link><a href="https://github.com/chavansrikar/campus-freelance-hub/blob/main/DEMAND_INTELLIGENCE_PRD.md" target="_blank" rel="noreferrer" className="btn-ghost !py-2">Read the PRD <ArrowRight size={14} /></a></div></div>,
     },
     {
       id: 'team', kicker: 'The team', title: 'Built by a focused product team.', icon: <Users size={20} />,
