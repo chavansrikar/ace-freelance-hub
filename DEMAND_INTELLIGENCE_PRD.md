@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Product | Campus Freelance Hub |
+| Product | ACE Freelance Hub |
 | Feature | Demand Intelligence (V1.4) |
 | Version | 1.0 |
 | Status | Implemented in demo mode; live backend integration pending |

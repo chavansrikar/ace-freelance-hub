@@ -10,7 +10,7 @@ Branch: `feature/ui-pwa-demo-v1-3`. Existing architecture, routes, roles, data a
 | `src/components/ui/index.tsx` | New reusable `PasswordInput` with accessible show/hide eye toggle. |
 | `src/pages/public/V11.tsx` | Invitation acceptance password fields now use `PasswordInput`. |
 | `src/components/shared/AcademicSelector.tsx` | `compact` mode reduces gaps for desktop screen fit; cascading resets unchanged. |
-| `src/lib/constants.ts` | Added four `@campusfreelancehub.demo` admin demo accounts to the login quick-fill list and `DEMO_ADMIN_ACCOUNTS` scope map. |
+| `src/lib/constants.ts` | Added four `@acefreelancehub.demo` admin demo accounts to the login quick-fill list and `DEMO_ADMIN_ACCOUNTS` scope map. |
 | `src/data/seed.ts` | Added the four demo admin users with correct state/campus/course/department links. |
 | `src/context/AppContext.tsx` | localStorage migration now merges seed-only demo admin accounts into existing saved data without overwriting user records. |
 | `public/manifest.webmanifest`, `public/icon*.png`, `public/icon.svg`, `public/apple-touch-icon.png` | PWA manifest and brand icons (192/512, maskable, Apple touch). |

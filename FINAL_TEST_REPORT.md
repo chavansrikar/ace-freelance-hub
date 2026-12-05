@@ -1,6 +1,6 @@
-# Full Verification Report — Campus Freelance Hub
+# Full Verification Report — ACE Freelance Hub
 
-**Date:** 2026-12-02 · **Target:** https://campus-freelance-hub-sandy.vercel.app · **Method:** real Firefox browser via Playwright (`npm run test:e2e`), plus TypeScript and production build.
+**Date:** 2026-12-02 · **Target:** https://ace-freelance-hub-sandy.vercel.app · **Method:** real Firefox browser via Playwright (`npm run test:e2e`), plus TypeScript and production build.
 
 ## Result
 

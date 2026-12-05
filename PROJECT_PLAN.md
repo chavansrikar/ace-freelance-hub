@@ -1,4 +1,4 @@
-# Project Plan — Campus Freelance Hub V1
+# Project Plan — ACE Freelance Hub V1
 
 ## Execution model
 

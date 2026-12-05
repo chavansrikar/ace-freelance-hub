@@ -12,7 +12,7 @@ export const pitchScripts: PitchScript[] = [
   {
     id: 'vision', kicker: 'Vision', title: 'Your Skills. Your Campus. Your Opportunities.', seconds: 10,
     lines: [
-      'Campus Freelance Hub is a marketplace built around the place where trust already exists: the college campus.',
+      'ACE Freelance Hub is a marketplace built around the place where trust already exists: the college campus.',
       'Students, faculty and alumni can publish work, offer services and hire each other inside one verified community.',
       'We borrow the discovery experience of Upwork and Fiverr, but we do not inherit their anonymous trust problem.',
     ],

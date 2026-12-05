@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Removes only the four @campusfreelancehub.demo admin accounts.
+ * Removes only the four @acefreelancehub.demo admin accounts.
  * Requires explicit confirmation and dev/staging environment.
  */
 import { createClient } from '@supabase/supabase-js'
@@ -20,10 +20,10 @@ if (!url || !serviceKey) { console.error('Missing SUPABASE_URL or SUPABASE_SERVI
 
 const supabase = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } })
 const emails = [
-  'owner@campusfreelancehub.demo',
-  'telangana.admin@campusfreelancehub.demo',
-  'ace.admin@campusfreelancehub.demo',
-  'cseaiml.admin@campusfreelancehub.demo',
+  'owner@acefreelancehub.demo',
+  'telangana.admin@acefreelancehub.demo',
+  'ace.admin@acefreelancehub.demo',
+  'cseaiml.admin@acefreelancehub.demo',
 ]
 
 for (const email of emails) {

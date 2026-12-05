@@ -1,4 +1,4 @@
-# Task Tracker — Campus Freelance Hub V1
+# Task Tracker — ACE Freelance Hub V1
 
 Legend: ✅ complete · 🔄 in progress · ⏳ planned.
 
@@ -18,7 +18,7 @@ Legend: ✅ complete · 🔄 in progress · ⏳ planned.
 
 - All agents used one shared `src/types` domain model and one design token set; no disconnected implementations were accepted.
 - The Product/BA workstream ran as a parallel subagent and its output was reviewed by the technical lead before acceptance.
-- Deployment confirmed: repository at github.com/chavansrikar/campus-freelance-hub and Vercel production URL campus-freelance-hub-sandy.vercel.app; public and deep-link routes returned 200.
+- Deployment confirmed: repository at github.com/chavansrikar/ace-freelance-hub and Vercel production URL ace-freelance-hub-sandy.vercel.app; public and deep-link routes returned 200.
 
 ## Follow-up backlog (post-V1)
 

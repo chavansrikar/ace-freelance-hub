@@ -139,16 +139,16 @@ const users: User[] = [
   }),
   // Dev/staging-only demo hierarchy accounts. Passwords are demo-only; live environments
   // create these through scripts/seed-demo-admins.mjs using Supabase Auth instead.
-  u('usr_demo_owner', C.northbridge, 'Platform Owner', 'owner@campusfreelancehub.demo', 'super_admin', 'Administration', 'Platform Owner', {
+  u('usr_demo_owner', C.northbridge, 'Platform Owner', 'owner@acefreelancehub.demo', 'super_admin', 'Administration', 'Platform Owner', {
     bio: 'Demo Platform Owner — full platform access.', privacy: 'private',
   }),
-  u('usr_demo_state', C.northbridge, 'Telangana State Admin', 'telangana.admin@campusfreelancehub.demo', 'state_admin', 'Administration', 'Telangana State Admin', {
+  u('usr_demo_state', C.northbridge, 'Telangana State Admin', 'telangana.admin@acefreelancehub.demo', 'state_admin', 'Administration', 'Telangana State Admin', {
     stateId: 'st_telangana', bio: 'Demo State Admin for Telangana.', privacy: 'private',
   }),
-  u('usr_demo_campus', 'camp_ace', 'ACE Campus Admin', 'ace.admin@campusfreelancehub.demo', 'campus_admin', 'Computer Science', 'ACE Campus Admin', {
+  u('usr_demo_campus', 'camp_ace', 'ACE Campus Admin', 'ace.admin@acefreelancehub.demo', 'campus_admin', 'Computer Science', 'ACE Campus Admin', {
     stateId: 'st_telangana', bio: 'Demo Campus Admin for ACE Engineering College.', privacy: 'private',
   }),
-  u('usr_demo_dept', 'camp_ace', 'ACE CSE-AIML Department Admin', 'cseaiml.admin@campusfreelancehub.demo', 'department_admin', 'CSE - AIML', 'Department / Skills Admin', {
+  u('usr_demo_dept', 'camp_ace', 'ACE CSE-AIML Department Admin', 'cseaiml.admin@acefreelancehub.demo', 'department_admin', 'CSE - AIML', 'Department / Skills Admin', {
     stateId: 'st_telangana', courseId: 'crs_ace_btech', departmentId: 'dep_ace_aiml',
     bio: 'Demo Skills Admin for B.Tech CSE–AIML at ACE.', privacy: 'private',
   }),

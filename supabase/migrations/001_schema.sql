@@ -1,4 +1,4 @@
--- Campus Freelance Hub — initial relational schema (V1)
+-- ACE Freelance Hub — initial relational schema (V1)
 -- Target: Supabase Postgres or Neon Postgres (serverless). All tenant-scoped
 -- tables carry campus_id and are protected by Row Level Security in 002_rls.sql.
 

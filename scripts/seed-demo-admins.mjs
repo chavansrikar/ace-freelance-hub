@@ -27,7 +27,7 @@ if (!url || !serviceKey) {
 
 const supabase = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } })
 
-const DOMAIN = '@campusfreelancehub.demo'
+const DOMAIN = '@acefreelancehub.demo'
 const ACCOUNTS = [
   { level: 'Platform Owner', email: `owner${DOMAIN}`, fullName: 'Platform Owner', role: 'super_admin', scope: 'Entire platform', campus: null, state: null, course: null, department: null },
   { level: 'State Admin', email: `telangana.admin${DOMAIN}`, fullName: 'Telangana State Admin', role: 'state_admin', scope: 'Telangana', campus: null, state: 'Telangana', course: null, department: null },

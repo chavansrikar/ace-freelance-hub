@@ -1,4 +1,4 @@
-# Architecture — Campus Freelance Hub V1
+# Architecture — ACE Freelance Hub V1
 
 ## 1. Architectural style
 

@@ -1,4 +1,4 @@
-# Role & Actor Architecture — Campus Freelance Hub V1
+# Role & Actor Architecture — ACE Freelance Hub V1
 
 This document maps **who the actors are**, which **sets** they belong to, what **scope** they can see, and what they can do. It complements `ARCHITECTURE.md` (system layers) and `DATABASE_SCHEMA.md` (RLS enforcement).
 

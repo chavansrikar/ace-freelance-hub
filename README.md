@@ -1,4 +1,4 @@
-# Campus Freelance Hub
+# ACE Freelance Hub
 
 A multi-campus freelancing marketplace connecting students, faculty and alumni within a verified college community. V1 is a polished, fully interactive React application that runs in **demo mode with zero configuration**, with a multi-tenant PostgreSQL schema and RLS policies ready for a Supabase or Neon backend.
 
@@ -128,6 +128,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `SCALABILITY_ROADMAP.md` | Gap analysis vs Upwork/Fiverr/Contra and prioritised scaling plan |
 | `DEMAND_INTELLIGENCE.md` | Unmet-demand tracking, classification, dashboards, privacy and RLS |
 | `DEMAND_INTELLIGENCE_PRD.md` | Product requirements, user stories, FRs, NFRs and acceptance scenarios |
+| `RENAME_REPORT.md` | Product rename to ACE Freelance Hub across code, docs, repo and deployment |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
@@ -150,8 +151,8 @@ Never commit `.env.local`. Service-role keys and database URLs must remain serve
 
 `vercel.json` configures Vite, `npm run build`, `dist`, and an SPA rewrite for client-side routes. See `DEPLOYMENT.md` for CLI and dashboard steps, backend provisioning and the production checklist.
 
-- GitHub: [github.com/chavansrikar/campus-freelance-hub](https://github.com/chavansrikar/campus-freelance-hub)
-- Vercel (production, verified): [campus-freelance-hub-sandy.vercel.app](https://campus-freelance-hub-sandy.vercel.app)
+- GitHub: [github.com/chavansrikar/ace-freelance-hub](https://github.com/chavansrikar/ace-freelance-hub)
+- Vercel (production, verified): [ace-freelance-hub-sandy.vercel.app](https://ace-freelance-hub-sandy.vercel.app)
 
 ## Known limitations
 

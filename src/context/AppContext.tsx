@@ -4,9 +4,9 @@ import { buildSeed, PRIMARY_CAMPUS_ID } from '../data/seed'
 import { uid } from '../lib/utils'
 import { classifyQuery, isDuplicate, requesterRef, sanitizeQuery } from '../lib/demand'
 
-const DATA_KEY = 'cfh_data_v1'
-const USER_KEY = 'cfh_user_v1'
-const THEME_KEY = 'cfh_theme_v1'
+const DATA_KEY = 'afh_data_v1'
+const USER_KEY = 'afh_user_v1'
+const THEME_KEY = 'afh_theme_v1'
 
 function loadData(): AppData {
   const fresh = buildSeed()
