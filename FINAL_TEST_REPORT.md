@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |---|---|
-| Automated browser checks | **67 / 67 passed** |
+| Automated browser checks | **68 / 68 passed** |
 | Console/page runtime errors | **0** |
 | Horizontal overflow (desktop + 390px mobile) | **0** |
 | TypeScript errors | **0** |

@@ -27,6 +27,7 @@ import { ContactPage, PrivacyPage, TermsPage } from './pages/public/V12'
 import Overview from './pages/public/Overview'
 import Impact from './pages/public/Impact'
 import DemoGuidePage from './pages/public/DemoGuidePage'
+import PitchScriptPage from './pages/public/PitchScriptPage'
 import DemoGuide from './components/shared/DemoGuide'
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -55,6 +56,7 @@ function AppRoutes() {
       <Route path="overview" element={<Overview />} />
       <Route path="impact" element={<Impact />} />
       <Route path="demo-guide" element={<DemoGuidePage />} />
+      <Route path="pitch-script" element={<PitchScriptPage />} />
       <Route path="pitch-deck" element={<Overview />} />
       <Route path="how-it-works" element={<HowItWorks />} />
       <Route path="login" element={<Login />} />

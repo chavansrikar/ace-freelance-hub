@@ -61,6 +61,8 @@ The login screen has one-click fill buttons for each account.
 
 **Impact & pitch showcase:** `/impact` is a polished, printable one-page pitch asset — problem/solution, Upwork/Fiverr comparison, placement flywheel, rollout math, and a reusable pitch skeleton with copy/print actions. Linked in the header, footer and from the deck.
 
+**Speaker script:** `/pitch-script` gives a line-by-line script for every deck slide (~2 minutes), with copy-all and print. In presentation mode, click **Speaker notes** to read the current slide's script while presenting.
+
 **Pitch-deck overview:** `/overview` (alias `/pitch-deck`) presents a 12-slide, presentation-mode walkthrough of the problem, solution, personas, multi-tenant hierarchy, academic classification, product surface, security, demo traction, business model and roadmap. Linked from the header nav, admin topbar and footer.
 
 **Responsive auth + PWA + demo hierarchy:** compact two-column registration with all fields restored, password eye toggles everywhere, installable PWA with a privacy-safe service worker and offline page, and four demo admin accounts (`*.demo`) with an idempotent Supabase Auth seeder. See `DEMO_ADMIN_SETUP.md`.
