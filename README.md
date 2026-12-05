@@ -2,6 +2,14 @@
 
 A multi-campus freelancing marketplace connecting students, faculty and alumni within a verified college community. V1 is a polished, fully interactive React application that runs in **demo mode with zero configuration**, with a multi-tenant PostgreSQL schema and RLS policies ready for a Supabase or Neon backend.
 
+## Team
+
+| Name | Role |
+|---|---|
+| **Chavan Srikar** | Team Lead |
+| **Arukala Karthik** | Contributor |
+| **Muddam Jaswanth** | Contributor |
+
 > **Demo honesty note:** V1 uses realistic local sample data. Budgets and prices are display-only, there are no payment transactions or real money movement, and "verified" statuses in demo mode are seeded sample states — not real institutional verification. No simulated transaction is presented as real.
 
 ---
