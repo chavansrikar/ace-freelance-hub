@@ -17,6 +17,8 @@ const noOverflow = async (page) => {
 }
 const newPage = async (opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, ...opts })
+  // Prevent the first-visit guided tour from covering UI during automated checks.
+  await ctx.addInitScript(() => localStorage.setItem('cfh_tour_seen_v1', 'true'))
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -59,6 +61,14 @@ browser = await firefox.launch({ headless: true })
     assert((await page.locator('table tbody tr').count()) >= 6, 'comparison rows missing')
     assert(await page.getByText(/One-page pitch template/i).isVisible(), 'pitch template missing')
     await noOverflow(page)
+  })
+  await check('Demo guide page and reopenable tour', async () => {
+    await page.goto(`${BASE}/demo-guide`)
+    assert(await page.getByRole('heading', { name: /How to use Campus Freelance Hub/i }).isVisible(), 'guide page missing')
+    assert((await page.locator('h2').count()) >= 8, 'guide steps missing')
+    await page.getByRole('button', { name: /Open demo guide/i }).click()
+    assert(await page.getByRole('button', { name: /Skip — I know how to use it/i }).isVisible(), 'tour skip missing')
+    await page.getByRole('button', { name: /Skip — I know how to use it/i }).click()
   })
   await check('No homepage runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
   await ctx.close()
