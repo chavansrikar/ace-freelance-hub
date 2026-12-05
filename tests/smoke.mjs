@@ -2,7 +2,7 @@
 /** End-to-end smoke suite against a running deployment (Firefox via Playwright). */
 import { firefox } from 'playwright'
 
-const BASE = process.env.BASE_URL || 'https://campus-freelance-hub-sandy.vercel.app'
+const BASE = process.env.BASE_URL || 'https://ace-freelance-hub-sandy.vercel.app'
 const results = []
 let browser
 
@@ -18,7 +18,7 @@ const noOverflow = async (page) => {
 const newPage = async (opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, ...opts })
   // Prevent the first-visit guided tour from covering UI during automated checks.
-  await ctx.addInitScript(() => localStorage.setItem('cfh_tour_seen_v1', 'true'))
+  await ctx.addInitScript(() => localStorage.setItem('afh_tour_seen_v1', 'true'))
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -69,7 +69,7 @@ browser = await firefox.launch({ headless: true })
   })
   await check('Demo guide page and reopenable tour', async () => {
     await page.goto(`${BASE}/demo-guide`)
-    assert(await page.getByRole('heading', { name: /How to use Campus Freelance Hub/i }).isVisible(), 'guide page missing')
+    assert(await page.getByRole('heading', { name: /How to use ACE Freelance Hub/i }).isVisible(), 'guide page missing')
     assert((await page.locator('h2').count()) >= 8, 'guide steps missing')
     await page.getByRole('button', { name: /Open demo guide/i }).click()
     assert(await page.getByRole('button', { name: /Skip — I know how to use it/i }).isVisible(), 'tour skip missing')
@@ -216,7 +216,7 @@ for (const [label, expected] of [
     await page.goto(`${BASE}/admin/demand`)
     assert(await page.getByRole('heading', { name: /Demand Intelligence/i }).isVisible(), 'state demand page missing')
     const body = await page.locator('body').innerText()
-    assert(!/owner@campusfreelancehub\.demo/.test(body), 'requester identity leaked')
+    assert(!/owner@acefreelancehub\.demo/.test(body), 'requester identity leaked')
   })
   await check('No demand runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
   await ctx.close()
@@ -244,7 +244,7 @@ for (const [label, expected] of [
   await check('Manifest served correctly', async () => {
     const res = await page.request.get(`${BASE}/manifest.webmanifest`)
     const json = await res.json()
-    assert(json.name === 'Campus Freelance Hub' && json.display === 'standalone', 'manifest invalid')
+    assert(json.name === 'ACE Freelance Hub' && json.display === 'standalone', 'manifest invalid')
   })
   await check('Offline page and icons served', async () => {
     for (const path of ['/offline.html', '/icon-192.png', '/icon-512.png', '/sw.js']) {

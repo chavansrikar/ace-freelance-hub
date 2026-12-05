@@ -1,4 +1,4 @@
-# Database Schema — Campus Freelance Hub V1
+# Database Schema — ACE Freelance Hub V1
 
 PostgreSQL via Supabase or Neon. Migration order: `001_schema.sql` → `002_rls.sql` → `003_seed.sql` (optional).
 

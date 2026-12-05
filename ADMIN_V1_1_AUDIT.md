@@ -1,6 +1,6 @@
 # Administration Upgrade V1.1 — Existing Project Audit
 
-**Date:** 2026-12-02 · **Branch:** `feature/admin-hierarchy-v1-1` · **Repo:** `chavansrikar/campus-freelance-hub` · **Production:** `campus-freelance-hub-sandy.vercel.app`
+**Date:** 2026-12-02 · **Branch:** `feature/admin-hierarchy-v1-1` · **Repo:** `chavansrikar/ace-freelance-hub` · **Production:** `ace-freelance-hub-sandy.vercel.app`
 
 Scope: inspect before changing. All statements below were verified against the working tree at commit `86e3b78`.
 

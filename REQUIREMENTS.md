@@ -1,10 +1,10 @@
-# Campus Freelance Hub — Product Requirements Document (V1)
+# ACE Freelance Hub — Product Requirements Document (V1)
 
 ## 1. Document Control
 
 | Field | Value |
 | --- | --- |
-| Product | Campus Freelance Hub (CFH) |
+| Product | ACE Freelance Hub (AFH) |
 | Version | 1.0.0 |
 | Status | Approved for V1 build |
 | Last updated | 2026-12-02 |
@@ -25,7 +25,7 @@
 
 **Vision.** Become the default trusted marketplace where a campus community turns academic and creative to-dos into paid, on-campus opportunities — connecting students who need flexible work, faculty who need reliable help, and alumni who want to hire or mentor, all within a verified institutional boundary.
 
-**Differentiator.** Unlike global gig platforms, CFH is *campus-scoped and identity-verified*: every actor is tied to a real institution via email domain and admin moderation, so trust is implicit and work stays local.
+**Differentiator.** Unlike global gig platforms, AFH is *campus-scoped and identity-verified*: every actor is tied to a real institution via email domain and admin moderation, so trust is implicit and work stays local.
 
 ### Personas
 
@@ -174,7 +174,7 @@
 
 | ID | Requirement | Acceptance criteria |
 | --- | --- | --- |
-| FR-50 | Demo data | Seeded campuses, users, projects, services, proposals, conversations, messages, reviews and notifications load on first run; state persists to localStorage (`cfh_data_v1`). |
+| FR-50 | Demo data | Seeded campuses, users, projects, services, proposals, conversations, messages, reviews and notifications load on first run; state persists to localStorage (`afh_data_v1`). |
 | FR-51 | Demo accounts | Five accounts with password `demo1234` are documented and quick-fillable (see §8 / constants). |
 | FR-52 | Demo reset | Settings provides a reset-demo action restoring seed data and default theme. |
 
@@ -197,14 +197,14 @@
 
 ## 6. Competitor Analysis Summary
 
-| Platform | What we borrow | How CFH differentiates |
+| Platform | What we borrow | How AFH differentiates |
 | --- | --- | --- |
 | **Upwork** | Proposal-based hiring, project lifecycle, escrow-style milestones concept, reviews/reputation, activity tracking | Campus-scoped, verified identities; no global bidding noise; human, local trust instead of open marketplace. |
 | **Fiverr** | Packaged "services" with fixed price, delivery days and revisions; visual discovery cards | Services are offered by verified peers on the same campus; quick, template-driven academic task packages. |
 | **Freelancer** | Broad category taxonomy, search/filter/sort, project posting and contest-style variety | Simplified, focused flows tailored to academic and campus work; admin moderation keeps quality high. |
 | **Contra** | Portfolio-first profiles, clean modern visual design, direct collaboration | Institution-backed verification and a dedicated faculty quick-task flow unavailable on general platforms. |
 
-**Net position:** CFH combines Upwork's process rigor, Fiverr's productized services, Freelancer's discovery breadth and Contra's design sensibility, wrapped in a trust boundary no global platform can offer: the campus itself.
+**Net position:** AFH combines Upwork's process rigor, Fiverr's productized services, Freelancer's discovery breadth and Contra's design sensibility, wrapped in a trust boundary no global platform can offer: the campus itself.
 
 ---
 

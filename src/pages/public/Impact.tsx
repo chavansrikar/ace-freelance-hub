@@ -11,13 +11,13 @@ import { Badge, Button, Card, SectionHeading } from '../../components/ui'
 import { PageHeader } from '../../components/shared'
 
 const comparison = [
-  { dimension: 'Trust boundary', cfh: 'Verified campus + academic identity', global: 'Open marketplace, identity varies' },
-  { dimension: 'Who can hire', cfh: 'Faculty, alumni, verified students', global: 'Anyone with a payment method' },
-  { dimension: 'Academic tasks', cfh: 'Quick Tasks for PPTs, notes, labs, posters', global: 'Generic categories only' },
-  { dimension: 'Skill discovery', cfh: 'Course → department recommended skills', global: 'Self-declared tags' },
-  { dimension: 'Governance', cfh: 'Owner → State → Campus → Department', global: 'Platform support only' },
-  { dimension: 'Payments in V1', cfh: 'Not included — display-only budgets', global: 'Escrow and payouts core' },
-  { dimension: 'Best fit', cfh: 'In-campus trusted work ecosystem', global: 'Global open freelance market' },
+  { dimension: 'Trust boundary', afh: 'Verified campus + academic identity', global: 'Open marketplace, identity varies' },
+  { dimension: 'Who can hire', afh: 'Faculty, alumni, verified students', global: 'Anyone with a payment method' },
+  { dimension: 'Academic tasks', afh: 'Quick Tasks for PPTs, notes, labs, posters', global: 'Generic categories only' },
+  { dimension: 'Skill discovery', afh: 'Course → department recommended skills', global: 'Self-declared tags' },
+  { dimension: 'Governance', afh: 'Owner → State → Campus → Department', global: 'Platform support only' },
+  { dimension: 'Payments in V1', afh: 'Not included — display-only budgets', global: 'Escrow and payouts core' },
+  { dimension: 'Best fit', afh: 'In-campus trusted work ecosystem', global: 'Global open freelance market' },
 ]
 
 const flywheel = [
@@ -48,7 +48,7 @@ export default function Impact() {
   const projects = data.projects.filter((p) => p.status === 'open').length
   const skills = data.skills.length
 
-  const summary = `Campus Freelance Hub turns every college into its own trusted freelance economy. Students, faculty and alumni are classified by State → College → Course → Department → Skills, so work is discovered and hired within a verified campus boundary. Unlike Upwork or Fiverr, trust is institutional, academic tasks have dedicated templates, and four administrative levels keep each campus independent. One campus proves the model; the next campus is configuration, not code.`
+  const summary = `ACE Freelance Hub turns every college into its own trusted freelance economy. Students, faculty and alumni are classified by State → College → Course → Department → Skills, so work is discovered and hired within a verified campus boundary. Unlike Upwork or Fiverr, trust is institutional, academic tasks have dedicated templates, and four administrative levels keep each campus independent. One campus proves the model; the next campus is configuration, not code.`
 
   return <div className="print-sheet mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
     <div className="no-print"><PageHeader eyebrow="Impact & opportunity" title="Why an in-campus marketplace works" subtitle="The product case, the competitive contrast and the rollout thesis — in one shareable page." actions={<div className="flex flex-wrap gap-2"><Button variant="ghost" onClick={() => window.print()}><Printer size={15} /> Print / save PDF</Button><Button onClick={() => { navigator.clipboard?.writeText(summary); setCopied(true) }}><Copy size={15} /> {copied ? 'Copied' : 'Copy pitch'}</Button></div>} /></div>
@@ -59,17 +59,17 @@ export default function Impact() {
         <div>
           <Badge tone="lavender" className="!bg-white/15 !text-white"><Rocket size={12} /> The thesis</Badge>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-5xl">Every campus can be its own freelance economy.</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base">Upwork and Fiverr proved that freelance work can be discovered online. Campus Freelance Hub proves that the strongest marketplace is the one your college already trusts — where identity, academic structure and reputation are known before a proposal is sent.</p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base">Upwork and Fiverr proved that freelance work can be discovered online. ACE Freelance Hub proves that the strongest marketplace is the one your college already trusts — where identity, academic structure and reputation are known before a proposal is sent.</p>
           <div className="mt-6 flex flex-wrap gap-2"><Link to="/campus/apply" className="btn !bg-white !text-violet hover:!bg-ivory">Register your campus <ArrowRight size={15} /></Link><Link to="/overview" className="btn border-white/40 text-white hover:bg-white/10">Full pitch deck</Link></div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">{[['Active campuses', campuses], ['Verified members', members], ['Open projects', projects], ['Managed skills', skills]].map(([l, v]) => <div key={String(l)} className="rounded-xl bg-white/15 p-4"><div className="font-display text-2xl font-extrabold">{v}</div><div className="text-[10px] text-white/70">{l}</div></div>)}</div>
           <p className="mt-4 text-[11px] text-white/60">Figures are from the functional demo dataset, not live production traction.</p>
         </div>
-        <div className="relative hidden lg:block"><div className="rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white font-display text-2xl font-extrabold text-violet">C</div><div className="mt-2 text-center text-xs font-bold">Campus Freelance Hub</div><div className="mt-6 space-y-2">{['State', 'College / Campus', 'Course', 'Department / Branch', 'Skills → Projects'].map((n, i) => <div key={n} className="flex items-center gap-3"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold">{i + 1}</span><div className="flex-1 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold">{n}</div></div>)}</div></div><div className="mt-3 text-center text-[11px] text-white/60">One classification chain, every opportunity</div></div>
+        <div className="relative hidden lg:block"><div className="rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white font-display text-2xl font-extrabold text-violet">A</div><div className="mt-2 text-center text-xs font-bold">ACE Freelance Hub</div><div className="mt-6 space-y-2">{['State', 'College / Campus', 'Course', 'Department / Branch', 'Skills → Projects'].map((n, i) => <div key={n} className="flex items-center gap-3"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold">{i + 1}</span><div className="flex-1 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold">{n}</div></div>)}</div></div><div className="mt-3 text-center text-[11px] text-white/60">One classification chain, every opportunity</div></div>
       </div>
     </section>
 
     <section className="mt-10"><SectionHeading eyebrow="Competitive contrast" title="Where we differ from Upwork & Fiverr" subtitle="We borrow the discovery UX, not the open-marketplace trust model." />
-      <Card className="overflow-x-auto"><table className="w-full min-w-[680px] text-sm"><thead className="border-b border-app text-left text-xs uppercase tracking-wide text-muted"><tr><th className="p-4">Dimension</th><th>Campus Freelance Hub</th><th>Global marketplaces</th></tr></thead><tbody>{comparison.map((r) => <tr key={r.dimension} className="border-b border-app last:border-0"><td className="p-4 font-semibold">{r.dimension}</td><td className="text-emerald-700"><span className="inline-flex items-center gap-1.5"><Check size={14} /> {r.cfh}</span></td><td className="text-muted"><span className="inline-flex items-center gap-1.5"><X size={14} /> {r.global}</span></td></tr>)}</tbody></table></Card>
+      <Card className="overflow-x-auto"><table className="w-full min-w-[680px] text-sm"><thead className="border-b border-app text-left text-xs uppercase tracking-wide text-muted"><tr><th className="p-4">Dimension</th><th>ACE Freelance Hub</th><th>Global marketplaces</th></tr></thead><tbody>{comparison.map((r) => <tr key={r.dimension} className="border-b border-app last:border-0"><td className="p-4 font-semibold">{r.dimension}</td><td className="text-emerald-700"><span className="inline-flex items-center gap-1.5"><Check size={14} /> {r.afh}</span></td><td className="text-muted"><span className="inline-flex items-center gap-1.5"><X size={14} /> {r.global}</span></td></tr>)}</tbody></table></Card>
     </section>
 
     <section className="mt-10"><SectionHeading eyebrow="How placement happens" title="The campus placement flywheel" subtitle="Six repeatable steps that turn a college into an active marketplace." />
@@ -104,6 +104,6 @@ export default function Impact() {
 
     <section className="no-print mt-10 overflow-hidden rounded-3xl border border-violet/20 bg-lavender/10 p-8 sm:p-10"><div className="flex flex-wrap items-center justify-between gap-6"><div className="max-w-2xl"><Badge tone="sage"><Building2 size={11} /> Bring your campus</Badge><h2 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">See the impact on your own college.</h2><p className="mt-2 text-sm text-muted">Submit an institution proposal, review the public campus page pattern, or walk through the full pitch deck.</p><div className="mt-5 flex flex-wrap gap-2"><Link to="/campus/apply" className="btn-primary">Register your campus <ArrowRight size={15} /></Link><Link to="/overview" className="btn-ghost">Open pitch deck</Link></div></div><div className="grid grid-cols-2 gap-2">{['Approved campuses only', 'Isolated campus data', 'Admin-controlled onboarding', 'No fake transactions'].map((x) => <div key={x} className="flex items-center gap-2 rounded-xl surface border border-app p-3 text-xs font-semibold"><Check size={13} className="text-emerald-500" /> {x}</div>)}</div></div></section>
 
-    <div className="print-only mt-8 text-center text-xs text-muted">Campus Freelance Hub · Impact & Opportunity · camusfreelancehub / campus freelancing marketplace</div>
+    <div className="print-only mt-8 text-center text-xs text-muted">ACE Freelance Hub · Impact & Opportunity · camusfreelancehub / campus freelancing marketplace</div>
   </div>
 }

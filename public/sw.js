@@ -1,7 +1,7 @@
-/* Campus Freelance Hub service worker.
+/* ACE Freelance Hub service worker.
    Conservative caching: app shell + static assets only.
    Never caches auth, Supabase, API, messaging, admin or other protected data. */
-const CACHE = 'cfh-static-v1'
+const CACHE = 'afh-static-v1'
 const SHELL = [
   '/',
   '/index.html',

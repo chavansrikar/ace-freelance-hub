@@ -95,8 +95,8 @@ export function classifyQuery(raw: string, clusters: DemandCluster[], skills: { 
 
 export function requesterRef() {
   try {
-    let ref = sessionStorage.getItem('cfh_requester_ref')
-    if (!ref) { ref = `anon_${Math.random().toString(36).slice(2, 12)}`; sessionStorage.setItem('cfh_requester_ref', ref) }
+    let ref = sessionStorage.getItem('afh_requester_ref')
+    if (!ref) { ref = `anon_${Math.random().toString(36).slice(2, 12)}`; sessionStorage.setItem('afh_requester_ref', ref) }
     return ref
   } catch { return 'anon_session' }
 }
@@ -105,11 +105,11 @@ export function requesterRef() {
 export function isDuplicate(raw: string, type: DemandSearchType, scope: string, windowMs = 60000) {
   try {
     const key = `${type}:${normalizeQuery(raw)}:${scope}`
-    const store = JSON.parse(sessionStorage.getItem('cfh_demand_dedupe') || '{}') as Record<string, number>
+    const store = JSON.parse(sessionStorage.getItem('afh_demand_dedupe') || '{}') as Record<string, number>
     const last = store[key]
     if (last && Date.now() - last < windowMs) return true
     store[key] = Date.now()
-    sessionStorage.setItem('cfh_demand_dedupe', JSON.stringify(store))
+    sessionStorage.setItem('afh_demand_dedupe', JSON.stringify(store))
     return false
   } catch { return false }
 }

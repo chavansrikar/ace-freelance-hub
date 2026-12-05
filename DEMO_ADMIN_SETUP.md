@@ -6,10 +6,10 @@
 
 | Admin level | Demo email | Assigned scope |
 |---|---|---|
-| Platform Owner | `owner@campusfreelancehub.demo` | Entire platform |
-| State Admin | `telangana.admin@campusfreelancehub.demo` | Telangana |
-| Campus Admin | `ace.admin@campusfreelancehub.demo` | ACE Engineering College |
-| Department Admin | `cseaiml.admin@campusfreelancehub.demo` | B.Tech CSE-AIML |
+| Platform Owner | `owner@acefreelancehub.demo` | Entire platform |
+| State Admin | `telangana.admin@acefreelancehub.demo` | Telangana |
+| Campus Admin | `ace.admin@acefreelancehub.demo` | ACE Engineering College |
+| Department Admin | `cseaiml.admin@acefreelancehub.demo` | B.Tech CSE-AIML |
 
 The internal role key for **Platform Owner** is `super_admin` — the existing highest-authority role is retained for backward compatibility. The UI label "Platform Owner" maps to that key. Other roles are `state_admin`, `campus_admin` and `department_admin`.
 
@@ -51,7 +51,7 @@ To remove the accounts:
 npm run reset:demo-admins -- --confirm
 ```
 
-This deletes only the four `@campusfreelancehub.demo` profiles and auth users. It refuses to run when `DEMO_ENV=production` or `VERCEL_ENV=production`.
+This deletes only the four `@acefreelancehub.demo` profiles and auth users. It refuses to run when `DEMO_ENV=production` or `VERCEL_ENV=production`.
 
 ## Security rules
 
@@ -63,11 +63,11 @@ This deletes only the four `@campusfreelancehub.demo` profiles and auth users. I
 
 ## End-to-end hierarchy walkthrough (demo mode)
 
-1. Sign in as `owner@campusfreelancehub.demo` → **Platform overview**; create a Telangana State Admin invitation.
+1. Sign in as `owner@acefreelancehub.demo` → **Platform overview**; create a Telangana State Admin invitation.
 2. Open the generated secure `/invite/:token` link, set a password and profile photo, then sign in as that State Admin.
 3. Review `app_riverbend` / `app_hillside` in **Campus applications**; request changes, then approve. Approval creates the campus and a Campus Admin invitation.
-4. Sign in as `ace.admin@campusfreelancehub.demo` → **Campus setup**; confirm B.Tech and CSE–AIML, then generate a Department Admin invitation.
-5. Sign in as `cseaiml.admin@campusfreelancehub.demo` → **Skills management**; add Python, Java, Machine Learning, SQL, React and Git.
+4. Sign in as `ace.admin@acefreelancehub.demo` → **Campus setup**; confirm B.Tech and CSE–AIML, then generate a Department Admin invitation.
+5. Sign in as `cseaiml.admin@acefreelancehub.demo` → **Skills management**; add Python, Java, Machine Learning, SQL, React and Git.
 6. Register a student selecting Telangana → ACE → B.Tech → CSE–AIML; the new skills appear as selectable recommendations.
 7. Use **Audit log** at each level to confirm scoped visibility, and confirm students/faculty/alumni cannot reach `/admin`.
 8. Owner fallback: from **Admin invitations**, choose a state with no State Admin and create a Campus Admin directly — no State Admin record is required.

@@ -146,7 +146,7 @@ export function Register() {
 
 export function About() {
   return <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-    <div className="text-center"><span className="text-xs font-bold uppercase tracking-[0.2em] text-violet">About the platform</span><h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-extrabold tracking-tight">Built for the way campuses actually work.</h1><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">Campus Freelance Hub is a multi-campus marketplace where academic knowledge and real-world work meet. It gives every college a private, branded space to connect students, faculty and alumni around meaningful projects.</p></div>
+    <div className="text-center"><span className="text-xs font-bold uppercase tracking-[0.2em] text-violet">About the platform</span><h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-extrabold tracking-tight">Built for the way campuses actually work.</h1><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">ACE Freelance Hub is a multi-campus marketplace where academic knowledge and real-world work meet. It gives every college a private, branded space to connect students, faculty and alumni around meaningful projects.</p></div>
     <div className="mt-12 grid gap-5 md:grid-cols-3">{[
       { icon: <ShieldCheck size={22} />, t: 'Trust by design', d: 'Verification statuses, admin approval and tenant isolation are part of the data model — not an afterthought.' },
       { icon: <Sparkles size={22} />, t: 'Made for faculty', d: 'Quick Tasks turn repetitive academic preparation into a two-minute post that reaches capable students.' },

@@ -1,9 +1,9 @@
-# Deployment — Campus Freelance Hub V1
+# Deployment — ACE Freelance Hub V1
 
 ## 1. Local development
 
 ```bash
-cd campus-freelance-hub
+cd ace-freelance-hub
 npm install
 npm run dev            # http://localhost:5173
 npm run build          # type check + production bundle in dist/
@@ -17,14 +17,14 @@ No environment variables are required. The app starts in demo mode with seeded s
 The repository is initialised locally with a clean commit history and `.gitignore` excluding `node_modules`, `dist`, `.env*`, `.vercel` and logs.
 
 ```bash
-git remote add origin https://github.com/<owner>/campus-freelance-hub.git
+git remote add origin https://github.com/<owner>/ace-freelance-hub.git
 git push -u origin main
 ```
 
 If the GitHub CLI is authenticated:
 
 ```bash
-gh repo create campus-freelance-hub --public --source=. --remote=origin --push
+gh repo create ace-freelance-hub --public --source=. --remote=origin --push
 ```
 
 ## 3. Vercel (frontend)
@@ -68,8 +68,8 @@ Demo admin accounts are **not** seeded automatically. On staging only, follow `D
 - [x] SPA rewrite configured for client-side routes
 - [x] Secrets excluded from git (`.gitignore`, `.env.example` only)
 - [x] Demo mode works with zero configuration
-- [x] Remote repository created: https://github.com/chavansrikar/campus-freelance-hub
-- [x] Vercel production deployment verified: https://campus-freelance-hub-sandy.vercel.app (all public and deep-link routes returned 200, asset bundle served)
+- [x] Remote repository created: https://github.com/chavansrikar/ace-freelance-hub
+- [x] Vercel production deployment verified: https://ace-freelance-hub-sandy.vercel.app (all public and deep-link routes returned 200, asset bundle served)
 - [x] V1.1 deployed from `feature/admin-hierarchy-v1-1`; new public routes `/campus/apply`, `/campus/:slug`, `/states/:slug`, `/invite/:token` verified at 200
 - [ ] Live auth/storage integration when credentials are provisioned
 

@@ -16,7 +16,7 @@ import type { Role } from '../../types'
 
 export function Logo({ light = false, compact = false, responsive = false }: { light?: boolean; compact?: boolean; responsive?: boolean }) {
   return <Link to="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet font-display text-lg font-extrabold text-white shadow-soft">C</span>
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet font-display text-lg font-extrabold text-white shadow-soft">A</span>
     {!compact && <span className={cn('whitespace-nowrap font-display text-[18px] font-extrabold tracking-tight', light ? 'text-white' : 'text-[var(--text)]', responsive && 'hidden sm:inline')}>{PLATFORM_NAME}</span>}
   </Link>
 }

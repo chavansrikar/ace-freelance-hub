@@ -2,7 +2,7 @@
 -- In production, create campuses through the Super Admin portal instead.
 
 INSERT INTO public.platform_settings (key, value) VALUES
-  ('general', '{"platformName":"Campus Freelance Hub","registrationOpen":true}'::jsonb),
+  ('general', '{"platformName":"ACE Freelance Hub","registrationOpen":true}'::jsonb),
   ('verification', '{"requireVerification":true,"autoApproveDomain":false}'::jsonb),
   ('security', '{"sessionDays":7,"maxUploadMb":4}'::jsonb)
 ON CONFLICT (key) DO NOTHING;

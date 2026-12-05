@@ -179,9 +179,9 @@ export function CampusManagement() {
 export function PlatformSettings() {
   const { logActivity, resetDemo } = useApp()
   const { isSuper } = useScope()
-  const KEY = 'cfh_platform_settings'
+  const KEY = 'afh_platform_settings'
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch { return {} } }
-  const [settings, setSettings] = useState(() => ({ platformName: 'Campus Freelance Hub', allowRegistration: true, requireVerification: true, maintenanceMode: false, defaultRole: 'student', ...read() }))
+  const [settings, setSettings] = useState(() => ({ platformName: 'ACE Freelance Hub', allowRegistration: true, requireVerification: true, maintenanceMode: false, defaultRole: 'student', ...read() }))
   const save = (patch: Partial<typeof settings>) => { const next = { ...settings, ...patch }; setSettings(next); localStorage.setItem(KEY, JSON.stringify(next)); logActivity('Updated platform settings', Object.keys(patch).join(', ')) }
   return <div><PageHeader eyebrow="Configuration" title={isSuper ? 'Platform settings' : 'Campus settings'} subtitle="General configuration persisted locally in this demo build." />
     {!isSuper && <div className="mb-4"><Alert tone="info">Campus administrators can view global platform defaults here. Campus-specific branding and rules are managed by the platform super admin.</Alert></div>}

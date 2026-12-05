@@ -8,7 +8,7 @@ import {
 import { Button } from '../ui'
 import { cn } from '../../lib/utils'
 
-const KEY = 'cfh_tour_seen_v1'
+const KEY = 'afh_tour_seen_v1'
 
 type Step = {
   title: string
@@ -25,7 +25,7 @@ const MiniCard = ({ label, value }: { label: string; value: string }) => <div cl
 export const guideSteps: Step[] = [
   {
     kicker: 'Welcome', title: 'This is a campus marketplace', icon: <Sparkles size={20} />,
-    body: 'Campus Freelance Hub connects students, faculty and alumni through verified college communities. You can discover work, offer services and collaborate — all inside your campus.',
+    body: 'ACE Freelance Hub connects students, faculty and alumni through verified college communities. You can discover work, offer services and collaborate — all inside your campus.',
     bullets: ['Independent marketplace, not a college ERP', 'Sample data included — no account needed to browse', 'No real payments or transactions in V1'],
     link: { to: '/impact', label: 'See the impact' },
     visual: <div className="grid grid-cols-2 gap-2"><MiniCard label="Campuses" value="4 approved" /><MiniCard label="Members" value="Verified community" /><MiniCard label="Projects" value="Open briefs" /><MiniCard label="Services" value="Fixed-price packages" /></div>,

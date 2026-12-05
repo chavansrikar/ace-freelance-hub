@@ -27,7 +27,7 @@ Branch: `feature/academic-profiles-v1-2`. No existing screens, accounts or recor
 
 ### 4. Public homepage
 - Placeholder college branding removed — no fictional college is presented as platform identity.
-- Independent **CAMPUS FREELANCE HUB** identity with the requested headline and supporting description.
+- Independent **ACE FREELANCE HUB** identity with the requested headline and supporting description.
 - Navigation, hero with search and both primary actions, eight featured categories, featured freelancer cards (photo, college, department, skills, bio, portfolio, View Profile), latest public projects from the existing database (title, description, budget, skills, campus, owner role, View Details), four-step How It Works, Faculty Quick Tasks, campus onboarding CTA and footer with About, Explore Projects, Find Freelancers, Campus Registration, Contact, Privacy Policy and Terms of Service.
 - New public pages `/contact`, `/privacy`, `/terms` so every footer link is functional.
 - Homepage search pre-fills the Explore Projects query (`?q=`).
