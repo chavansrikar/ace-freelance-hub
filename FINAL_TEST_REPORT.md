@@ -30,7 +30,7 @@ Telangana State Admin → **State Administration**, ACE Campus Admin → **Campu
 Dashboard, projects, freelancers, services, my proposals, my services, profile, edit profile, portfolio, messages, notifications, settings, Quick Tasks, saved projects — all load with no overflow; student dashboard content verified.
 
 ### Pitch deck & PWA (5 checks)
-11 slides rendered, presentation mode with 2-minute autoplay controls and working next navigation, manifest valid (`standalone`), offline page/icons/service worker served.
+12 slides rendered, presentation mode with 2-minute autoplay controls and working next navigation, manifest valid (`standalone`), offline page/icons/service worker served.
 
 ### Mobile 390 × 844 (15 checks)
 Home, register, login, projects, freelancers, overview, campus-apply and four authenticated app pages have no horizontal overflow; mobile menu opens with Join Now; app bottom navigation has four ≥44px touch targets; registration stacks to one column; no runtime errors.
