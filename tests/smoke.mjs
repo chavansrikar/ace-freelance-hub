@@ -189,16 +189,16 @@ for (const [label, expected] of [
 {
   const { ctx, page, errors } = await newPage()
   await page.goto(`${BASE}/overview`)
-  await check('Overview lists 11 slides', async () => {
-    assert((await page.locator('[id^="slide-"]').count()) === 11, 'slide count wrong')
+  await check('Overview lists 12 slides', async () => {
+    assert((await page.locator('[id^="slide-"]').count()) === 12, 'slide count wrong')
   })
   await check('Presentation mode has two-minute autoplay controls', async () => {
     await page.getByRole('button', { name: /Present deck/i }).click()
     assert(await page.getByText(/2 min auto-deck/i).isVisible(), 'auto badge missing')
     assert(await page.getByRole('button', { name: /Pause/i }).isVisible(), 'pause control missing')
-    const before = (await page.locator('body').innerText()).match(/\d+ \/ 11/)?.[0]
+    const before = (await page.locator('body').innerText()).match(/\d+ \/ 12/)?.[0]
     await page.getByRole('button', { name: /Next/i }).click()
-    const after = (await page.locator('body').innerText()).match(/\d+ \/ 11/)?.[0]
+    const after = (await page.locator('body').innerText()).match(/\d+ \/ 12/)?.[0]
     assert(before !== after, `next did not advance: ${before} -> ${after}`)
     await page.keyboard.press('Escape')
   })

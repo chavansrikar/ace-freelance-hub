@@ -133,6 +133,14 @@ export default function Overview() {
       ].map((x) => <div key={x.t} className="flex gap-3 rounded-xl border border-app p-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lavender/18 text-violet">{x.icon}</span><div><div className="text-sm font-bold">{x.t}</div><div className="text-xs text-muted">{x.d}</div></div></div>)}</div></div></div>,
     },
     {
+      id: 'team', kicker: 'The team', title: 'Built by a focused product team.', icon: <Users size={20} />,
+      body: <div><p className="text-sm text-muted">One team across product, engineering and delivery — keeping the platform coherent rather than a collection of disconnected screens.</p><div className="mt-5 grid gap-3 sm:grid-cols-3">{[
+        { name: 'Chavan Srikar', role: 'Team Lead', initials: 'CS' },
+        { name: 'Arukala Karthik', role: 'Contributor', initials: 'AK' },
+        { name: 'Muddam Jaswanth', role: 'Contributor', initials: 'MJ' },
+      ].map((m) => <div key={m.name} className="rounded-2xl border border-app p-5 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet font-display text-lg font-extrabold text-white">{m.initials}</div><h3 className="mt-3 font-display font-bold">{m.name}</h3><p className="mt-1 text-xs text-violet">{m.role}</p></div>)}</div><p className="mt-5 text-xs text-muted">Team credits are also listed at the top of the project README.</p></div>,
+    },
+    {
       id: 'close', kicker: 'Closing', title: 'Build the freelance layer of every campus.', icon: <Play size={20} />,
       body: <div className="rounded-3xl bg-gradient-to-br from-violet via-[#8a76cc] to-lavender p-8 text-white sm:p-10"><h3 className="font-display text-2xl font-extrabold sm:text-3xl">The opportunity is local, trusted and repeatable.</h3><p className="mt-3 max-w-2xl text-sm text-white/80">One campus proves the model. The state and department hierarchy makes the next campus a configuration exercise, not a rebuild. The result is a defensible network effect: more members → more work → better matching → more campuses.</p><div className="mt-6 flex flex-wrap gap-3"><Link to="/campus/apply" className="btn !bg-white !text-violet">Register your campus <ArrowRight size={15} /></Link><Link to="/impact" className="btn !bg-white/15 text-white hover:!bg-white/25">Impact & opportunity <ArrowRight size={14} /></Link><Link to="/" className="btn border-white/40 text-white hover:bg-white/10">Back to platform</Link></div><p className="mt-6 text-[11px] text-white/60">V1 is a functional demo: no real payments, no simulated transactions, sample data only.</p></div>,
     },
