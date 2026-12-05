@@ -5,7 +5,7 @@ import {
   Menu, X, Bell, Search, ChevronDown, LogOut, Settings, User as UserIcon, Sun, Moon,
   LayoutDashboard, BriefcaseBusiness, Users, Sparkles, Files, MessageSquare,
   ShieldCheck, Building2, SlidersHorizontal, Flag, ChartNoAxesCombined, Bookmark,
-  Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers, Presentation, HelpCircle,
+  Plus, GraduationCap, Home, PanelLeftClose, ClipboardCheck, Mail, History, Layers, Presentation, HelpCircle, TrendingUp,
 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import InstallPrompt from '../shared/InstallPrompt'
@@ -181,10 +181,11 @@ const v11Nav: NavItem[] = [
   { to: '/admin/skills', label: 'Skills management', icon: <Layers size={18} /> },
   { to: '/admin/moderation-center', label: 'Fraud & moderation', icon: <Flag size={18} /> },
   { to: '/admin/state-profile', label: 'State profile', icon: <GraduationCap size={18} /> },
+  { to: '/admin/demand', label: 'Demand Intelligence', icon: <TrendingUp size={18} /> },
 ]
 
 const stateAdminNav: NavItem[] = [
-  adminNav[0], v11Nav[0], v11Nav[1], v11Nav[2], v11Nav[3], v11Nav[6], v11Nav[7], adminNav[7],
+  adminNav[0], v11Nav[0], v11Nav[1], v11Nav[2], v11Nav[3], v11Nav[6], v11Nav[7], v11Nav[8], adminNav[7],
 ]
 const campusAdminNav: NavItem[] = [
   adminNav[0], adminNav[1], adminNav[2], adminNav[3], adminNav[4], adminNav[5], adminNav[6],

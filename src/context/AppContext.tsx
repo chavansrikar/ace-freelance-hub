@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { AppData, User, Project, Proposal, Service, Message, Notification, Report, Deliverable, Campus, Category, Role, State, StateSettings, CampusApplication, ApplicationStatus, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction } from '../types'
+import type { AppData, User, Project, Proposal, Service, Message, Notification, Report, Deliverable, Campus, Category, Role, State, StateSettings, CampusApplication, ApplicationStatus, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction, SearchDemandEvent, DemandSearchType, DemandCluster } from '../types'
 import { buildSeed, PRIMARY_CAMPUS_ID } from '../data/seed'
 import { uid } from '../lib/utils'
+import { classifyQuery, isDuplicate, requesterRef, sanitizeQuery } from '../lib/demand'
 
 const DATA_KEY = 'cfh_data_v1'
 const USER_KEY = 'cfh_user_v1'
@@ -33,6 +34,8 @@ function loadData(): AppData {
         adminInvitations: saved.adminInvitations ?? fresh.adminInvitations,
         adminAuditLogs: saved.adminAuditLogs ?? fresh.adminAuditLogs,
         moderationActions: saved.moderationActions ?? fresh.moderationActions,
+        demandEvents: saved.demandEvents ?? fresh.demandEvents,
+        demandClusters: saved.demandClusters?.length ? saved.demandClusters : fresh.demandClusters,
       }
     }
   } catch { /* fall through to seed */ }
@@ -109,6 +112,11 @@ interface AppContextValue {
   deleteSkill: (id: string) => void
   assignDepartmentAdmin: (userId: string, departmentId: string) => void
   addModerationAction: (reportId: string, action: ModerationAction['action'], note: string) => void
+  // ---- V1.4 Demand Intelligence ----
+  recordDemandEvent: (query: string, searchType: DemandSearchType, resultCount: number, scope: { stateId?: string; campusId?: string; departmentId?: string }, filters?: Record<string, string>) => boolean
+  reviewDemandEvent: (id: string, status: SearchDemandEvent['classificationStatus'], clusterId?: string, note?: string) => void
+  addDemandCluster: (cluster: DemandCluster) => void
+  updateDemandCluster: (id: string, patch: Partial<DemandCluster>) => void
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -396,6 +404,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
     audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: `Moderation action — ${action}`, targetType: 'report', targetId: reportId, outcome: 'success', reason: note })
   }, [currentUser, data.reports, data.users, updateUser, audit])
 
+  // ---- V1.4 Demand Intelligence ----
+  const recordDemandEvent = useCallback((query: string, searchType: DemandSearchType, resultCount: number, scope: { stateId?: string; campusId?: string; departmentId?: string }, filters: Record<string, string> = {}) => {
+    const cleaned = sanitizeQuery(query)
+    if (!cleaned || resultCount !== 0) return false
+    if (isDuplicate(cleaned, searchType, `${scope.stateId || ''}:${scope.campusId || ''}`)) return false
+    const classified = classifyQuery(cleaned, data.demandClusters, data.skills.map((s) => ({ id: s.id, name: s.name })))
+    const event: SearchDemandEvent = {
+      id: uid('dem'), searchType, originalQuery: cleaned,
+      normalizedQuery: classified.normalizedQuery, classifiedRole: classified.classifiedRole,
+      clusterId: classified.clusterId, matchedSkillId: classified.matchedSkillId,
+      resultCount, stateId: scope.stateId, campusId: scope.campusId, departmentId: scope.departmentId,
+      filters: Object.fromEntries(Object.entries(filters).filter(([, v]) => typeof v === 'string' && v.length <= 80).slice(0, 8)),
+      requesterRef: requesterRef(), classificationStatus: classified.classificationStatus,
+      classificationConfidence: classified.classificationConfidence, createdAt: new Date().toISOString(),
+    }
+    setData((d) => ({ ...d, demandEvents: [event, ...d.demandEvents] }))
+    return true
+  }, [data.demandClusters, data.skills])
+
+  const reviewDemandEvent = useCallback((id: string, status: SearchDemandEvent['classificationStatus'], clusterId?: string, note?: string) => {
+    setData((d) => ({ ...d, demandEvents: d.demandEvents.map((e) => e.id === id ? {
+      ...e, classificationStatus: status, clusterId: clusterId || e.clusterId,
+      reviewedBy: currentUser?.id, reviewedAt: new Date().toISOString(), reviewNote: note,
+      classificationConfidence: status === 'classified' ? 1 : e.classificationConfidence,
+    } : e) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', stateId: currentUser?.stateId, action: `Reviewed demand classification — ${status}`, targetType: 'search_demand_event', targetId: id, outcome: 'success', reason: note })
+  }, [currentUser, audit])
+
+  const addDemandCluster = useCallback((cluster: DemandCluster) => {
+    setData((d) => ({ ...d, demandClusters: [...d.demandClusters, cluster] }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', action: 'Created demand cluster', targetType: 'demand_cluster', targetId: cluster.id, outcome: 'success' })
+  }, [currentUser, audit])
+
+  const updateDemandCluster = useCallback((id: string, patch: Partial<DemandCluster>) => {
+    setData((d) => ({ ...d, demandClusters: d.demandClusters.map((c) => c.id === id ? { ...c, ...patch } : c) }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'super_admin', action: 'Updated demand cluster', targetType: 'demand_cluster', targetId: id, outcome: 'success' })
+  }, [currentUser, audit])
+
   const value: AppContextValue = {
     data, currentUser, theme, toggleTheme: () => setTheme((t) => t === 'light' ? 'dark' : 'light'),
     login, register, logout, getUser, currentCampus, updateUser,
@@ -408,6 +454,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     submitApplication, updateApplication, reviewApplication, approveApplication,
     addCourse, updateCourse, deleteCourse, addDepartment, updateDepartment, deleteDepartment,
     addSkill, updateSkill, deleteSkill, assignDepartmentAdmin, addModerationAction,
+    recordDemandEvent, reviewDemandEvent, addDemandCluster, updateDemandCluster,
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

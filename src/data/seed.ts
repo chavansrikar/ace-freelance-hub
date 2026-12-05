@@ -1,4 +1,4 @@
-import type { AppData, Campus, User, Project, Proposal, Service, Conversation, Message, Notification, Review, Deliverable, Category, Report, ActivityLog, State, StateSettings, CampusApplication, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction } from '../types'
+import type { AppData, Campus, User, Project, Proposal, Service, Conversation, Message, Notification, Review, Deliverable, Category, Report, ActivityLog, State, StateSettings, CampusApplication, Course, Department, Skill, AdminInvitation, AdminAuditLog, ModerationAction, DemandCluster } from '../types'
 
 const daysAgo = (d: number) => new Date(Date.now() - d * 86400000).toISOString()
 const daysFromNow = (d: number) => new Date(Date.now() + d * 86400000).toISOString()
@@ -494,6 +494,18 @@ const moderationActions: ModerationAction[] = [
   { id: 'ma_1', reportId: 'rep_1', actorId: 'usr_krao', action: 'investigating', note: 'Checking whether the service listing belongs to another campus.', createdAt: daysAgo(1) },
 ]
 
+// Demand clusters are starter taxonomy, editable by the Platform Owner.
+const demandClusters: DemandCluster[] = [
+  { id: 'dc_web', name: 'Software & Web Development', description: 'Frontend, backend, full stack and language specialists.', color: '#7965C1', keywords: ['developer', 'frontend', 'backend', 'full stack', 'react', 'python', 'java', 'node'], roles: ['Frontend Developer', 'Backend Developer', 'Full Stack Developer', 'React Developer', 'Node.js Developer', 'Python Developer', 'Java Developer'], active: true },
+  { id: 'dc_ai', name: 'AI & Machine Learning', description: 'ML, deep learning, NLP, computer vision and generative AI.', color: '#A99BEA', keywords: ['ai', 'machine learning', 'ml', 'deep learning', 'nlp', 'computer vision', 'generative', 'prompt', 'tensorflow', 'pytorch', 'langchain'], roles: ['AI Engineer', 'Machine Learning Engineer', 'Deep Learning Engineer', 'NLP Engineer', 'Computer Vision Engineer', 'Generative AI Developer', 'Prompt Engineer'], active: true },
+  { id: 'dc_data', name: 'Data & Analytics', description: 'Analysis, science, engineering and BI tooling.', color: '#5E8C78', keywords: ['data', 'analyst', 'scientist', 'power bi', 'tableau', 'sql', 'analytics'], roles: ['Data Analyst', 'Data Scientist', 'Data Engineer', 'Power BI Developer', 'Tableau Developer'], active: true },
+  { id: 'dc_mobile', name: 'Mobile Development', description: 'Native and cross-platform app specialists.', color: '#C08A5E', keywords: ['android', 'ios', 'flutter', 'react native', 'mobile app'], roles: ['Android Developer', 'iOS Developer', 'Flutter Developer', 'React Native Developer'], active: true },
+  { id: 'dc_design', name: 'Design & Creative', description: 'Product design, graphics, branding and video.', color: '#9A5C73', keywords: ['design', 'ui', 'ux', 'graphic', 'logo', 'video', 'motion'], roles: ['UI/UX Designer', 'Graphic Designer', 'Logo Designer', 'Video Editor', 'Motion Graphics Designer'], active: true },
+  { id: 'dc_marketing', name: 'Digital Marketing', description: 'SEO, social, content and growth roles.', color: '#B4774F', keywords: ['seo', 'social media', 'content', 'marketing'], roles: ['SEO Specialist', 'Social Media Manager', 'Content Writer', 'Digital Marketing Specialist'], active: true },
+  { id: 'dc_engineering', name: 'Engineering & Technical', description: 'Hardware, embedded, VLSI and CAD disciplines.', color: '#4E7C9C', keywords: ['embedded', 'iot', 'vlsi', 'verilog', 'cad', 'autocad'], roles: ['Embedded Systems Developer', 'IoT Developer', 'VLSI Engineer', 'CAD Designer', 'AutoCAD Designer'], active: true },
+  { id: 'dc_academic', name: 'Academic & Documentation', description: 'Presentation, writing, research and spreadsheet work.', color: '#6B8E7F', keywords: ['ppt', 'powerpoint', 'technical writer', 'research', 'documentation', 'excel'], roles: ['PPT Designer', 'Technical Writer', 'Research Assistant', 'Documentation Specialist', 'Excel Specialist'], active: true },
+]
+
 export function buildSeed(): AppData {
   return {
     campuses: structuredClone(campuses), users: structuredClone(users), projects: structuredClone(projects),
@@ -508,6 +520,8 @@ export function buildSeed(): AppData {
     departments: structuredClone(departments), skills: structuredClone(skills),
     adminInvitations: structuredClone(adminInvitations), adminAuditLogs: structuredClone(adminAuditLogs),
     moderationActions: structuredClone(moderationActions),
+    demandEvents: [], // No fabricated demand: events are recorded from real zero-result searches only.
+    demandClusters: structuredClone(demandClusters),
   }
 }
 

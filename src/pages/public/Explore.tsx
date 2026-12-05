@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Search, SlidersHorizontal, X, Sparkles, Users, BriefcaseBusiness } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { Button, Card, EmptyState, Select, Badge } from '../../components/ui'
@@ -12,7 +12,7 @@ function FilterBar({ children, onClear }: { children: React.ReactNode; onClear: 
 }
 
 export function ExploreProjects() {
-  const { data, currentUser } = useApp()
+  const { data, currentUser, recordDemandEvent } = useApp()
   const [params] = useSearchParams()
   const campusId = currentUser?.campusId || PRIMARY_CAMPUS_ID
   const [q, setQ] = useState(params.get('q') || '')
@@ -34,10 +34,16 @@ export function ExploreProjects() {
   }, [data.projects, campusId, q, category, skill, budget, status, sort])
 
   const clear = () => { setQ(''); setCategory(''); setSkill(''); setBudget(''); setStatus('open'); setSort('newest') }
+  const runSearch = (e?: React.FormEvent) => {
+    e?.preventDefault()
+    if (!q.trim()) return
+    const scopeCampus = data.campuses.find((c) => c.id === campusId)
+    recordDemandEvent(q, 'project', results.length, currentUser ? { stateId: scopeCampus?.stateId, campusId: currentUser.campusId } : {}, { category, skill, budget, status })
+  }
 
   return <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
     <PageHeader eyebrow="Marketplace" title="Explore projects" subtitle="Find work posted by verified members of your campus community." />
-    <div className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search by title, keyword or skill…" /><Badge tone="sage">{results.length} results</Badge></div>
+    <form onSubmit={runSearch} className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search by title, keyword or skill…" /><Badge tone="sage">{results.length} results</Badge><Button type="submit" size="sm">Search</Button></form>
     <FilterBar onClear={clear}>
       <div className="min-w-[180px] flex-1"><Select label="Category" value={category} onChange={(e) => setCategory(e.target.value)}><option value="">All categories</option>{PROJECT_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</Select></div>
       <div className="min-w-[150px] flex-1"><Select label="Skill" value={skill} onChange={(e) => setSkill(e.target.value)}><option value="">Any skill</option>{SKILLS.map((s) => <option key={s}>{s}</option>)}</Select></div>
@@ -50,8 +56,9 @@ export function ExploreProjects() {
 }
 
 export function ExploreFreelancers() {
-  const { data, currentUser } = useApp()
+  const { data, currentUser, recordDemandEvent } = useApp()
   const campusId = currentUser?.campusId || PRIMARY_CAMPUS_ID
+  const scopeCampus = data.campuses.find((c) => c.id === campusId)
   const [q, setQ] = useState('')
   const [skill, setSkill] = useState('')
   const [role, setRole] = useState('')
@@ -62,20 +69,28 @@ export function ExploreFreelancers() {
     if (role) list = list.filter((u) => u.role === role)
     return list
   }, [data.users, campusId, q, skill, role])
+  const runSearch = (e?: React.FormEvent) => {
+    e?.preventDefault()
+    if (!q.trim()) return
+    recordDemandEvent(q, 'freelancer', results.length,
+      currentUser ? { stateId: scopeCampus?.stateId, campusId: currentUser.campusId, departmentId: currentUser.departmentId } : {},
+      { skill, role })
+  }
   return <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
     <PageHeader eyebrow="People" title="Find campus talent" subtitle="Browse verified students, faculty and alumni ready to collaborate." />
-    <div className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search people by name, bio or skill…" /><Badge tone="sage">{results.length} members</Badge></div>
+    <form onSubmit={runSearch} className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search people by name, bio or skill…" /><Badge tone="sage">{results.length} members</Badge><Button type="submit" size="sm">Search</Button></form>
     <FilterBar onClear={() => { setQ(''); setSkill(''); setRole('') }}>
       <div className="min-w-[180px] flex-1"><Select label="Skill" value={skill} onChange={(e) => setSkill(e.target.value)}><option value="">Any skill</option>{SKILLS.map((s) => <option key={s}>{s}</option>)}</Select></div>
       <div className="min-w-[160px] flex-1"><Select label="Community" value={role} onChange={(e) => setRole(e.target.value)}><option value="">Everyone</option><option value="student">Students</option><option value="faculty">Faculty</option><option value="alumni">Alumni</option></Select></div>
     </FilterBar>
-    {results.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{results.map((u) => <FreelancerCard key={u.id} user={u} />)}</div> : <EmptyState icon={<Users size={24} />} title="No members found" description="Try another search term or skill filter." />}
+    {results.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{results.map((u) => <FreelancerCard key={u.id} user={u} />)}</div> : <EmptyState icon={<Users size={24} />} title="No matching freelancers found yet" description="Your search helps us understand the skills this campus needs. Try a related skill, adjust your filters, or post a project so the right talent can find you." action={<div className="flex flex-wrap justify-center gap-2"><Link to="/app/post-project" className="btn-primary">Post a project</Link><Link to="/services" className="btn-ghost">Browse services</Link></div>} />}
   </div>
 }
 
 export function ExploreServices() {
-  const { data, currentUser } = useApp()
+  const { data, currentUser, recordDemandEvent } = useApp()
   const campusId = currentUser?.campusId || PRIMARY_CAMPUS_ID
+  const scopeCampus = data.campuses.find((c) => c.id === campusId)
   const [q, setQ] = useState('')
   const [category, setCategory] = useState('')
   const results = useMemo(() => {
@@ -84,9 +99,14 @@ export function ExploreServices() {
     if (category) list = list.filter((s) => s.category === category)
     return list
   }, [data.services, campusId, q, category])
+  const runSearch = (e?: React.FormEvent) => {
+    e?.preventDefault()
+    if (!q.trim()) return
+    recordDemandEvent(q, 'service', results.length, currentUser ? { stateId: scopeCampus?.stateId, campusId: currentUser.campusId } : {}, { category })
+  }
   return <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
     <PageHeader eyebrow="Packages" title="Explore services" subtitle="Fixed-price packages from campus freelancers, with clear delivery times." />
-    <div className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search services…" /><Badge tone="sage">{results.length} services</Badge></div>
+    <form onSubmit={runSearch} className="mb-6 flex items-center gap-2 rounded-2xl surface px-4 py-3 shadow-soft"><Search size={19} className="text-violet" /><input value={q} onChange={(e) => setQ(e.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-muted" placeholder="Search services…" /><Badge tone="sage">{results.length} services</Badge><Button type="submit" size="sm">Search</Button></form>
     <div className="mb-6 flex flex-wrap gap-2"><button onClick={() => setCategory('')} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${!category ? 'bg-violet text-white' : 'surface border border-app text-muted hover:text-violet'}`}>All</button>{SERVICE_CATEGORIES.map((c) => <button key={c} onClick={() => setCategory(c)} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${category === c ? 'bg-violet text-white' : 'surface border border-app text-muted hover:text-violet'}`}>{c}</button>)}</div>
     {results.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{results.map((s) => <ServiceCard key={s.id} service={s} />)}</div> : <EmptyState icon={<Sparkles size={24} />} title="No services found" description="Try a different search or category." />}
   </div>

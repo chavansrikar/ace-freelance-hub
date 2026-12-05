@@ -7,6 +7,7 @@
 3. `supabase/migrations/003_seed.sql` — optional base seed
 4. `supabase/migrations/004_v1_1_hierarchy.sql` — V1.1 additive upgrade
 5. `supabase/migrations/005_v1_2_profiles.sql` — V1.2 academic classification and profile auditing
+6. `supabase/migrations/006_demand_intelligence.sql` — unmet demand events and taxonomy
 
 ## What 004 adds
 
@@ -25,6 +26,12 @@
 - Foreign keys from `users` to `states`, `courses` and `departments` (guarded).
 - RLS policies allowing State Admins to inspect profiles across their state and Department/Skills Admins to inspect profiles in their department.
 - Explicit confirmation that registration alone never grants `verified` status — only administrators can verify.
+
+## What 006 adds
+
+- `search_demand_events`: zero-result search events with normalized query, cluster/role, scope, privacy-safe requester reference and review metadata; indexed by time, scope, type and role.
+- `demand_clusters`: admin-managed skill clusters with keywords, roles, colour and active flag.
+- RLS: public INSERT only for genuine zero-result searches, no public SELECT; Owner reads all, State Admin reads only their state; cluster writes are Owner-only.
 
 ## Neon note
 

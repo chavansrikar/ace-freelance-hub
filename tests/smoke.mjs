@@ -190,6 +190,38 @@ for (const [label, expected] of [
   await ctx.close()
 }
 
+// ---- Demand intelligence -------------------------------------------------
+{
+  const { ctx, page, errors } = await newPage()
+  await check('Unmet freelancer search records demand and shows honest empty state', async () => {
+    await page.goto(`${BASE}/freelancers`)
+    await page.getByPlaceholder(/Search people by name/i).fill('LangChain Developer')
+    await page.getByRole('button', { name: /^Search$/ }).click()
+    assert(await page.getByText(/No matching freelancers found yet/i).isVisible(), 'honest empty state missing')
+  })
+  await check('Platform Owner sees unmet demand and can open role detail', async () => {
+    await loginAs(page, 'Platform Owner (demo)')
+    await page.goto(`${BASE}/admin/demand`)
+    const body = await page.locator('body').innerText()
+    assert(/Generative AI Developer|LangChain Developer/i.test(body), 'demand event missing')
+    assert(await page.getByText(/Total unmet searches/i).isVisible(), 'demand metrics missing')
+    await page.getByRole('button', { name: /Generative AI Developer|LangChain Developer/i }).first().click()
+    assert(await page.getByText(/Search phrases \(sanitized\)/i).isVisible(), 'detail view missing')
+  })
+  await check('State Admin sees only scoped demand', async () => {
+    await page.getByRole('button', { name: /Exit|Close/i }).first().click().catch(() => {})
+    await page.goto(`${BASE}/login`)
+    await page.getByText('Log out', { exact: false }).first().click().catch(() => {})
+    await loginAs(page, 'Telangana State Admin (demo)')
+    await page.goto(`${BASE}/admin/demand`)
+    assert(await page.getByRole('heading', { name: /Demand Intelligence/i }).isVisible(), 'state demand page missing')
+    const body = await page.locator('body').innerText()
+    assert(!/owner@campusfreelancehub\.demo/.test(body), 'requester identity leaked')
+  })
+  await check('No demand runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
+  await ctx.close()
+}
+
 // ---- Pitch deck + PWA ----------------------------------------------------
 {
   const { ctx, page, errors } = await newPage()
