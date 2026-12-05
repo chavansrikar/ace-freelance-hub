@@ -127,6 +127,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `DEMO_ADMIN_SETUP.md` | Four demo admin accounts, secure Supabase seeding and walkthrough |
 | `SCALABILITY_ROADMAP.md` | Gap analysis vs Upwork/Fiverr/Contra and prioritised scaling plan |
 | `DEMAND_INTELLIGENCE.md` | Unmet-demand tracking, classification, dashboards, privacy and RLS |
+| `DEMAND_INTELLIGENCE_PRD.md` | Product requirements, user stories, FRs, NFRs and acceptance scenarios |
 | `DATABASE_SCHEMA.md` | 33 tables, relationships, RLS, Neon adaptation |
 | `DESIGN_SYSTEM.md` | Colours, type, components, accessibility |
 | `TASK_TRACKER.md` | Specialist workstreams and status |
