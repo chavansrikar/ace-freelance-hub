@@ -100,7 +100,8 @@ interface AppContextValue {
   submitApplication: (input: ApplicationInput) => void
   updateApplication: (id: string, patch: Partial<ApplicationInput>) => void
   reviewApplication: (id: string, status: ApplicationStatus, reviewerId: string, note?: string, reason?: string) => void
-  approveApplication: (id: string, reviewerId: string) => { ok: boolean; campusId?: string; error?: string }
+  approveApplication: (id: string, reviewerId: string) => { ok: boolean; campusId?: string; token?: string; error?: string }
+  generateCampusAdminInvitation: (applicationId: string) => { ok: boolean; token?: string; error?: string }
   addCourse: (course: Course) => void
   updateCourse: (id: string, patch: Partial<Course>) => void
   deleteCourse: (id: string) => void
@@ -364,9 +365,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setData((d) => ({ ...d, campuses: [...d.campuses, campus], campusApplications: d.campusApplications.map((a) => a.id === id ? { ...a, status: 'approved', reviewedBy: reviewerId, decidedAt: new Date().toISOString(), updatedAt: new Date().toISOString() } : a) }))
     const token = `invite_${Math.random().toString(36).slice(2, 10)}`
     setData((d) => ({ ...d, adminInvitations: [{ id: uid('inv'), role: 'campus_admin', stateId: app.stateId, campusId, email: app.contactEmail, fullName: app.contactPerson, token, status: 'pending', permissions: ['campus_branding', 'course_management', 'department_management', 'user_verification'], createdBy: reviewerId, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() }, ...d.adminInvitations] }))
-    audit({ actorId: reviewerId, actorRole: currentUser?.role || 'state_admin', stateId: app.stateId, campusId, action: 'Approved campus application and generated admin invitation', targetType: 'campus_application', targetId: id, outcome: 'success' })
+    audit({ actorId: reviewerId, actorRole: currentUser?.role || 'state_admin', stateId: app.stateId, campusId, action: 'Approved campus application and generated admin invitation', targetType: 'campus_application', targetId: id, outcome: 'success', metadata: `campus: ${app.institutionName}` })
+    notify(app.applicantEmail === currentUser?.email ? currentUser.id : 'system', 'Campus approved', `${app.institutionName} is approved. A secure administrator invitation has been generated.`, 'success', '/admin/applications')
     return { ok: true, campusId, token }
-  }, [data.campusApplications, data.campuses, currentUser, audit])
+  }, [data.campusApplications, data.campuses, currentUser, audit, notify])
+
+  /** State Admin / Owner can (re)generate the campus login invitation after approval. */
+  const generateCampusAdminInvitation = useCallback((applicationId: string) => {
+    const app = data.campusApplications.find((a) => a.id === applicationId)
+    if (!app) return { ok: false, error: 'Application not found.' }
+    if (app.status !== 'approved') return { ok: false, error: 'Only approved campuses can receive an administrator invitation.' }
+    const role = currentUser?.role
+    if (role !== 'super_admin' && !(role === 'state_admin' && currentUser?.stateId === app.stateId)) {
+      audit({ actorId: currentUser?.id || 'system', actorRole: role || 'guest', stateId: app.stateId, action: 'Denied campus invitation generation', targetType: 'campus_application', targetId: applicationId, outcome: 'denied', reason: 'Outside assigned state or role' })
+      return { ok: false, error: 'You cannot generate credentials for a campus outside your assigned state.' }
+    }
+    const campus = data.campuses.find((c) => c.name.toLowerCase() === app.institutionName.toLowerCase())
+    if (!campus) return { ok: false, error: 'Approved campus record not found.' }
+    const existing = data.adminInvitations.find((i) => i.campusId === campus.id && i.status === 'pending')
+    if (existing) return { ok: true, token: existing.token }
+    const token = `invite_${Math.random().toString(36).slice(2, 10)}${Math.random().toString(36).slice(2, 6)}`
+    const invitation: AdminInvitation = {
+      id: uid('inv'), role: 'campus_admin', stateId: app.stateId, campusId: campus.id,
+      email: app.contactEmail, fullName: app.contactPerson, token, status: 'pending',
+      permissions: ['campus_branding', 'course_management', 'department_management', 'user_verification'],
+      createdBy: currentUser?.id || 'system', createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
+    }
+    setData((d) => ({ ...d, adminInvitations: [invitation, ...d.adminInvitations] }))
+    audit({ actorId: currentUser?.id || 'system', actorRole: role || 'super_admin', stateId: app.stateId, campusId: campus.id, action: 'Generated campus admin invitation', targetType: 'admin_invitation', targetId: invitation.id, outcome: 'success', metadata: `campus: ${campus.name}` })
+    notify(app.applicantEmail === currentUser?.email ? currentUser.id : 'system', 'Campus admin invitation ready', `A secure onboarding link is ready for ${campus.name}.`, 'success', '/admin/invitations')
+    return { ok: true, token }
+  }, [data.campusApplications, data.campuses, data.adminInvitations, currentUser, audit, notify])
 
   const addCourse = useCallback((course: Course) => { setData((d) => ({ ...d, courses: [...d.courses, course] })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', campusId: course.campusId, action: 'Created course', targetType: 'course', targetId: course.id, outcome: 'success' }) }, [currentUser, audit])
   const updateCourse = useCallback((id: string, patch: Partial<Course>) => { setData((d) => ({ ...d, courses: d.courses.map((c) => c.id === id ? { ...c, ...patch } : c) })); audit({ actorId: currentUser?.id || 'system', actorRole: currentUser?.role || 'campus_admin', action: 'Updated course', targetType: 'course', targetId: id, outcome: 'success' }) }, [currentUser, audit])
@@ -451,7 +481,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     addCampus, updateCampus, addCategory, removeCategory, logActivity, resetDemo,
     audit, createAdminInvitation, acceptInvitation, revokeInvitation,
     createState, updateState, updateStateSettings,
-    submitApplication, updateApplication, reviewApplication, approveApplication,
+    submitApplication, updateApplication, reviewApplication, approveApplication, generateCampusAdminInvitation,
     addCourse, updateCourse, deleteCourse, addDepartment, updateDepartment, deleteDepartment,
     addSkill, updateSkill, deleteSkill, assignDepartmentAdmin, addModerationAction,
     recordDemandEvent, reviewDemandEvent, addDemandCluster, updateDemandCluster,

@@ -222,6 +222,32 @@ for (const [label, expected] of [
   await ctx.close()
 }
 
+// ---- Onboarding approval + credentials audit ------------------------------
+{
+  const { ctx, page, errors } = await newPage()
+  await check('State Admin approves a campus and receives a secure login invitation', async () => {
+    await loginAs(page, 'Telangana State Admin (demo)')
+    await page.goto(`${BASE}/admin/applications`)
+    await page.getByRole('button', { name: /Review/ }).first().click()
+    await page.getByRole('button', { name: /Approve & invite/i }).click()
+    assert(await page.getByText(/Campus administrator invitation/i).isVisible(), 'invitation modal missing')
+    assert(await page.getByText(/invite\//i).first().isVisible(), 'invitation link missing')
+    assert(!/password\s*[:=]\s*\S+/i.test(await page.locator('body').innerText()), 'password exposed')
+    await page.getByRole('button', { name: /^Close$/ }).last().click()
+  })
+  await check('Owner sees approval and credential events in audit', async () => {
+    await loginAs(page, 'Platform Owner (demo)')
+    await page.goto(`${BASE}/admin/audit`)
+    await page.locator('select').first().selectOption('onboarding')
+    const text = await page.locator('body').innerText()
+    assert(/Approved campus application|Generated campus admin invitation/i.test(text), 'onboarding audit missing')
+    await page.goto(`${BASE}/admin`)
+    assert(await page.getByText(/Onboarding & credentials/i).isVisible(), 'owner onboarding card missing')
+  })
+  await check('No onboarding runtime errors', () => assert(errors.length === 0, errors.join(' | ')))
+  await ctx.close()
+}
+
 // ---- Pitch deck + PWA ----------------------------------------------------
 {
   const { ctx, page, errors } = await newPage()

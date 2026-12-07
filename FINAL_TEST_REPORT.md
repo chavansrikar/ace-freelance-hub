@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |---|---|
-| Automated browser checks | **72 / 72 passed** |
+| Automated browser checks | **75 / 75 passed** |
 | Console/page runtime errors | **0** |
 | Horizontal overflow (desktop + 390px mobile) | **0** |
 | TypeScript errors | **0** |
@@ -28,6 +28,9 @@ Telangana State Admin → **State Administration**, ACE Campus Admin → **Campu
 
 ### Authenticated app (15 checks)
 Dashboard, projects, freelancers, services, my proposals, my services, profile, edit profile, portfolio, messages, notifications, settings, Quick Tasks, saved projects — all load with no overflow; student dashboard content verified.
+
+### Campus approval & credentials (3 checks)
+State Admin approves an application and receives a secure invite link with no password; Platform Owner sees the approval/credential events in the audit log with an "Approvals & onboarding" filter and an Owner dashboard card.
 
 ### Demand intelligence (4 checks)
 Honest zero-result empty state, event creation, Owner dashboard and role detail, State Admin scoped view with no requester identity exposed. Confirmed classification of "LangChain Developer" as Generative AI Developer after fixing keyword-priority and one-letter skill matching bugs.
