@@ -115,6 +115,7 @@ supabase/migrations/              Schema, RLS policies, seed SQL
 | `REQUIREMENTS.md` | Personas, FR/NFRs, competitor analysis, roadmap |
 | `ARCHITECTURE.md` | Layers, tenancy, auth, decisions, limits |
 | `ROLE_ARCHITECTURE.md` | Actor sets, user/admin hierarchy, permission matrix, verification states |
+| `PROJECT_PRD.md` / `ACE_Freelance_Hub_PRD.pdf` | Complete product requirements document (Markdown source + generated PDF) |
 | `ADMIN_V1_1_AUDIT.md` | Pre-upgrade audit of existing features, schema and risks |
 | `V1_1_IMPLEMENTATION_PLAN.md` | Agent assignments and additive delivery order |
 | `ADMIN_PERMISSION_MATRIX.md` | Four-level authority matrix |

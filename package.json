@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "seed:demo-admins": "node scripts/seed-demo-admins.mjs",
     "reset:demo-admins": "node scripts/reset-demo-admins.mjs",
-    "test:e2e": "node tests/smoke.mjs"
+    "test:e2e": "node tests/smoke.mjs",
+    "prd:pdf": "python3 scripts/generate_prd_pdf.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.46.1",
